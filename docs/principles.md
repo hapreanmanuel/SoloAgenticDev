@@ -1,0 +1,62 @@
+# Principles
+
+## Agreement comes first
+
+Goals, non-goals and decisions with their trade-offs are agreed between the developer and Claude
+before work starts on them. These judgment calls need a person. Claude's part is to ask until
+nothing important is unclear, and to point out weak spots instead of filling them in.
+
+## The documents hold what was agreed
+
+What was agreed lives in the project documents, not in a session or in the developer's memory.
+A new session, an agent, or the developer after a break reads the documents and knows what the
+project is and why it is that way.
+
+## Documents hold what is true, archived tasks hold what was done
+
+Knowledge that stays true moves from a task into the project documents. The task itself is
+archived, not deleted, so what has been built can be read in the project without digging through
+history, and a problem found later can be traced back to the task that caused it.
+
+## The task file is the handoff
+
+An agent working on a task needs only the task file and the project documents. If it needs more,
+the task was incomplete. Short, focused context keeps quality up and cost down.
+
+## Ready is a gate
+
+Work starts only on a task that meets the Definition of Ready. Claude names what is missing
+instead of starting on a task that is not clear.
+
+## Blocking questions and stated defaults
+
+Claude stops only on what the developer must decide, and keeps going on the rest without guessing
+in silence: every choice it makes is written down where the developer can overrule it. Both terms
+are defined in the [README](../README.md#terms).
+
+## Checks decide Done
+
+A rule that matters is checked at the end of the work by a test, the build or CI, not left to
+instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
+check says what to do instead. The developer's review covers what no check can.
+
+## Fix the task, then retry
+
+When work comes back wrong, the fix goes where the cause is: the task, the documents, or a new
+check. A fresh agent then retries from the fixed task. Correcting an agent in conversation fixes
+one result; fixing the source fixes the next ones.
+
+## No secret leaks
+
+Secrets never reach a commit, a pull request, a log or evidence. This rule is checked from the
+start.
+
+## One home per fact
+
+Each definition, rule and decision is written in one place. Everything else links to it.
+
+## Small core, grown from use
+
+The core starts small. A rule starts in the project where a slip-up showed it was needed, and moves
+to the core when a second project needs it. Rules that never catch anything are removed, except
+those guarding actions that can't be undone.

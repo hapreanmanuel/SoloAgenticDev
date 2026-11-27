@@ -1,0 +1,59 @@
+# Origins
+
+SoloClaudeStyle started from WS.Eng's essays and operating journal at [wseng.ai](https://wseng.ai/),
+about twenty engineers shipping about a thousand agent-made pull requests a week on an in-house platform called Nex.
+
+## Taken
+
+| Idea | At WS.Eng |
+|---|---|
+| Plan before code, with a line estimate | Every ticket starts as a plan; a plan without an estimate is refused |
+| Scope ceiling | Work stops when a change grows past twice its estimate |
+| Conventions as build failures | Lint and custom rules replaced written instructions the agent ignored |
+| Checks are code | Every guardrail has its own test; a block names the safe command |
+| Prune unused rules | Rules with no catches in 30 days are deleted, except guards on irreversible actions |
+| Independent review | Reviewers differ from the writer, ideally on a different model |
+| Review that remembers | Later rounds settle earlier findings and review only the new diff |
+| Evidence | A test task attaches screenshots, logs and outputs to every change |
+| Verify before claiming done | Run the check that would prove the claim wrong |
+| Human acceptance | Only a human act accepts work |
+| State outside the agent | The agent's machine is disposable; the task's state is not |
+| One home per decision | Duplicated decisions across documents cost review rounds |
+| Size budgets for instructions | Agent instructions doubled in three months until CI capped them |
+
+## Adapted
+
+| At WS.Eng | Here | Why |
+|---|---|---|
+| Humans stopped reading diffs | The developer reviews every change until trust is earned | A solo developer's volume is readable |
+| Acceptance by standing grants and rules | The developer merges | Merging is already a human act |
+| One event, one task, one cloud VM | One task, one focused agent | Same goal, local tools |
+| Milestone loops starting child tickets | Features split into tasks | Same structure without the automation |
+| Engineers owning product verticals | Owner per task: developer or Claude | One person owns everything |
+| Upkeep loops on a schedule | Periodic audit of rules | Fewer rules, less churn |
+| Live environment per pull request | Evidence from tests and local runs | Infrastructure cost |
+
+## Added
+
+| Idea | Why |
+|---|---|
+| Owner: developer or Claude | Shows what blocks whom |
+| Concerns and risk level | Steer context, review lenses and effort per task |
+| Ready as a gate checked by Claude | Holds the developer's part to the same standard |
+| Blocking questions and stated defaults | Claude keeps working without guessing on what matters |
+| Fix at the source, sorted by cause | Turns each miss into a better task, rule or doc |
+| Layers: core, stack packs, project | One workflow across projects and languages |
+| Cost policy | A personal plan has a fixed quota |
+| Design phase that ends in tasks | Matches how a solo project starts |
+| Agent-guided setup | Starting a project should not need a manual |
+
+## Left out
+
+| At WS.Eng | Why |
+|---|---|
+| Cloud microVMs per conversation | A local setup covers one developer |
+| Multi-model review panels on every change | Cost; reviewers run per concern instead |
+| Chat bots, reply lints, rooms | Team communication problems |
+| Daily release train | Decided per project, once there is a production |
+| Metrics and scorecards | No history yet to compare against |
+| Nightly memory consolidation | Not needed at this size yet |
