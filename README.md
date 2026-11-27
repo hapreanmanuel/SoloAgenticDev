@@ -109,7 +109,7 @@ Discovery adds the documents the project needs:
 | Contract | APIs, events and formats, in a checkable form such as OpenAPI or JSON Schema | Services, libraries, integrations |
 | Data model | Entities, relations, how migrations are made | Data-heavy systems |
 | UX flows | Screens, flows, states | Apps with a user interface |
-| Domain glossary | The domain's terms and their meaning | Domains with their own vocabulary |
+| Glossary | The project's terms and their meaning | Projects with their own terms |
 | Operations | Deployment, configuration, environments, actions that can't be undone | Anything deployed |
 
 Each document type has fixed headings, set by its template in [templates/](templates/). Each fact
@@ -149,6 +149,18 @@ tasks/
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
   produces `README.md`, `templates/task.md` a task file.
+
+## Writing
+
+Task files and project documents follow four rules, so the developer and every agent read them the
+same way:
+
+- **One term, one meaning.** The same word names the same thing every time, with no synonyms.
+  Project terms are defined in `docs/glossary.md`.
+- **One item per line.** Each instruction, acceptance criterion or plan step gets its own line.
+  Steps in order are a numbered list.
+- **Active voice.** Each sentence names who does what.
+- **Short sentences.** At most 20 words for an instruction, 25 for a description.
 
 ## Tasks
 

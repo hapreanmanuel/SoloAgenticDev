@@ -57,3 +57,9 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | Daily release train | Decided per project, once there is a production |
 | Metrics and scorecards | No history yet to compare against |
 | Nightly memory consolidation | Not needed at this size yet |
+
+## Other sources
+
+| Source | Taken | Left out |
+|---|---|---|
+| [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) | Four writing rules: one term per meaning, one item per line, active voice, short sentences | The controlled dictionary and the full rule set; an agent's misreadings come from ambiguity, not from uncommon words |
