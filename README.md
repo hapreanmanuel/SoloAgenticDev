@@ -98,7 +98,7 @@ Every project has:
 |---|---|---|
 | `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
-| `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, reason. Template: [templates/decision.md](templates/decision.md) | Both |
+| `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, reason | Both |
 
 Discovery adds the documents the project needs:
 
@@ -112,8 +112,9 @@ Discovery adds the documents the project needs:
 | Domain glossary | The domain's terms and their meaning | Domains with their own vocabulary |
 | Operations | Deployment, configuration, environments, actions that can't be undone | Anything deployed |
 
-Each document type has fixed headings. Each fact lives in one document and the others link to it.
-Where a checkable format exists, the document uses it, so the agreement can be tested.
+Each document type has fixed headings, set by its template in [templates/](templates/). Each fact
+lives in one document and the others link to it. Where a checkable format exists, the document
+uses it, so the agreement can be tested.
 
 ## Files
 
@@ -146,7 +147,8 @@ tasks/
   title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
   its number and points to the one that replaces it.
-- Templates are named after the file they produce: `templates/task.md`, `templates/decision.md`.
+- Templates are named after the document type they produce, in lowercase: `templates/readme.md`
+  produces `README.md`, `templates/task.md` a task file.
 
 ## Tasks
 
@@ -209,7 +211,7 @@ corrected label.
 ## Further reading
 
 - [docs/principles.md](docs/principles.md): the ground rules behind the workflow.
-- [templates/](templates/): the task and decision templates.
+- [templates/](templates/): a template for every project file.
 
 ## Credits
 

@@ -1,0 +1,14 @@
+{
+  "name": "soloclaudestyle",
+  "description": "The SoloClaudeStyle workflow plugin.",
+  "owner": {
+    "name": "SoloClaudeStyle"
+  },
+  "plugins": [
+    {
+      "name": "soloclaudestyle",
+      "source": "./",
+      "description": "A workflow for one developer building software with Claude: alignment, breakdown into tasks, verification by checks."
+    }
+  ]
+}
