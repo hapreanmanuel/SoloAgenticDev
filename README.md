@@ -152,7 +152,7 @@ tasks/
 
 ## Writing
 
-Task files and project documents follow four rules, so the developer and every agent read them the
+Task files and project documents follow five rules, so the developer and every agent read them the
 same way:
 
 - **One term, one meaning.** The same word names the same thing every time, with no synonyms.
@@ -161,6 +161,8 @@ same way:
   Steps in order are a numbered list.
 - **Active voice.** Each sentence names who does what.
 - **Short sentences.** At most 20 words for an instruction, 25 for a description.
+- **Certainty as stated.** A hedge stays a hedge: "may have failed" never becomes "failed". This
+  matters most in evidence, stated defaults and pull requests.
 
 ## Tasks
 

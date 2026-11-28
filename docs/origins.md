@@ -63,3 +63,4 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | Source | Taken | Left out |
 |---|---|---|
 | [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) | Four writing rules: one term per meaning, one item per line, active voice, short sentences | The controlled dictionary and the full rule set; an agent's misreadings come from ambiguity, not from uncommon words |
+| [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | The rule to keep certainty as stated. Its plugin works as a companion: it rewrites text on request, and its linter is ready if prose ever needs a check | Its other structural rules, and bundling it into this plugin; our rules apply while writing, its skill rewrites afterwards |
