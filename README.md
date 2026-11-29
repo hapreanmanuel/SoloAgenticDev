@@ -56,7 +56,7 @@ Each round of new work runs through three steps, one per pillar.
 |---|---|---|---|---|
 | Discovery | Alignment | Developer and Claude together | Goals, non-goals, priorities, blocking questions | The decisions are written and no blocking question is open |
 | Planning | Breakdown | Developer and Claude together | Definition of Ready, autonomy, order, which tasks run in parallel | The agreed tasks are Ready |
-| Build | Verification | One agent per task; the developer reviews and merges | Definition of Done | Every task is Done |
+| Build | Verification | Per task, a test writer agent then an implementer agent; the developer reviews and merges | Definition of Done | Every task is Done |
 
 In discovery Claude leads with questions: what the work is for, who it serves, what is out of
 scope, which options exist and what each costs. Claude names weak spots and unclear points instead
@@ -89,6 +89,7 @@ The project documents hold what is true; archived tasks hold what was done.
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at review |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
+| Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer makes it pass and never changes it |
 
 ## Project documents
 
@@ -130,6 +131,8 @@ docs/
   ux-flows.md
   glossary.md
   operations.md
+.github/workflows/
+  acceptance-tests.yml    the acceptance test check
 tasks/
   014-export-to-csv.md    open tasks
   done/
@@ -180,7 +183,7 @@ The first lines of every task file hold its title, feature, goal and autonomy, s
 | Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning |
 | Ready | Clear enough to start | Agreed in planning | An agent starts it, once every task it depends on is Done |
 | In progress | Being worked on | The agent starts it | The work is finished, or it needs the developer |
-| Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, or the change outgrows its plan estimate | The developer answers, approves or resizes; the task goes back to In progress |
+| Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, the change outgrows its plan estimate, or an acceptance test looks wrong | The developer answers, approves or resizes; the task goes back to In progress |
 | Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (Ready) |
 | Done | Accepted | The pull request that set this status is merged | Never; the file stays in the archive |
 
@@ -188,10 +191,26 @@ The pull request sets the status to Done and moves the task file to `tasks/done/
 becomes Done and archived exactly when it is merged. Waiting and Review are the tasks that wait on
 the developer.
 
+### Build roles
+
+In build, two agents work on each task, one after the other. The agent that writes the code never
+writes the tests that judge it.
+
+| Role | Gets | Produces |
+|---|---|---|
+| Test writer | The task file and the contract document | Failing acceptance tests, in one commit, listed in the task file |
+| Implementer | The task file, the project documents and the failing tests | Code that passes them, its own unit tests, and the pull request |
+
+The test writer runs on a cheaper model, because turning clear acceptance criteria into tests needs
+little reasoning. A task that needs more sets its `test model`. The main session only hands work to
+the two agents, so it stays small. Tasks marked Developer have no agents.
+
 ### Definition of Ready
 
 - The goal is one clear sentence.
-- Each acceptance criterion can be checked by a test or, where no test can exist, shown by evidence.
+- Each acceptance criterion describes behaviour seen at the task's boundary (an API, a command, a
+  screen, a file), so a test can be written before the code. Where no test can exist, evidence
+  shows it.
 - Its autonomy is set.
 - The tasks it depends on are named.
 - No blocking question is open.
@@ -200,7 +219,8 @@ the developer.
 ### Definition of Done
 
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
-- The tests for the acceptance criteria were written before the code.
+- The acceptance tests were committed before the code and have not changed since. The acceptance
+  test check in CI enforces this.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.
@@ -217,6 +237,9 @@ a missing decision added to the documents. The task goes back to Ready and a fre
 which also proves the task file is now enough on its own. A task marked Agent that keeps missing
 was labeled too high and becomes Guided. When the same kind of miss happens again, it becomes a
 principle or a check.
+
+When the implementer finds an acceptance test that looks wrong, it stops and the task goes to
+Waiting. The developer decides, and the test writer makes any fix in a new acceptance test commit.
 
 A problem found after a task is Done gets a new task. The archived task stays a record of what was
 accepted; it gains a note pointing to the new task and, if its autonomy proved too high, the

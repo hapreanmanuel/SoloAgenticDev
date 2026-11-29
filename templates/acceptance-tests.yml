@@ -1,0 +1,43 @@
+# Fails a pull request when a commit other than an "Acceptance tests for task NNN" commit changes
+# a file listed under `acceptance tests:` in a task file the pull request touches.
+name: Acceptance tests unchanged
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check acceptance test files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          base=$(git merge-base "origin/$BASE_REF" HEAD)
+          paths=""
+          for task in $(git diff --name-only "$base" HEAD -- 'tasks/*.md' 'tasks/done/*.md'); do
+            [ -f "$task" ] || continue
+            paths="$paths $(awk '{sub(/\r$/, "")} /^acceptance tests:/ {f=1; next} f && /^  - / {sub(/^  - /, ""); print; next} f {f=0}' "$task")"
+          done
+          if [ -z "${paths// /}" ]; then
+            echo "No acceptance tests listed."
+            exit 0
+          fi
+          fail=0
+          for commit in $(git rev-list "$base"..HEAD); do
+            subject=$(git log -1 --format=%s "$commit")
+            case "$subject" in
+              "Acceptance tests for task "*) continue ;;
+            esac
+            changed=$(git diff-tree --no-commit-id --name-only -r "$commit")
+            for path in $paths; do
+              if printf '%s\n' "$changed" | grep -qxF "$path"; then
+                echo "::error::Commit $commit ($subject) changes acceptance test $path. Stop and ask the developer instead."
+                fail=1
+              fi
+            done
+          done
+          exit $fail

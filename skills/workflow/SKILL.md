@@ -28,3 +28,17 @@ Read the project's `README.md`, `CLAUDE.md`, `docs/` and `tasks/`, then:
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
 step, name the gap and propose the missing step instead of skipping it silently.
+
+## Build
+
+For each task you build, unless it is marked Developer:
+
+1. Create the task's feature branch and set the task to In progress.
+2. Start the `soloclaudestyle:test-writer` agent with the task file path. If the task sets
+   `test model`, pass that model when you start the agent.
+3. When its tests are committed, start the `soloclaudestyle:implementer` agent with the task file
+   path.
+4. Relay what either agent reports: a blocking question, a Guided plan to approve, a test that
+   looks wrong, or the pull request. Set the task to Waiting or Review to match.
+
+Do the task's work only through these agents, so the main session stays small.
