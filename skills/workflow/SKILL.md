@@ -38,7 +38,15 @@ For each task you build, unless it is marked Developer:
    `test model`, pass that model when you start the agent.
 3. When its tests are committed, start the `soloclaudestyle:implementer` agent with the task file
    path.
-4. Relay what either agent reports: a blocking question, a Guided plan to approve, a test that
-   looks wrong, or the pull request. Set the task to Waiting or Review to match.
+4. Relay what either agent reports: a blocking question, a Guided plan to approve, or the pull
+   request. Set the task to Waiting or Review to match.
+
+When the developer answers a blocking question, write the answer and its cause under the question
+in the task file. Then resume from the fix the README's Misses section gives for that cause:
+
+- unclear task: fix the criterion with the developer, then start a fresh test writer and a fresh
+  implementer;
+- wrong test: start a fresh test writer, then a fresh implementer;
+- wrong implementation, or any other answer: start a fresh implementer.
 
 Do the task's work only through these agents, so the main session stays small.
