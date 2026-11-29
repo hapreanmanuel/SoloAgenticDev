@@ -81,6 +81,7 @@ The project documents hold what is true; archived tasks hold what was done.
 | Task | One piece of a feature that can be built and checked on its own, recorded in one task file. A code task ends in one pull request |
 | Goal | One sentence per task: what it achieves and why |
 | Acceptance criteria | Checkable statements that prove a task works |
+| Criterion ID | `C1`, `C2` and so on: an acceptance criterion's fixed label within its task. Tests and questions name the criterion by it |
 | Autonomy | How far an agent can take a task on its own. **Agent**: checks cover every acceptance criterion; the agent works alone and the developer reviews the pull request. **Guided**: part of the result can't be checked (look and feel, judgment, external systems); the developer approves the plan before code and reviews closely. **Developer**: needs a person (accounts, real-world testing, decisions); an agent helps at most |
 | Plan estimate | The number of lines the plan expects to change. If the change grows past twice the estimate, work stops and the task goes to Waiting, so the developer can split it or accept the new size |
 | Definition of Ready | The checklist a task meets before work starts |
@@ -89,7 +90,8 @@ The project documents hold what is true; archived tasks hold what was done.
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at review |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
-| Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer makes it pass and never changes it |
+| Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it |
+| Cause | Why a blocking question on a task came up, set by the developer's answer: **unclear task**, **wrong test** or **wrong implementation** |
 
 ## Project documents
 
@@ -152,6 +154,10 @@ tasks/
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
   produces `README.md`, `templates/task.md` a task file.
+- An acceptance test's name starts with the task number and the criterion ID, in the language's
+  own naming style: `012-C1 rejects an empty name`, `test_012_c1_rejects_empty_name`.
+- The framework's own parts (skills, agents) are named after their role, in lowercase kebab-case:
+  `workflow`, `test-writer`, `implementer`.
 
 ## Writing
 
@@ -183,7 +189,7 @@ The first lines of every task file hold its title, feature, goal and autonomy, s
 | Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning |
 | Ready | Clear enough to start | Agreed in planning | An agent starts it, once every task it depends on is Done |
 | In progress | Being worked on | The agent starts it | The work is finished, or it needs the developer |
-| Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, the change outgrows its plan estimate, or an acceptance test looks wrong | The developer answers, approves or resizes; the task goes back to In progress |
+| Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, or the change outgrows its plan estimate | The developer answers, approves or resizes; the task goes back to In progress |
 | Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (Ready) |
 | Done | Accepted | The pull request that set this status is merged | Never; the file stays in the archive |
 
@@ -198,12 +204,49 @@ writes the tests that judge it.
 
 | Role | Gets | Produces |
 |---|---|---|
-| Test writer | The task file and the contract document | Failing acceptance tests, in one commit, listed in the task file |
-| Implementer | The task file, the project documents and the failing tests | Code that passes them, its own unit tests, and the pull request |
+| Test writer | The task file and the contract document | Failing acceptance tests that cover each criterion and its edge cases, in one commit, listed in the task file; questions on what the criteria don't settle |
+| Implementer | The task file, the project documents and the failing tests | A plan, the approval of the tests, code that passes them, its own unit tests, and the pull request |
+
+The implementer works in this order:
+
+1. It writes the plan.
+2. It reviews the acceptance tests against the plan and the criteria.
+3. It adds its own questions and stated defaults.
+4. It stops if a blocking question is open or the task is Guided. Otherwise it records its approval
+   of the tests in Evidence and continues.
+5. It implements. The acceptance tests stay untouched.
+
+The review approves the tests only when all of these hold:
+
+- Every criterion ID has at least one test.
+- Every test belongs to a criterion.
+- Tests use only the task's boundary, never internal code.
+- Each test asserts what its criterion says, and matches the plan.
+- The tests fail because the behaviour is missing.
 
 The test writer runs on a cheaper model, because turning clear acceptance criteria into tests needs
-little reasoning. A task that needs more sets its `test model`. The main session only hands work to
-the two agents, so it stays small. Tasks marked Developer have no agents.
+little reasoning. A task that needs more sets its `test model`. The test writer's work ends with
+its commit; a later fix to the tests comes from a fresh test writer. The main session only hands
+work to the two agents, so it stays small. Tasks marked Developer have no agents.
+
+### Questions
+
+Questions live in the task file's Questions section, each naming its criterion and who wrote it:
+
+```text
+- [blocking] C2 (test-writer): Is a blank name the same as a missing one?
+  - Answer (developer): Yes.
+  - Cause: unclear task
+- C3 (implementer): The sort order isn't stated.
+  - Default (implementer): Newest first.
+```
+
+- Either agent may write a question. Only the developer answers a blocking question.
+- An agent answers a non-blocking question only with a stated default.
+- A mismatch between the plan and a test is always a question, never a silent fix.
+- An edge case the tests miss is a non-blocking question, unless it leaves a criterion untested.
+- A blocking question's answer sets its cause. The causes across tasks show how to write better
+  tasks.
 
 ### Definition of Ready
 
@@ -211,6 +254,7 @@ the two agents, so it stays small. Tasks marked Developer have no agents.
 - Each acceptance criterion describes behaviour seen at the task's boundary (an API, a command, a
   screen, a file), so a test can be written before the code. Where no test can exist, evidence
   shows it.
+- Each acceptance criterion has its criterion ID.
 - Its autonomy is set.
 - The tasks it depends on are named.
 - No blocking question is open.
@@ -221,6 +265,7 @@ the two agents, so it stays small. Tasks marked Developer have no agents.
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
 - The acceptance tests were committed before the code and have not changed since. The acceptance
   test check in CI enforces this.
+- The implementer approved the acceptance tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.
@@ -238,8 +283,17 @@ which also proves the task file is now enough on its own. A task marked Agent th
 was labeled too high and becomes Guided. When the same kind of miss happens again, it becomes a
 principle or a check.
 
-When the implementer finds an acceptance test that looks wrong, it stops and the task goes to
-Waiting. The developer decides, and the test writer makes any fix in a new acceptance test commit.
+When the implementer finds an acceptance test that looks wrong, at review or later while
+implementing, it asks a blocking question and the task goes to Waiting. The developer looks into it
+and sets the cause:
+
+| Cause | Fix |
+|---|---|
+| Unclear task | The criterion is fixed, then a fresh test writer and a fresh implementer run |
+| Wrong test | A fresh test writer fixes the test, then a fresh implementer runs |
+| Wrong implementation | The test stays, and a fresh implementer runs |
+
+A wrong test found only while implementing also shows the review missed it.
 
 A problem found after a task is Done gets a new task. The archived task stays a record of what was
 accepted; it gains a note pointing to the new task and, if its autonomy proved too high, the

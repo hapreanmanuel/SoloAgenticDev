@@ -44,7 +44,8 @@ check says what to do instead. The developer's review covers what no check can.
 
 An agent that writes both the code and its tests tests what it built, not what was asked. The
 tests come from a separate agent that sees only the task, before any code exists. That agent runs
-on a cheaper model, so the independence costs little.
+on a cheaper model, so the independence costs little. The implementer reviews the tests before it
+writes code and never changes them; a test it disagrees with goes to the developer.
 
 ## Fix the task, then retry
 
