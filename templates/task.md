@@ -7,6 +7,8 @@ autonomy:            # Agent | Guided | Developer
 acceptance criteria:
   -
 depends on: []       # task numbers
+test model:          # optional: sonnet | opus | haiku; empty uses the test writer's default
+acceptance tests:    # filled by the test writer, one path per line
 ---
 
 ## Plan
