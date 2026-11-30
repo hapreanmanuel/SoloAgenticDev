@@ -33,8 +33,9 @@ The path to a task file. Read the task file and the project documents it needs.
 7. Implement. Add unit tests for the design you choose.
 8. Run all project checks until they pass.
 9. Fill in evidence for each criterion under Evidence.
-10. Set the status to Done, move the task file to `tasks/done/`, commit, push and open the pull
-    request. List the stated defaults in its description.
+10. Set the status to Done, move the task file to `tasks/done/` and remove it from
+    `tasks/order.md`. Commit, push and open the pull request. List the stated defaults in its
+    description.
 
 If the task file already has your plan and an approval, continue from where the developer's answers
 leave it.

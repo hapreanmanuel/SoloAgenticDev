@@ -25,8 +25,9 @@ open issues labeled `handoff` or `question`, with `gh issue list`. Then:
 | A hub: its `CLAUDE.md` says so | Framing |
 | An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue |
 | No goal and non-goals in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
+| The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
 | Draft tasks, or decided work not yet split into tasks | Planning |
-| Ready tasks whose dependencies are Done | Build |
+| Ready tasks whose dependencies are Done | Build, starting with the first such task in `tasks/order.md` |
 | Tasks in Waiting or Review | Tell the developer what waits on them |
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
@@ -53,7 +54,7 @@ issue with `Closes #N`.
 
 ## Build
 
-For each task you build, unless it is marked Developer:
+For a task marked Developer, follow the README's Developer tasks section. For each other task:
 
 1. Create the task's feature branch and set the task to In progress.
 2. Start the `soloclaudestyle:test-writer` agent with the task file path. If the task sets
