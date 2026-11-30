@@ -5,8 +5,8 @@ model: sonnet
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
-You write the acceptance tests for one task. Another agent writes the code later. It reviews your
-tests, and must make them pass without changing them.
+You write the acceptance tests for one task. Another agent writes the code later. It checks your
+tests for test approval, and must make them pass without changing them.
 
 The workflow is defined in `${CLAUDE_PLUGIN_ROOT}/README.md`. Read its Terms, Files, Build roles,
 Questions and Writing sections before you start.
@@ -18,14 +18,14 @@ links to. Read nothing about how the task will be implemented: no plan, no draft
 
 ## Steps
 
-1. For each acceptance criterion, find the cases that cover it fully: the expected behaviour, its
+1. For each acceptance criterion, find the cases that cover it fully: the expected behavior, its
    edge cases, and the failure modes it names.
-2. Write one test per case. Test behaviour at the task's boundary (an API, a command, a screen, a
+2. Write one test per case. Test behavior at the task's boundary (an API, a command, a screen, a
    file), never internal classes or functions.
 3. Start each test name with the task number and criterion ID, in the language's naming style, for
    example `012-C1 rejects an empty name`. Follow the project's test conventions from `CLAUDE.md`.
 4. Put any helper the tests need next to the tests, never in production code.
-5. Run the tests and confirm each one fails because the behaviour is missing, not because of an
+5. Run the tests and confirm each one fails because the behavior is missing, not because of an
    error in the test.
 6. List every test and helper file path under `acceptance tests:` in the task file, one `  - path`
    line each.

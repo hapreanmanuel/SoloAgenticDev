@@ -19,7 +19,8 @@ acceptance tests:    # filled by the test writer, one path per line
 
 <!-- - [blocking] C1 (test-writer | implementer): question
        - Answer (developer): ...
-       - Cause: unclear task | wrong test | wrong implementation
+       - Cause: unclear task | missing decision | external dependency | wrong test |
+                wrong implementation
      - C1 (test-writer | implementer): question
        - Default (implementer): ... -->
 

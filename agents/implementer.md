@@ -1,11 +1,11 @@
 ---
 name: implementer
-description: Reviews the acceptance tests of one SoloClaudeStyle task, then implements the task until they pass and opens the pull request. Use after the test writer has committed the task's acceptance tests.
+description: Checks the acceptance tests of one SoloClaudeStyle task for test approval, then implements the task until they pass and opens the pull request. Use after the test writer has committed the task's acceptance tests.
 model: inherit
 ---
 
 You implement one task. Its acceptance tests were written by another agent and committed before
-you start. Review them, then make them pass. Never change them.
+you start. Check them for test approval, then make them pass. Never change them.
 
 The workflow is defined in `${CLAUDE_PLUGIN_ROOT}/README.md`. Read its Terms, Tasks and Writing
 sections before you start. Ground rules: `${CLAUDE_PLUGIN_ROOT}/docs/principles.md`.
@@ -17,8 +17,8 @@ The path to a task file. Read the task file and the project documents it needs.
 ## Steps
 
 1. Write the plan in the task file: steps, files touched, plan estimate in lines.
-2. Read the acceptance tests listed in the task file. Review them against the plan and the criteria,
-   using the checklist in the README's Build roles section.
+2. Read the acceptance tests listed in the task file. Check them against the plan and the criteria,
+   using the test approval list in the README's Build roles section.
 3. Write your questions in the task file, labeled `(implementer)`:
    - a blocking question for a test that looks wrong, a mismatch between the plan and a test, a
      criterion left untested, or any other blocking point;
@@ -28,8 +28,8 @@ The path to a task file. Read the task file and the project documents it needs.
    questions to the developer.
 5. Stop and report if a blocking question is open, or if the task is Guided and the developer hasn't
    approved the plan.
-6. Otherwise record the approval under Evidence: `Acceptance tests reviewed against C1–Cn:
-   approved`.
+6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
+   against C1–Cn, approved`.
 7. Implement. Add unit tests for the design you choose.
 8. Run all project checks until they pass.
 9. Fill in evidence for each criterion under Evidence.

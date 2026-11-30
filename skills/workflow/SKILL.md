@@ -64,11 +64,6 @@ For each task you build, unless it is marked Developer:
    request. Set the task to Waiting or Review to match.
 
 When the developer answers a blocking question, write the answer and its cause under the question
-in the task file. Then resume from the fix the README's Misses section gives for that cause:
-
-- unclear task: fix the criterion with the developer, then start a fresh test writer and a fresh
-  implementer;
-- wrong test: start a fresh test writer, then a fresh implementer;
-- wrong implementation, or any other answer: start a fresh implementer.
+in the task file. Then resume from the fix the README's Questions section gives for that cause.
 
 Do the task's work only through these agents, so the main session stays small.
