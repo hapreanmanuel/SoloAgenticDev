@@ -67,4 +67,9 @@ For a task marked Developer, follow the README's Developer tasks section. For ea
 When the developer answers a blocking question, write the answer and its cause under the question
 in the task file. Then resume from the fix the README's Questions section gives for that cause.
 
+When the developer sends a pull request back at PR review, it is a miss. Write the miss and its
+cause under the task file's Notes, raise `misses`, and set the status to In progress. Fix the
+source with the developer first, then resume from the fix the Questions section gives for that
+cause, on the same branch and pull request.
+
 Do the task's work only through these agents, so the main session stays small.

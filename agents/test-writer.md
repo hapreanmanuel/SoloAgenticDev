@@ -35,7 +35,8 @@ links to. Read nothing about how the task will be implemented: no plan, no draft
    where NNN is the task number.
 
 If the task already has acceptance tests, a test or criterion was found wrong. Read the blocking
-question and its answer, change only what they require, and commit the same way.
+question and its answer, or the miss and its cause under Notes. Change only what they require, and
+commit the same way.
 
 ## Stop and report instead of guessing
 

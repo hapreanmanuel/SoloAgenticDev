@@ -53,11 +53,11 @@ tests come from a separate agent that sees only the task, before any code exists
 on a cheaper model, so the independence costs little. The implementer approves the tests before it
 writes code and never changes them; a test it disagrees with goes to the developer.
 
-## Fix the task, then retry
+## Fix the source, then continue
 
 When work comes back wrong, the fix goes where the cause is: the task, the documents, or a new
-check. A fresh agent then retries from the fixed task. Correcting an agent in conversation fixes
-one result; fixing the source fixes the next ones.
+check. The work then continues from the fixed task, on the same pull request. Correcting an agent
+in conversation fixes one result; fixing the source fixes the next ones.
 
 ## No secret leaks
 
