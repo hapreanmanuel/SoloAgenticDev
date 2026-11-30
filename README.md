@@ -41,7 +41,7 @@ Each round of work in a project runs through three steps, one per pillar. In a h
 before them and hands each project its work.
 
 ```mermaid
-flowchart TB
+flowchart BT
     subgraph hub["Hub: one per product"]
         framing["<b>Framing</b><br/>alignment, product level"]
     end
