@@ -44,13 +44,13 @@ are defined in the [README](../README.md#terms).
 
 A rule that matters is checked at the end of the work by a test, the build or CI, not left to
 instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
-check says what to do instead. The developer's review covers what no check can.
+check says what to do instead. The developer's PR review covers what no check can.
 
 ## The writer doesn't grade its own work
 
 An agent that writes both the code and its tests tests what it built, not what was asked. The
 tests come from a separate agent that sees only the task, before any code exists. That agent runs
-on a cheaper model, so the independence costs little. The implementer reviews the tests before it
+on a cheaper model, so the independence costs little. The implementer approves the tests before it
 writes code and never changes them; a test it disagrees with goes to the developer.
 
 ## Fix the task, then retry

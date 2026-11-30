@@ -42,7 +42,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | Blocking questions and stated defaults | Claude keeps working without guessing on what matters |
 | Fix at the source, sorted by cause | Turns each miss into a better task, rule or doc |
 | A separate test writer before the implementer | The code's author never writes the tests that judge it |
-| Discovery in a fixed order, with a sceptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
+| Discovery in a fixed order, with a skeptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
 | Hub, Framing and handoffs | One product can span several codebases, each kept to its own scope |
 
 ## Left out

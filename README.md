@@ -1,38 +1,47 @@
 # SoloClaudeStyle
 
 A workflow for one developer building software with Claude, packaged as a Claude Code plugin.
-Provides a structure to follow and standardized artefacts to manage the lifecycle of each project.
+Provides a structure to follow and standardized artifacts to manage the lifecycle of each project.
 
 ## Purpose
 
 A solo developer working with Claude plays every role at once: product owner, analyst, architect
 and QA. Without structure, what was agreed lives in the developer's head and in whatever one
 session remembers. New sessions spend their start rebuilding the same understanding, and long
-sessions grow costly. When a task is vague, an agent working alone is more likely to fail, or
-worse, to produce something that looks right and hides a flaw.
+sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
+it may produce something that looks right and hides a flaw.
 
 SoloClaudeStyle makes working with Claude more productive. It borrows from Scrum and adapts it to
 agentic development. Not every task suits an agent equally: some can be handled alone with high
-confidence, others need the developer. Each task is labeled by how much autonomy it can take, so
-work that needs a person gets one, and work that doesn't lands right the first time.
+confidence, others need the developer. Each task carries a label for how much autonomy it can
+take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by checks.
+
+## Non-goals
+
+- Teams. The workflow assumes one developer who holds every role.
+- Project management. It has no sprints, points, velocity or reports.
+- A fixed structure above the project. A hub is there for the developer who works that way, never
+  required.
+- A replacement for CI. It adds checks to a project's CI, it doesn't provide one.
 
 ## Pillars
 
 **Alignment: a common understanding of goal and scope.** Claude questions the developer until
-goals, non-goals and decisions with their trade-offs are settled, and writes the result into the
+goals, non-goals and decisions with their trade-offs are settled. It writes the result into the
 project's documents. The agreement lives in the project, not in a session, so the developer and
 every agent start from the same understanding. Produces: the README's goal and non-goals,
 `docs/decisions.md`, and the documents the project needs. In a hub, Framing applies the same pillar
 to the whole product and produces handoffs.
 
 **Breakdown: work split into small, uniformly described tasks.** Each task has a goal, acceptance
-criteria and an autonomy label, and is clear enough that an agent can do it from the task file and
-the documents alone. Tasks that don't depend on each other can run in parallel. Produces: task files.
+criteria and an autonomy label. It is clear enough that an agent can do it from the task file and
+the documents alone. Tasks that don't depend on each other can run in parallel. Produces: task
+files.
 
 **Verification: done is proven, not claimed.** Acceptance criteria become tests written before the
 code, and project rules become build and CI checks. Complex tasks can still drift from the
-standards over many iterations; the plan's size estimate caps the scope, a miss is retried by a
-fresh agent from a clearer task, and the developer reviews what no check covers. Produces: tests,
+standards over many iterations. The plan estimate caps the scope. After a miss, a fresh agent
+retries from a clearer task. The developer's PR review covers what no check can. Produces: tests,
 checks, evidence, a pull request.
 
 ## Loop
@@ -69,7 +78,7 @@ flowchart BT
 | Framing | Alignment, for the product | Developer and Claude together, in the hub | Which projects the product needs, what each covers, which project owns new work | Each project the work touches has its handoff |
 | Discovery | Alignment | Developer and Claude together | Goals, non-goals, priorities, blocking questions | The decisions are written and no blocking question is open |
 | Planning | Breakdown | Developer and Claude together | Definition of Ready, autonomy, order, which tasks run in parallel | The agreed tasks are Ready |
-| Build | Verification | Per task, a test writer agent then an implementer agent; the developer reviews and merges | Definition of Done | Every task is Done |
+| Build | Verification | Per task, a test writer agent then an implementer agent; the developer does the PR review and merges | Definition of Done | Every task is Done |
 
 In discovery Claude leads with questions: what the work is for, who it serves, what is out of
 scope, which options exist and what each costs. Claude names weak spots and unclear points instead
@@ -77,21 +86,21 @@ of filling them in. Discovery runs in this order:
 
 1. An overview of the domain: its parts and their trade-offs, before any decision is asked for.
 2. Users and what they do.
-3. Behaviour: what the project does for them.
+3. Behavior: what the project does for them.
 4. Interfaces to other systems.
 5. Data.
 6. Technology.
 
 Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
-parked as an Open decision until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
-developer defends the decisions in their own words. Each decision then states its cost now, its
-cost if added later, and whether the first release builds it or only designs it.
+parked as an Open decision until its turn. After each topic, Claude plays a skeptical reviewer from
+the domain and the developer defends the decisions in their own words. Each decision then states
+its cost now, its cost if added later, and whether the first release builds it or only designs it.
 
-The loop has four ways back:
+Besides discovery, planning and build in order, the loop has four paths:
 
 - A **blocking question** during build goes to the developer. The answer often becomes a new
   decision.
-- A **miss** at review sends the task back to Ready with a clearer task file, and a fresh agent
+- A **miss** at PR review sends the task back to Ready with a clearer task file, and a fresh agent
   retries it.
 - A task that is **Done** updates the project documents and moves to the archive. The next round
   starts from them.
@@ -104,9 +113,10 @@ The project documents hold what is true; archived tasks hold what was done.
 ## Hub
 
 The hub is the developer's home for a product. It holds everything outside the scope of the
-product's projects: the idea and the reasons behind it, research, option comparisons, the
-developer's own goals, and business questions such as cost, hosting, or how the product reaches
-people. When a product has several projects, the hub also holds how they fit together.
+product's projects. That covers the idea and the reasons behind it, research, option comparisons
+and the developer's own goals. It also covers business questions such as cost, hosting, or how the
+product reaches people. When a product has several projects, the hub also holds how they fit
+together.
 
 Any work can start in the hub. The hub stays shallow: it decides what is needed and which project
 owns it, and hands the rest to the projects.
@@ -160,8 +170,8 @@ absolute path.
 
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
-exists, it records an Open decision and asks the hub: a comment on the handoff the question is
-about, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
+exists, it records an Open decision and asks the hub. The question is a comment on the handoff it
+concerns, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
 Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
 
 ## Terms
@@ -175,11 +185,16 @@ Open decision names the issue, and becomes Agreed once the hub's answer is absor
 | Handoff | An issue the hub opens on a project's repository to pass it work. See [Handoffs](#handoffs) |
 | Feature | A capability the project gains, described in the project documents and split into tasks |
 | Task | One piece of a feature that can be built and checked on its own, recorded in one task file. A code task ends in one pull request |
+| Chore | A change that adds no behavior at a boundary, made without a task file. See [Chores](#chores) |
+| Boundary | Where a task's behavior is seen from outside: a signature, an endpoint, a command, a screen or a file. The task names it before any test is written |
 | Acceptance criteria | Checkable statements that prove a task works. Each has a fixed ID within its task, `C1`, `C2` and so on, which tests and questions name |
-| Autonomy | How far an agent can take a task on its own. **Agent**: checks cover every acceptance criterion; the agent works alone and the developer reviews the pull request. **Guided**: part of the result can't be checked (look and feel, judgment, external systems); the developer approves the plan before code and reviews closely. **Developer**: needs a person (accounts, real-world testing, decisions); an agent helps at most |
+| Autonomy | How far an agent can take a task on its own. **Agent**: checks cover every acceptance criterion; the agent works alone and the developer does the PR review. **Guided**: part of the result can't be checked (look and feel, judgment, external systems); the developer approves the plan before code and does a close PR review. **Developer**: needs a person (accounts, real-world testing, decisions); an agent helps at most |
 | Plan estimate | The number of lines the plan expects to change. If the change grows past twice the estimate, work stops and the task goes to Waiting, so the developer can split it or accept the new size |
 | Blocking question | An open point about something irreversible, a contract, the data model, scope or money. It stops the task until the developer answers |
-| Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at review |
+| Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at PR review |
+| Test approval | The implementer's check of the acceptance tests against its plan and the criteria, before it writes code. See [Build roles](#build-roles) |
+| PR review | The developer's check of a pull request before merging it: what no check covers. See [Definition of Done](#definition-of-done) |
+| Decision status | **Open**: not settled yet; names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: points to the decision that replaces it |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it |
@@ -193,7 +208,7 @@ Every project has:
 |---|---|---|
 | `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
-| `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, cost, reason | Both |
+| `docs/decisions.md` | One entry per decision, from [templates/decision.md](templates/decision.md): status, context, options with their trade-offs, choice, cost now and if added later, whether the first release builds it, reason | Both |
 
 A hub has the same three. Its README holds the product idea, the developer's goals and the list of
 projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
@@ -218,6 +233,8 @@ docs/
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
 tasks/
+  order.md                the build order of open tasks
+  import-users.md         a Draft, not yet numbered
   014-export-to-csv.md    open tasks
   done/
     001-project-setup.md  archived tasks
@@ -235,6 +252,8 @@ tasks/
   `*.schema.json`, and are linked from the document they belong to.
 - A task file is named `NNN-short-name.md`: a three-digit number, then two to five words from its
   title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
+- A Draft task file has no number yet: `short-name.md`. Planning adds the next number when the task
+  becomes Ready, so agents working in parallel never pick the same one.
 - Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
@@ -261,26 +280,32 @@ same way:
 ## Tasks
 
 Each task is one file in `tasks/`, archived to `tasks/done/` once Done (see [Files](#files)). The
-number in its name is its identity and its place in the order. Template:
+number in its name is its identity, never its place in the order. Template:
 [templates/task.md](templates/task.md).
 
-The first lines of every task file hold its title, feature, goal and autonomy, so one search over
-`tasks/done/` lists what has been built, by feature.
+`tasks/order.md` holds the order: every numbered task not yet Done, one file name per line, in the
+order the developer wants them built. Planning changes the order. The next task is the first one in
+the list whose dependencies are Done. The pull request that makes a task Done removes it from the
+list.
+
+The first lines of every task file hold its title, feature, goal and autonomy. One search over
+`tasks/done/` then lists what has been built, by feature.
 
 ### Statuses
 
 | Status | Meaning | Enters when | Leaves when |
 |---|---|---|---|
-| Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning |
-| Ready | Clear enough to start | Agreed in planning | An agent starts it, once every task it depends on is Done |
-| In progress | Being worked on | The agent starts it | The work is finished, or it needs the developer |
+| Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning, which gives it its number |
+| Ready | Clear enough to start | Agreed in planning | An agent starts it, or the developer for a Developer task, once every task it depends on is Done |
+| In progress | Being worked on | The agent or the developer starts it | The work is finished, or it needs the developer |
 | Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, or the change outgrows its plan estimate | The developer answers, approves or resizes; the task goes back to In progress |
 | Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (Ready) |
-| Done | Accepted | The pull request that set this status is merged | Never; the file stays in the archive |
+| Done | Accepted | The pull request that set this status is merged, or a Developer task's evidence is recorded | Never; the file stays in the archive |
 
-The pull request sets the status to Done and moves the task file to `tasks/done/`, so the task
-becomes Done and archived exactly when it is merged. Waiting and Review are the tasks that wait on
-the developer.
+The pull request sets the status to Done and moves the task file to `tasks/done/`. The task
+becomes Done and archived exactly when the developer merges it. Waiting and Review are the tasks
+that wait on the developer. A Developer task can end without a pull request; see
+[Developer tasks](#developer-tasks).
 
 ### Build roles
 
@@ -295,24 +320,34 @@ writes the tests that judge it.
 The implementer works in this order:
 
 1. It writes the plan.
-2. It reviews the acceptance tests against the plan and the criteria.
+2. It checks the acceptance tests against the plan and the criteria, for test approval.
 3. It adds its own questions and stated defaults.
-4. It stops if a blocking question is open or the task is Guided. Otherwise it records its approval
-   of the tests in Evidence and continues.
+4. It stops if a blocking question is open or the task is Guided. Otherwise it records the test
+   approval in Evidence and continues.
 5. It implements. The acceptance tests stay untouched.
 
-The review approves the tests only when all of these hold:
+Test approval needs all of these:
 
 - Every criterion ID has at least one test.
 - Every test belongs to a criterion.
 - Tests use only the task's boundary, never internal code.
 - Each test asserts what its criterion says, and matches the plan.
-- The tests fail because the behaviour is missing.
+- The tests fail because the behavior is missing. A compile failure counts only where the missing
+  piece is the boundary the task names.
 
 The test writer runs on a cheaper model, because turning clear acceptance criteria into tests needs
 little reasoning. A task that needs more sets its `test model`. The test writer's work ends with
 its commit; a later fix to the tests comes from a fresh test writer. The main session only hands
-work to the two agents, so it stays small. Tasks marked Developer have no agents.
+work to the two agents, so it stays small.
+
+### Developer tasks
+
+A Developer task has no agents. The developer starts it and does the work, and Claude helps where
+asked. It has no acceptance tests: evidence shows each criterion. Once Claude or the developer
+records that evidence in the task file, the task is Done. If the task changed files, its pull
+request sets Done and archives it, as for any task. Otherwise the next pull request moves its file
+to `tasks/done/`. The Definition of Done items about acceptance tests, test approval and stated
+defaults don't apply.
 
 ### Questions
 
@@ -333,13 +368,25 @@ Questions live in the task file's Questions section, each naming its criterion a
 - A blocking question's answer sets its cause. The causes across tasks show how to write better
   tasks.
 
+| Cause | Fix |
+|---|---|
+| Unclear task | The criterion is fixed, then a fresh test writer and a fresh implementer run |
+| Missing decision | The decision is added to the documents, then a fresh implementer runs |
+| External dependency | The developer settles what the task waits on outside the project, then a fresh implementer runs |
+| Wrong test | A fresh test writer fixes the test, then a fresh implementer runs |
+| Wrong implementation | The test stays, and a fresh implementer runs |
+
+A decision that changes a criterion makes the cause an unclear task.
+
 ### Definition of Ready
 
 - The goal is one clear sentence.
-- Each acceptance criterion describes behaviour seen at the task's boundary (an API, a command, a
-  screen, a file), so a test can be written before the code. Where no test can exist, evidence
-  shows it.
+- Each acceptance criterion describes behavior seen at the task's boundary (an API, a command, a
+  screen, a file). The test writer can then write a test before the code exists. Where no test can
+  exist, evidence shows it.
 - Each acceptance criterion has its criterion ID.
+- Its boundary is named: a signature, endpoint, command, screen or file, or a link to the document
+  that defines it, such as a contract.
 - Its autonomy is set.
 - The tasks it depends on are named.
 - No blocking question is open.
@@ -362,27 +409,44 @@ Questions live in the task file's Questions section, each naming its criterion a
 
 ### Misses
 
-When a task comes back wrong, its file is fixed first: a clearer goal, sharper acceptance criteria,
-a missing decision added to the documents. The task goes back to Ready and a fresh agent retries it,
-which also proves the task file is now enough on its own. A task marked Agent that keeps missing
-was labeled too high and becomes Guided. When the same kind of miss happens again, it becomes a
-principle or a check.
+A miss is a task the developer sends back at PR review. Its file is fixed first: a clearer goal,
+sharper acceptance criteria, a missing decision added to the documents. The task goes back to Ready
+and a fresh agent retries it, which also proves the task file is now enough on its own.
 
-When the implementer finds an acceptance test that looks wrong, at review or later while
-implementing, it asks a blocking question and the task goes to Waiting. The developer looks into it
-and sets the cause:
+Each miss raises the task's `misses` count:
 
-| Cause | Fix |
-|---|---|
-| Unclear task | The criterion is fixed, then a fresh test writer and a fresh implementer run |
-| Wrong test | A fresh test writer fixes the test, then a fresh implementer runs |
-| Wrong implementation | The test stays, and a fresh implementer runs |
+- A second miss on an Agent task shows its label was too high. It becomes Guided.
+- A miss on a Guided task shows it is too large or needs a person. Planning splits it, or it
+  becomes Developer.
 
-A wrong test found only while implementing also shows the review missed it.
+When the same kind of miss happens again, it becomes a principle or a check.
+
+When the implementer finds an acceptance test that looks wrong, it asks a blocking question and the
+task goes to Waiting. This holds during test approval and later while implementing. The developer
+looks into it and sets the cause: an unclear task, a wrong test or a wrong implementation. The
+[Questions](#questions) table gives the fix for each.
+
+A wrong test found only while implementing also shows that test approval missed it.
 
 A problem found after a task is Done gets a new task. The archived task stays a record of what was
-accepted; it gains a note pointing to the new task and, if its autonomy proved too high, the
+accepted. It gains a note pointing to the new task and, if its autonomy proved too high, the
 corrected label.
+
+## Chores
+
+A chore is a change that adds no behavior at a boundary. Examples are a typo, a dependency bump, a
+refactor, or a bug fix where the documents or existing checks already say what is right. A chore
+has no task file and no build roles:
+
+1. Claude makes the change on its own branch.
+2. A bug fix adds a regression test that fails before the fix.
+3. All project checks pass.
+4. The pull request says that the change is a chore, and why.
+
+Claude decides that a change is a chore. The developer can overrule that at PR review, and the
+change then becomes a task. A change that touches a contract, the data model, or anything
+irreversible is never a chore. If a chore turns out to touch one, Claude stops and captures it as
+a Draft task.
 
 ## Further reading
 
