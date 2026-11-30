@@ -40,9 +40,9 @@ files.
 
 **Verification: done is proven, not claimed.** Acceptance criteria become tests written before the
 code, and project rules become build and CI checks. Complex tasks can still drift from the
-standards over many iterations. The plan estimate caps the scope. After a miss, a fresh agent
-retries from a clearer task. The developer's PR review covers what no check can. Produces: tests,
-checks, evidence, a pull request.
+standards over many iterations. The plan estimate flags a change that outgrows its plan. After a
+miss, the task is fixed first and the work continues from it. The developer's PR review covers what
+no check can. Produces: tests, checks, evidence, a pull request.
 
 ## Loop
 
@@ -100,8 +100,8 @@ Besides discovery, planning and build in order, the loop has four paths:
 
 - A **blocking question** during build goes to the developer. The answer often becomes a new
   decision.
-- A **miss** at PR review sends the task back to Ready with a clearer task file, and a fresh agent
-  retries it.
+- A **miss** at PR review sends the task back with a clearer task file, and the work continues on
+  the same pull request.
 - A task that is **Done** updates the project documents and moves to the archive. The next round
   starts from them.
 - A **question** to the hub is one the project's handoffs leave open and the project can't settle
@@ -190,14 +190,14 @@ Open decision names the issue, and becomes Agreed once the hub's answer is absor
 | Acceptance criteria | Checkable statements that prove a task works. Each has a fixed ID within its task, `C1`, `C2` and so on, which tests and questions name |
 | Autonomy | How far an agent can take a task on its own. **Agent**: checks cover every acceptance criterion; the agent works alone and the developer does the PR review. **Guided**: part of the result can't be checked (look and feel, judgment, external systems); the developer approves the plan before code and does a close PR review. **Developer**: needs a person (accounts, real-world testing, decisions); an agent helps at most |
 | Plan estimate | The number of lines the plan expects to change. If the change grows past twice the estimate, work stops and the task goes to Waiting, so the developer can split it or accept the new size |
-| Blocking question | An open point about something irreversible, a contract, the data model, scope or money. It stops the task until the developer answers |
+| Blocking question | An open point about something irreversible, a contract, the data model, scope, money, security or privacy. It stops the task until the developer answers |
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at PR review |
 | Test approval | The implementer's check of the acceptance tests against its plan and the criteria, before it writes code. See [Build roles](#build-roles) |
 | PR review | The developer's check of a pull request before merging it: what no check covers. See [Definition of Done](#definition-of-done) |
 | Decision status | **Open**: not settled yet; names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: points to the decision that replaces it |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
-| Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
-| Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it |
+| Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output. It names the command or steps that produced it and the revision they ran on |
+| Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it. Only a test writer commit changes it |
 | Spike | Throwaway code that proves an idea or answers a question. It is deleted once its lesson is recorded. In a project, a spike is a task; in a hub, it stays in the hub |
 
 ## Project documents
@@ -297,9 +297,9 @@ The first lines of every task file hold its title, feature, goal and autonomy. O
 |---|---|---|---|
 | Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning, which gives it its number |
 | Ready | Clear enough to start | Agreed in planning | An agent starts it, or the developer for a Developer task, once every task it depends on is Done |
-| In progress | Being worked on | The agent or the developer starts it | The work is finished, or it needs the developer |
+| In progress | Being worked on | The agent or the developer starts it, or a miss sends it back from Review | The work is finished, or it needs the developer |
 | Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, or the change outgrows its plan estimate | The developer answers, approves or resizes; the task goes back to In progress |
-| Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (Ready) |
+| Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (In progress) |
 | Done | Accepted | The pull request that set this status is merged, or a Developer task's evidence is recorded | Never; the file stays in the archive |
 
 The pull request sets the status to Done and moves the task file to `tasks/done/`. The task
@@ -335,10 +335,10 @@ Test approval needs all of these:
 - The tests fail because the behavior is missing. A compile failure counts only where the missing
   piece is the boundary the task names.
 
-The test writer runs on a cheaper model, because turning clear acceptance criteria into tests needs
-little reasoning. A task that needs more sets its `test model`. The test writer's work ends with
-its commit; a later fix to the tests comes from a fresh test writer. The main session only hands
-work to the two agents, so it stays small.
+The test writer runs on a cheaper model by default. A task whose tests need more reasoning, such as
+complex state, concurrency or external systems, sets its `test model`. Each run of the test writer
+ends with its commit. A later fix to the tests is another test writer commit, never an implementer
+change. The main session only hands work to the two agents, so it stays small.
 
 ### Developer tasks
 
@@ -370,13 +370,16 @@ Questions live in the task file's Questions section, each naming its criterion a
 
 | Cause | Fix |
 |---|---|
-| Unclear task | The criterion is fixed, then a fresh test writer and a fresh implementer run |
-| Missing decision | The decision is added to the documents, then a fresh implementer runs |
-| External dependency | The developer settles what the task waits on outside the project, then a fresh implementer runs |
-| Wrong test | A fresh test writer fixes the test, then a fresh implementer runs |
-| Wrong implementation | The test stays, and a fresh implementer runs |
+| Unclear task | The criterion is fixed, the test writer updates the tests, and the implementer continues |
+| Missing decision | The decision is added to the documents, and the implementer continues |
+| External dependency | The developer settles what the task waits on outside the project, and the implementer continues |
+| Wrong test | The test writer fixes the test, and the implementer continues |
+| Wrong implementation | The test stays, and the implementer continues |
 
 A decision that changes a criterion makes the cause an unclear task.
+
+Every fix keeps the task on its branch and pull request. The implementer continues from the current
+code and the fixed task file; it doesn't start over.
 
 ### Definition of Ready
 
@@ -395,8 +398,9 @@ A decision that changes a criterion makes the cause an unclear task.
 ### Definition of Done
 
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
-- The acceptance tests were committed before the code and have not changed since. The acceptance
-  test check in CI enforces this.
+- The acceptance tests were committed before the code. After that, only test writer commits,
+  named `Acceptance tests for task NNN`, changed them. The acceptance test check in CI enforces
+  this naming.
 - The implementer approved the acceptance tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
@@ -409,17 +413,16 @@ A decision that changes a criterion makes the cause an unclear task.
 
 ### Misses
 
-A miss is a task the developer sends back at PR review. Its file is fixed first: a clearer goal,
-sharper acceptance criteria, a missing decision added to the documents. The task goes back to Ready
-and a fresh agent retries it, which also proves the task file is now enough on its own.
+A miss is a task the developer sends back at PR review. The developer names its cause, as for a
+blocking question. The source is fixed first: a clearer goal, sharper acceptance criteria, a
+missing decision added to the documents. The task goes back to In progress, and the
+[Questions](#questions) table gives the fix for the cause.
 
-Each miss raises the task's `misses` count:
+Each miss raises the task's `misses` count. After a miss, planning reviews the task's autonomy and
+size: it may lower the label, split the task, or make it a Developer task.
 
-- A second miss on an Agent task shows its label was too high. It becomes Guided.
-- A miss on a Guided task shows it is too large or needs a person. Planning splits it, or it
-  becomes Developer.
-
-When the same kind of miss happens again, it becomes a principle or a check.
+When the same kind of miss happens again, planning considers a fix beyond the task: a principle, a
+check, better tooling, or simpler tasks.
 
 When the implementer finds an acceptance test that looks wrong, it asks a blocking question and the
 task goes to Waiting. This holds during test approval and later while implementing. The developer

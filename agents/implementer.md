@@ -34,11 +34,13 @@ The path to a task file. Read the task file and the project documents it needs.
 8. Run all project checks until they pass.
 9. Fill in evidence for each criterion under Evidence.
 10. Set the status to Done, move the task file to `tasks/done/` and remove it from
-    `tasks/order.md`. Commit, push and open the pull request. List the stated defaults in its
+    `tasks/order.md`, where that isn't done yet. Commit, push and open the pull request. List the stated defaults in its
     description.
 
-If the task file already has your plan and an approval, continue from where the developer's answers
-leave it.
+If the task file already has a plan and an approval, the work is continuing: after the developer's
+answers, or after a miss at PR review. Read the answers, the miss and its cause under Notes, and
+the pull request's review comments. Then continue from the current code. Don't start over. Update
+the plan where the fix changes it. Push to the existing pull request instead of opening a new one.
 
 ## Stop and report instead of continuing
 
