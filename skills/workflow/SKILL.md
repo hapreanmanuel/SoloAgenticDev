@@ -17,12 +17,13 @@ from them and keep their headings. The project chooses the headings of its other
 
 ## Finding the current step
 
-Read the folder's `README.md`, `CLAUDE.md`, `docs/`, `handoffs/` and `tasks/`, then:
+Read the folder's `README.md`, `CLAUDE.md`, `docs/` and `tasks/`. In a project, also list its
+open issues labeled `handoff` or `question`, with `gh issue list`. Then:
 
 | State | Step |
 |---|---|
 | A hub: its `CLAUDE.md` says so | Framing |
-| A handoff that no project document links to yet | Discovery, starting from that handoff |
+| An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue |
 | No goal and non-goals in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | Draft tasks, or decided work not yet split into tasks | Planning |
 | Ready tasks whose dependencies are Done | Build |
@@ -33,13 +34,22 @@ step, name the gap and propose the missing step instead of skipping it silently.
 
 ## Hub
 
-In a hub, work in Framing and follow the README's Hub rules. Keep every topic at the level of what is needed and which project
-owns it. When a topic is agreed for one project, or needs detail inside one project, say so and
-propose a handoff. Before you write a handoff, check it against the rules: no reason from the hub,
-no hub concern, no sibling project named.
+Follow the README's Hub section, and keep to the reads and writes its Between hub and projects
+table allows each side.
 
-In a project, when the handoffs don't settle something, record an Inferred decision, or write the
-question for the hub and stop.
+In a hub, work in Framing. Keep every topic at the level of what is needed and which project owns
+it. When a topic is agreed for one project, or needs detail inside one project, say so and propose
+a handoff. Before you open a handoff, check it against the rules: no reason from the hub, no hub
+concern, no sibling project named. Open it with `gh issue create` on the project's repository,
+labeled `handoff`, with the body from the template. Create the label first if the repository lacks
+it. To find work waiting on the hub, list the projects' open `question` issues and the open
+`handoff` issues with new comments. Answer on the issue. Never read a project's files.
+
+In a project, when the handoffs don't settle something, record an Inferred decision. Where no fair
+assumption exists, record an Open decision and ask on the project's own tracker: a comment on the
+handoff it concerns, or else a new issue labeled `question`. Then continue with other topics. When
+discovery absorbs a handoff or an answer, the pull request that updates the documents closes the
+issue with `Closes #N`.
 
 ## Build
 

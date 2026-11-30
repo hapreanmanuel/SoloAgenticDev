@@ -1,7 +1,7 @@
-# Handoff NNN: Title
-
-<!-- Written by the hub, never edited afterwards. The project's discovery absorbs it into the
-     project's own documents, in its own words. -->
+<!-- The body of an issue labeled `handoff` on the project's repository. The issue title is the
+     handoff's title. Nobody edits this body after the issue is opened. Questions and answers are
+     comments on the issue. The project's discovery absorbs it into the project's own documents,
+     in its own words. -->
 
 ## Purpose
 

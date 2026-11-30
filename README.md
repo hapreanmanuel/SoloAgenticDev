@@ -60,8 +60,8 @@ flowchart BT
         docs -- "next round" --> discovery
     end
 
-    hub == "handoff" ==> project
-    project -. "hub question,<br/>carried by the developer" .-> hub
+    hub == "handoff issue" ==> project
+    project -. "question, on the<br/>project's tracker" .-> hub
 ```
 
 | Step | Pillar | Who | Resolves | Ends when |
@@ -83,7 +83,7 @@ of filling them in. Discovery runs in this order:
 6. Technology.
 
 Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
-parked until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
+parked as an Open decision until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
 developer defends the decisions in their own words. Each decision then states its cost now, its
 cost if added later, and whether the first release builds it or only designs it.
 
@@ -95,8 +95,8 @@ The loop has four ways back:
   retries it.
 - A task that is **Done** updates the project documents and moves to the archive. The next round
   starts from them.
-- A **hub question** is one the project's handoffs leave open and the project can't settle alone.
-  The developer takes it to the hub, and the answer comes back as a new handoff. See
+- A **question** to the hub is one the project's handoffs leave open and the project can't settle
+  alone. The project asks it on its own issue tracker, and the hub answers there. See
   [Between hub and projects](#between-hub-and-projects).
 
 The project documents hold what is true; archived tasks hold what was done.
@@ -121,13 +121,17 @@ later round ends when each project the new work touches has its handoff.
 
 ### Handoffs
 
-A handoff passes work from the hub to a project. It is a file in the project's `handoffs/`
-folder, written from [templates/handoff.md](templates/handoff.md). The first handoff creates the
-project. A later one carries a feature or rule agreed in the hub.
+A handoff passes work from the hub to a project. It is an issue on the project's repository,
+labeled `handoff`, with its body written from [templates/handoff.md](templates/handoff.md). The
+developer creates the project's repository, and the first handoff is its first issue. A later
+handoff carries a feature or rule agreed in the hub.
 
-Nobody edits a handoff after it is written. The project's discovery absorbs it into the project's
-own documents, in its own words, and settles what it leaves open. The document that absorbs a
-handoff links to it. The handoffs stay as the record of what the hub asked for.
+Nobody edits a handoff's body after it is opened. Questions about it are comments on the issue,
+and the hub answers there. An answer that changes what the hub asks for is a new handoff.
+
+The project's discovery absorbs a handoff into the project's own documents, in its own words, and
+settles what it leaves open. The document that absorbs it links to the issue, and the pull request
+that updates the documents closes it. The issues stay as the record of what the hub asked for.
 
 ### Rules
 
@@ -143,13 +147,22 @@ handoff links to it. The handoffs stay as the record of what the hub asked for.
 
 ### Between hub and projects
 
-A project reads only its own folder. Its git-ignored `.claude/settings.local.json` denies the
-`Read` and `Edit` tools on the hub and the sibling projects, by absolute path.
+The project's issue tracker is the only place where hub and project meet:
+
+| Side | Reads | Writes |
+|---|---|---|
+| Project | Its own folder and its own issues | Its own folder; questions on its own issues |
+| Hub | Its own folder; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues |
+
+Neither side reads or commits to the other's files. Each folder's git-ignored
+`.claude/settings.local.json` denies the `Read` and `Edit` tools on the others' folders, by
+absolute path.
 
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
-exists, Claude stops and writes the question so the developer can take it to the hub as it is. The
-hub's answer reaches the project as a new handoff.
+exists, it records an Open decision and asks the hub: a comment on the handoff the question is
+about, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
+Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
 
 ## Terms
 
@@ -159,7 +172,7 @@ hub's answer reaches the project as a new handoff.
 | Hub | The developer's home for a product: everything outside its projects' scope. See [Hub](#hub) |
 | Framing | The hub's step: which projects the product needs and which one owns new work. See [Framing](#framing) |
 | Project | One codebase that makes sense on its own and runs through the loop |
-| Handoff | A file the hub writes into a project to pass it work. See [Handoffs](#handoffs) |
+| Handoff | An issue the hub opens on a project's repository to pass it work. See [Handoffs](#handoffs) |
 | Feature | A capability the project gains, described in the project documents and split into tasks |
 | Task | One piece of a feature that can be built and checked on its own, recorded in one task file. A code task ends in one pull request |
 | Acceptance criteria | Checkable statements that prove a task works. Each has a fixed ID within its task, `C1`, `C2` and so on, which tests and questions name |
@@ -183,7 +196,7 @@ Every project has:
 | `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, cost, reason | Both |
 
 A hub has the same three. Its README holds the product idea, the developer's goals and the list of
-projects. Its `CLAUDE.md` states that the folder is a hub.
+projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Each document holds one kind of fact,
@@ -202,8 +215,6 @@ CLAUDE.md
 docs/
   decisions.md
   architecture.md         only the documents discovery chose
-handoffs/
-  001-first-release.md    what the hub passed to the project
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
 tasks/
@@ -223,8 +234,7 @@ tasks/
 - Machine-checkable files keep the names their tools expect, such as `openapi.yaml` or
   `*.schema.json`, and are linked from the document they belong to.
 - A task file is named `NNN-short-name.md`: a three-digit number, then two to five words from its
-  title. Numbers run across `tasks/` and `tasks/done/` and are never reused. Handoffs are named
-  and numbered the same way.
+  title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`

@@ -1,7 +1,9 @@
 ## NNN. Title
 
 - **Date:**
-- **Status:** Agreed            <!-- Agreed | Inferred | Replaced by NNN -->
+- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN -->
+                                <!-- Open: not settled yet. Name what it waits on: a parked topic,
+                                     or the issue where the hub was asked. -->
 
 ### Context
 
