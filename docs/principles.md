@@ -18,10 +18,16 @@ Knowledge that stays true moves from a task into the project documents. The task
 archived, not deleted, so what has been built can be read in the project without digging through
 history, and a problem found later can be traced back to the task that caused it.
 
-## The task file is the handoff
+## The task file is enough
 
 An agent working on a task needs only the task file and the project documents. If it needs more,
 the task was incomplete. Short, focused context keeps quality up and cost down.
+
+## Claims name their source
+
+When Claude states how a tool or system behaves, it says whether the claim comes from
+documentation or from memory. A claim from memory that a decision relies on gets checked first: by
+a short experiment in discovery, or by a spike task in planning.
 
 ## Ready is a gate
 

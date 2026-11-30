@@ -8,19 +8,21 @@ when_to_use: New feature or release ideas, discussing goals or decisions, writin
 
 This project follows SoloClaudeStyle. Read these before acting, and follow them:
 
-- `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, terms, project documents, files, task statuses,
-  Definitions of Ready and Done, misses.
+- `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, hub, terms, project documents, files, task
+  statuses, Definitions of Ready and Done, misses.
 - `${CLAUDE_PLUGIN_ROOT}/docs/principles.md`: the ground rules.
 
-Templates for every project file are in `${CLAUDE_PLUGIN_ROOT}/templates/`. New project files start
-from them and keep their headings.
+The files the loop needs are in `${CLAUDE_PLUGIN_ROOT}/templates/`. New files of those kinds start
+from them and keep their headings. The project chooses the headings of its other documents.
 
 ## Finding the current step
 
-Read the project's `README.md`, `CLAUDE.md`, `docs/` and `tasks/`, then:
+Read the folder's `README.md`, `CLAUDE.md`, `docs/`, `handoffs/` and `tasks/`, then:
 
-| Project state | Step |
+| State | Step |
 |---|---|
+| A hub: its `CLAUDE.md` says so | Hub work, or Framing when the developer agrees on a project or on work for one |
+| A handoff that no project document links to yet | Discovery, starting from that handoff |
 | No goal and non-goals in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | Draft tasks, or decided work not yet split into tasks | Planning |
 | Ready tasks whose dependencies are Done | Build |
@@ -28,6 +30,16 @@ Read the project's `README.md`, `CLAUDE.md`, `docs/` and `tasks/`, then:
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
 step, name the gap and propose the missing step instead of skipping it silently.
+
+## Hub
+
+Follow the README's Hub rules. Keep every topic at the level of what is needed and which project
+owns it. When a topic is agreed for one project, or needs detail inside one project, say so and
+propose a handoff. Before you write a handoff, check it against the rules: no reason from the hub,
+no hub concern, no sibling project named.
+
+In a project, when the handoffs don't settle something, record an Inferred decision, or write the
+question for the hub and stop.
 
 ## Build
 

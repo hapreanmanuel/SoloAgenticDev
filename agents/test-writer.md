@@ -13,8 +13,8 @@ Questions and Writing sections before you start.
 
 ## Input
 
-The path to a task file. Read the task file, the project's `CLAUDE.md` and `docs/contract.md` if it
-exists. Read nothing about how the task will be implemented: no plan, no draft code.
+The path to a task file. Read the task file, the project's `CLAUDE.md` and the documents the task
+links to. Read nothing about how the task will be implemented: no plan, no draft code.
 
 ## Steps
 
@@ -40,7 +40,7 @@ question and its answer, change only what they require, and commit the same way.
 ## Stop and report instead of guessing
 
 - An acceptance criterion can't be tested at a boundary.
-- The boundary itself isn't defined in the task file or the contract.
+- The boundary itself isn't defined in the task file or the documents it links to.
 - Two criteria contradict each other.
 - A test would need a change in production code.
 
