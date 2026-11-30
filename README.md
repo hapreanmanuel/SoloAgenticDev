@@ -22,7 +22,8 @@ work that needs a person gets one, and work that doesn't lands right the first t
 goals, non-goals and decisions with their trade-offs are settled, and writes the result into the
 project's documents. The agreement lives in the project, not in a session, so the developer and
 every agent start from the same understanding. Produces: the README's goal and non-goals,
-`docs/decisions.md`, and the documents the project needs.
+`docs/decisions.md`, and the documents the project needs. In a hub, Framing applies the same pillar
+to the whole product and produces handoffs.
 
 **Breakdown: work split into small, uniformly described tasks.** Each task has a goal, acceptance
 criteria and an autonomy label, and is clear enough that an agent can do it from the task file and
@@ -36,24 +37,36 @@ checks, evidence, a pull request.
 
 ## Loop
 
-Each round of new work runs through three steps, one per pillar.
+Each round of work in a project runs through three steps, one per pillar. In a hub, Framing comes
+before them and hands each project its work.
 
-```text
- ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
- │    Discovery    │────►│    Planning     │────►│      Build      │
- │    alignment    │     │    breakdown    │     │  verification   │
- └─────────────────┘     └─────────────────┘     └─────────────────┘
-      ▲     ▲                     ▲                  │    │    │
-      │     │                     └─ miss: fix task ─┘    │    │
-      │     └───────────── blocking question ─────────────┘    │
-      │                                                        │
-      │              ┌───────────────────────┐                 │
-      └──────────────│   Project documents   │◄──── Done ──────┘
-                     └───────────────────────┘
+```mermaid
+flowchart BT
+    subgraph hub["Hub: one per product"]
+        framing["<b>Framing</b><br/>alignment, product level"]
+    end
+
+    subgraph project["Project: one per codebase"]
+        direction LR
+        discovery["<b>Discovery</b><br/>alignment"]
+        planning["<b>Planning</b><br/>breakdown"]
+        build["<b>Build</b><br/>verification"]
+        docs[("Project<br/>documents")]
+
+        discovery --> planning --> build
+        build -- "miss: fix the task" --> planning
+        build -- "blocking question" --> discovery
+        build -- "Done" --> docs
+        docs -- "next round" --> discovery
+    end
+
+    hub == "handoff issue" ==> project
+    project -. "question, on the<br/>project's tracker" .-> hub
 ```
 
 | Step | Pillar | Who | Resolves | Ends when |
 |---|---|---|---|---|
+| Framing | Alignment, for the product | Developer and Claude together, in the hub | Which projects the product needs, what each covers, which project owns new work | Each project the work touches has its handoff |
 | Discovery | Alignment | Developer and Claude together | Goals, non-goals, priorities, blocking questions | The decisions are written and no blocking question is open |
 | Planning | Breakdown | Developer and Claude together | Definition of Ready, autonomy, order, which tasks run in parallel | The agreed tasks are Ready |
 | Build | Verification | Per task, a test writer agent then an implementer agent; the developer reviews and merges | Definition of Done | Every task is Done |
@@ -70,11 +83,11 @@ of filling them in. Discovery runs in this order:
 6. Technology.
 
 Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
-parked until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
+parked as an Open decision until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
 developer defends the decisions in their own words. Each decision then states its cost now, its
 cost if added later, and whether the first release builds it or only designs it.
 
-The loop has three ways back:
+The loop has four ways back:
 
 - A **blocking question** during build goes to the developer. The answer often becomes a new
   decision.
@@ -82,6 +95,9 @@ The loop has three ways back:
   retries it.
 - A task that is **Done** updates the project documents and moves to the archive. The next round
   starts from them.
+- A **question** to the hub is one the project's handoffs leave open and the project can't settle
+  alone. The project asks it on its own issue tracker, and the hub answers there. See
+  [Between hub and projects](#between-hub-and-projects).
 
 The project documents hold what is true; archived tasks hold what was done.
 
@@ -97,48 +113,66 @@ owns it, and hands the rest to the projects.
 
 ### Framing
 
-Framing is the hub's step. It decides which projects the product needs and what each one covers.
-A project is one codebase that would be run by a separate team or organization in the industry,
-and that makes sense on its own. Framing ends when each project has its first handoff.
+Framing is the hub's only step: the Alignment pillar applied to the whole product. It decides
+which projects the product needs, what each one covers, and which project owns new work. A project
+is one codebase that would be run by a separate team or organization in the industry, and that
+makes sense on its own. The first round of Framing ends when each project has its first handoff. A
+later round ends when each project the new work touches has its handoff.
 
 ### Handoffs
 
-A handoff passes work from the hub to a project. It is a file in the project's `handoffs/`
-folder, written from [templates/handoff.md](templates/handoff.md). The first handoff creates the
-project. A later one carries a feature or rule agreed in the hub.
+A handoff passes work from the hub to a project. It is an issue on the project's repository,
+labeled `handoff`, with its body written from [templates/handoff.md](templates/handoff.md). The
+developer creates the project's repository, and the first handoff is its first issue. A later
+handoff carries a feature or rule agreed in the hub.
 
-Nobody edits a handoff after it is written. The project's discovery absorbs it into the project's
-own documents, in its own words, and settles what it leaves open. The handoffs stay as the record
-of what the hub asked for.
+Nobody edits a handoff's body after it is opened. Questions about it are comments on the issue,
+and the hub answers there. An answer that changes what the hub asks for is a new handoff.
+
+The project's discovery absorbs a handoff into the project's own documents, in its own words, and
+settles what it leaves open. The document that absorbs it links to the issue, and the pull request
+that updates the documents closes it. The issues stay as the record of what the hub asked for.
 
 ### Rules
 
-1. **What, not why.** A handoff passes on a requirement, never the hub's reason for it.
+1. **What, not why.** A handoff passes on a requirement, never the hub's reason for it. The
+   project's decisions then rest on its own requirements, not on concerns it can't see.
 2. **Stands alone.** A project names no hub concern and no sibling project, only roles such as
    "a game studio".
-3. **Who and what, never how.** When a topic is agreed for one project, or needs detail inside one
-   project, Claude says so and proposes a handoff.
-4. **Spikes are throwaway.** The hub can write a prototype or spike to prove an idea or discover
-   tasks. It stays in the hub until it has given its value. Claude then records the lesson and
-   proposes deleting it.
+3. **Who and what, never how.** The hub decides which project owns a need and what it must do. The
+   project's discovery decides how. When a topic is agreed for one project, or needs detail inside
+   one project, Claude says so and proposes a handoff.
+4. **Spikes are throwaway.** The hub can write a spike. It stays in the hub until it has given its
+   value. Claude then records the lesson and proposes deleting it.
 
 ### Between hub and projects
 
-A project reads only its own folder. Its git-ignored `.claude/settings.local.json` denies the
-`Read` and `Edit` tools on the hub and the sibling projects, by absolute path.
+The project's issue tracker is the only place where hub and project meet:
+
+| Side | Reads | Writes |
+|---|---|---|
+| Project | Its own folder and its own issues | Its own folder; questions on its own issues |
+| Hub | Its own folder; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues |
+
+Neither side reads or commits to the other's files. Each folder's git-ignored
+`.claude/settings.local.json` denies the `Read` and `Edit` tools on the others' folders, by
+absolute path.
 
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
-exists, Claude stops and writes the question so the developer can take it to the hub as it is. The
-hub's answer reaches the project as a new handoff.
+exists, it records an Open decision and asks the hub: a comment on the handoff the question is
+about, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
+Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
 
 ## Terms
 
 | Term | Meaning |
 |---|---|
+| Product | What the developer builds and offers, made of one or more projects |
 | Hub | The developer's home for a product: everything outside its projects' scope. See [Hub](#hub) |
+| Framing | The hub's step: which projects the product needs and which one owns new work. See [Framing](#framing) |
 | Project | One codebase that makes sense on its own and runs through the loop |
-| Handoff | A file the hub writes into a project to pass it work. See [Handoffs](#handoffs) |
+| Handoff | An issue the hub opens on a project's repository to pass it work. See [Handoffs](#handoffs) |
 | Feature | A capability the project gains, described in the project documents and split into tasks |
 | Task | One piece of a feature that can be built and checked on its own, recorded in one task file. A code task ends in one pull request |
 | Acceptance criteria | Checkable statements that prove a task works. Each has a fixed ID within its task, `C1`, `C2` and so on, which tests and questions name |
@@ -149,6 +183,7 @@ hub's answer reaches the project as a new handoff.
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it |
+| Spike | Throwaway code that proves an idea or answers a question. It is deleted once its lesson is recorded. In a project, a spike is a task; in a hub, it stays in the hub |
 
 ## Project documents
 
@@ -158,10 +193,10 @@ Every project has:
 |---|---|---|
 | `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
-| `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, reason | Both |
+| `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, cost, reason | Both |
 
 A hub has the same three. Its README holds the product idea, the developer's goals and the list of
-projects. Its `CLAUDE.md` states that the folder is a hub.
+projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Each document holds one kind of fact,
@@ -180,8 +215,6 @@ CLAUDE.md
 docs/
   decisions.md
   architecture.md         only the documents discovery chose
-handoffs/
-  001-first-release.md    what the hub passed to the project
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
 tasks/
@@ -190,7 +223,8 @@ tasks/
     001-project-setup.md  archived tasks
 ```
 
-- Each document keeps one file name for its whole life, so Claude finds it without searching.
+- Each document keeps one file name for its whole life, and the README and `CLAUDE.md` link to it,
+  so Claude finds it without searching.
 - Project files never name a folder on one machine. Machine-local settings go in the git-ignored
   `.claude/settings.local.json`.
 - File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`
@@ -200,8 +234,7 @@ tasks/
 - Machine-checkable files keep the names their tools expect, such as `openapi.yaml` or
   `*.schema.json`, and are linked from the document they belong to.
 - A task file is named `NNN-short-name.md`: a three-digit number, then two to five words from its
-  title. Numbers run across `tasks/` and `tasks/done/` and are never reused. Handoffs are named
-  and numbered the same way.
+  title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
