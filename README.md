@@ -60,7 +60,19 @@ Each round of new work runs through three steps, one per pillar.
 
 In discovery Claude leads with questions: what the work is for, who it serves, what is out of
 scope, which options exist and what each costs. Claude names weak spots and unclear points instead
-of filling them in.
+of filling them in. Discovery runs in this order:
+
+1. An overview of the domain: its parts and their trade-offs, before any decision is asked for.
+2. Users and what they do.
+3. Behaviour: what the project does for them.
+4. Interfaces to other systems.
+5. Data.
+6. Technology.
+
+Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
+parked until its turn. After each topic, Claude plays a sceptical reviewer from the domain and the
+developer defends the decisions in their own words. Each decision then states its cost now, its
+cost if added later, and whether the first release builds it or only designs it.
 
 The loop has three ways back:
 
@@ -73,25 +85,70 @@ The loop has three ways back:
 
 The project documents hold what is true; archived tasks hold what was done.
 
+## Hub
+
+The hub is the developer's home for a product. It holds everything outside the scope of the
+product's projects: the idea and the reasons behind it, research, option comparisons, the
+developer's own goals, and business questions such as cost, hosting, or how the product reaches
+people. When a product has several projects, the hub also holds how they fit together.
+
+Any work can start in the hub. The hub stays shallow: it decides what is needed and which project
+owns it, and hands the rest to the projects.
+
+### Framing
+
+Framing is the hub's step. It decides which projects the product needs and what each one covers.
+A project is one codebase that would be run by a separate team or organization in the industry,
+and that makes sense on its own. Framing ends when each project has its first handoff.
+
+### Handoffs
+
+A handoff passes work from the hub to a project. It is a file in the project's `handoffs/`
+folder, written from [templates/handoff.md](templates/handoff.md). The first handoff creates the
+project. A later one carries a feature or rule agreed in the hub.
+
+Nobody edits a handoff after it is written. The project's discovery absorbs it into the project's
+own documents, in its own words, and settles what it leaves open. The handoffs stay as the record
+of what the hub asked for.
+
+### Rules
+
+1. **What, not why.** A handoff passes on a requirement, never the hub's reason for it.
+2. **Stands alone.** A project names no hub concern and no sibling project, only roles such as
+   "a game studio".
+3. **Who and what, never how.** When a topic is agreed for one project, or needs detail inside one
+   project, Claude says so and proposes a handoff.
+4. **Spikes are throwaway.** The hub can write a prototype or spike to prove an idea or discover
+   tasks. It stays in the hub until it has given its value. Claude then records the lesson and
+   proposes deleting it.
+
+### Between hub and projects
+
+A project reads only its own folder. Its git-ignored `.claude/settings.local.json` denies the
+`Read` and `Edit` tools on the hub and the sibling projects, by absolute path.
+
+When a project needs something its handoffs don't settle, it assumes what a team in the industry
+would. It records the assumption as a decision with the status Inferred. Where no fair assumption
+exists, Claude stops and writes the question so the developer can take it to the hub as it is. The
+hub's answer reaches the project as a new handoff.
+
 ## Terms
 
 | Term | Meaning |
 |---|---|
+| Hub | The developer's home for a product: everything outside its projects' scope. See [Hub](#hub) |
+| Project | One codebase that makes sense on its own and runs through the loop |
+| Handoff | A file the hub writes into a project to pass it work. See [Handoffs](#handoffs) |
 | Feature | A capability the project gains, described in the project documents and split into tasks |
 | Task | One piece of a feature that can be built and checked on its own, recorded in one task file. A code task ends in one pull request |
-| Goal | One sentence per task: what it achieves and why |
-| Acceptance criteria | Checkable statements that prove a task works |
-| Criterion ID | `C1`, `C2` and so on: an acceptance criterion's fixed label within its task. Tests and questions name the criterion by it |
+| Acceptance criteria | Checkable statements that prove a task works. Each has a fixed ID within its task, `C1`, `C2` and so on, which tests and questions name |
 | Autonomy | How far an agent can take a task on its own. **Agent**: checks cover every acceptance criterion; the agent works alone and the developer reviews the pull request. **Guided**: part of the result can't be checked (look and feel, judgment, external systems); the developer approves the plan before code and reviews closely. **Developer**: needs a person (accounts, real-world testing, decisions); an agent helps at most |
 | Plan estimate | The number of lines the plan expects to change. If the change grows past twice the estimate, work stops and the task goes to Waiting, so the developer can split it or accept the new size |
-| Definition of Ready | The checklist a task meets before work starts |
-| Definition of Done | The checklist a task meets before it is accepted |
 | Blocking question | An open point about something irreversible, a contract, the data model, scope or money. It stops the task until the developer answers |
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at review |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it |
-| Cause | Why a blocking question on a task came up, set by the developer's answer: **unclear task**, **wrong test** or **wrong implementation** |
 
 ## Project documents
 
@@ -103,21 +160,17 @@ Every project has:
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
 | `docs/decisions.md` | One entry per decision: context, options, trade-offs, choice, reason | Both |
 
-Discovery adds the documents the project needs:
+A hub has the same three. Its README holds the product idea, the developer's goals and the list of
+projects. Its `CLAUDE.md` states that the folder is a hub.
 
-| Document | Holds | Typical for |
-|---|---|---|
-| Requirements | Users, use cases, scope | Products with users |
-| Architecture | Components, boundaries, data flow, key technology choices | Systems with several parts |
-| Contract | APIs, events and formats, in a checkable form such as OpenAPI or JSON Schema | Services, libraries, integrations |
-| Data model | Entities, relations, how migrations are made | Data-heavy systems |
-| UX flows | Screens, flows, states | Apps with a user interface |
-| Glossary | The project's terms and their meaning | Projects with their own terms |
-| Operations | Deployment, configuration, environments, actions that can't be undone | Anything deployed |
+Discovery adds the other documents the project needs, such as requirements, architecture, a
+contract or a data model. The project chooses their headings. Each document holds one kind of fact,
+and the README and `CLAUDE.md` link to it. Each fact lives in one document and the others link to
+it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
+agreement can be tested.
 
-Each document type has fixed headings, set by its template in [templates/](templates/). Each fact
-lives in one document and the others link to it. Where a checkable format exists, the document
-uses it, so the agreement can be tested.
+[templates/](templates/) holds only the files the loop needs to run. They change through use: a
+gap found in a project becomes a change to the template.
 
 ## Files
 
@@ -126,13 +179,9 @@ README.md
 CLAUDE.md
 docs/
   decisions.md
-  requirements.md         only the documents discovery chose
-  architecture.md
-  contract.md
-  data-model.md
-  ux-flows.md
-  glossary.md
-  operations.md
+  architecture.md         only the documents discovery chose
+handoffs/
+  001-first-release.md    what the hub passed to the project
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
 tasks/
@@ -141,7 +190,9 @@ tasks/
     001-project-setup.md  archived tasks
 ```
 
-- Every document type has one fixed file name, so Claude finds it without searching.
+- Each document keeps one file name for its whole life, so Claude finds it without searching.
+- Project files never name a folder on one machine. Machine-local settings go in the git-ignored
+  `.claude/settings.local.json`.
 - File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`
   and `CLAUDE.md` keep the names their tools expect.
 - A document that outgrows one file becomes a folder with the same name, for example
@@ -149,7 +200,8 @@ tasks/
 - Machine-checkable files keep the names their tools expect, such as `openapi.yaml` or
   `*.schema.json`, and are linked from the document they belong to.
 - A task file is named `NNN-short-name.md`: a three-digit number, then two to five words from its
-  title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
+  title. Numbers run across `tasks/` and `tasks/done/` and are never reused. Handoffs are named
+  and numbered the same way.
 - Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
   its number and points to the one that replaces it.
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
@@ -165,7 +217,7 @@ Task files and project documents follow five rules, so the developer and every a
 same way:
 
 - **One term, one meaning.** The same word names the same thing every time, with no synonyms.
-  Project terms are defined in `docs/glossary.md`.
+  A project with its own terms defines them in one document.
 - **One item per line.** Each instruction, acceptance criterion or plan step gets its own line.
   Steps in order are a numbered list.
 - **Active voice.** Each sentence names who does what.
@@ -204,7 +256,7 @@ writes the tests that judge it.
 
 | Role | Gets | Produces |
 |---|---|---|
-| Test writer | The task file and the contract document | Failing acceptance tests that cover each criterion and its edge cases, in one commit, listed in the task file; questions on what the criteria don't settle |
+| Test writer | The task file and the documents it links to | Failing acceptance tests that cover each criterion and its edge cases, in one commit, listed in the task file; questions on what the criteria don't settle |
 | Implementer | The task file, the project documents and the failing tests | A plan, the approval of the tests, code that passes them, its own unit tests, and the pull request |
 
 The implementer works in this order:
@@ -302,7 +354,7 @@ corrected label.
 ## Further reading
 
 - [docs/principles.md](docs/principles.md): the ground rules behind the workflow.
-- [templates/](templates/): a template for every project file.
+- [templates/](templates/): the files the loop needs to run.
 
 ## Credits
 
