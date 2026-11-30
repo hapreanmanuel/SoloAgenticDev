@@ -21,7 +21,7 @@ Read the folder's `README.md`, `CLAUDE.md`, `docs/`, `handoffs/` and `tasks/`, t
 
 | State | Step |
 |---|---|
-| A hub: its `CLAUDE.md` says so | Hub work, or Framing when the developer agrees on a project or on work for one |
+| A hub: its `CLAUDE.md` says so | Framing |
 | A handoff that no project document links to yet | Discovery, starting from that handoff |
 | No goal and non-goals in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | Draft tasks, or decided work not yet split into tasks | Planning |
@@ -33,7 +33,7 @@ step, name the gap and propose the missing step instead of skipping it silently.
 
 ## Hub
 
-Follow the README's Hub rules. Keep every topic at the level of what is needed and which project
+In a hub, work in Framing and follow the README's Hub rules. Keep every topic at the level of what is needed and which project
 owns it. When a topic is agreed for one project, or needs detail inside one project, say so and
 propose a handoff. Before you write a handoff, check it against the rules: no reason from the hub,
 no hub concern, no sibling project named.

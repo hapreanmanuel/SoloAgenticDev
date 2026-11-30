@@ -29,7 +29,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | Acceptance by standing grants and rules | The developer merges | Merging is already a human act |
 | One event, one task, one cloud VM | One task, one focused agent | Same goal, local tools |
 | Milestone loops starting child tickets | Features split into tasks | Same structure without the automation |
-| Engineers owning product verticals | Owner per task: developer or Claude | One person owns everything |
+| Engineers owning product verticals | Autonomy per task: Agent, Guided or Developer | One person owns everything |
 | Upkeep loops on a schedule | Periodic audit of rules | Fewer rules, less churn |
 | Live environment per pull request | Evidence from tests and local runs | Infrastructure cost |
 
@@ -37,22 +37,20 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 
 | Idea | Why |
 |---|---|
-| Owner: developer or Claude | Shows what blocks whom |
-| Concerns and risk level | Steer context, review lenses and effort per task |
+| Autonomy label per task | Shows which work needs the developer and which an agent can take alone |
 | Ready as a gate checked by Claude | Holds the developer's part to the same standard |
 | Blocking questions and stated defaults | Claude keeps working without guessing on what matters |
 | Fix at the source, sorted by cause | Turns each miss into a better task, rule or doc |
-| Layers: core, stack packs, project | One workflow across projects and languages |
-| Cost policy | A personal plan has a fixed quota |
-| Design phase that ends in tasks | Matches how a solo project starts |
-| Agent-guided setup | Starting a project should not need a manual |
+| A separate test writer before the implementer | The code's author never writes the tests that judge it |
+| Discovery in a fixed order, with a sceptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
+| Hub, Framing and handoffs | One product can span several codebases, each kept to its own scope |
 
 ## Left out
 
 | At WS.Eng | Why |
 |---|---|
 | Cloud microVMs per conversation | A local setup covers one developer |
-| Multi-model review panels on every change | Cost; reviewers run per concern instead |
+| Multi-model review panels on every change | Cost; one independent test writer instead |
 | Chat bots, reply lints, rooms | Team communication problems |
 | Daily release train | Decided per project, once there is a production |
 | Metrics and scorecards | No history yet to compare against |

@@ -5,7 +5,8 @@
 
 ## Purpose
 
-<!-- What the project is for, in a few sentences. -->
+<!-- What the project is for, in its own terms: what it does and for whom. Never the hub's
+     reasons. -->
 
 ## In scope
 

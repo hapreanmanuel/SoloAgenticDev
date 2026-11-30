@@ -17,4 +17,10 @@
 
 <!-- A choice that forbids something also names what to use instead. -->
 
+### Cost
+
+- **Now:**
+- **If added later:**
+- **First release:**             <!-- builds it | designs it only -->
+
 ### Reason

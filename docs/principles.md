@@ -68,8 +68,10 @@ start.
 
 Each definition, rule and decision is written in one place. Everything else links to it.
 
-## Small core, grown from use
+## Small core, improved from use
 
-The core starts small. A rule starts in the project where a slip-up showed it was needed, and moves
-to the core when a second project needs it. Rules that never catch anything are removed, except
-those guarding actions that can't be undone.
+The workflow exists to make development easier. The core holds only its essence and leaves room to
+extend it. Every rule is a hypothesis until use proves it. Projects that use the workflow report
+what helped, what got in the way and what was missing. Claude names such a finding when it sees
+one, so the developer can take it back to the workflow. A rule that hinders more than it helps
+changes or goes, except one guarding an action that can't be undone.
