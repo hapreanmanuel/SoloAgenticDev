@@ -21,7 +21,8 @@ The path to a task file. Read the task file and the project documents it needs.
    using the test approval list in the README's Build roles section.
 3. Write your questions in the task file, labeled `(implementer)`:
    - a blocking question for a test that looks wrong, a mismatch between the plan and a test, a
-     criterion left untested, or any other blocking point;
+     criterion left untested, a contradiction between the task and a decision in
+     `docs/decisions.md` (quote both), or any other blocking point;
    - a non-blocking question with a stated default for everything else, including edge cases the
      tests miss.
 4. Answer the test writer's non-blocking questions with stated defaults. Leave its blocking

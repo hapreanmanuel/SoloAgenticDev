@@ -18,15 +18,17 @@
      more than one decision. -->
 
 - **Date:**
-- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN -->
+- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN | Dropped -->
+                                <!-- Replaced or Dropped: the entry keeps only its title, Date,
+                                     Status and a Summary saying what moved or why it went. -->
                                 <!-- Open: not settled yet. Name what it waits on: a parked topic,
                                      or the issue where the hub was asked. -->
 - **Summary:** We chose X over Y and Z. It gives A. We accept B.
 
 ### Context and Problem Statement
 
-<!-- The problem and the forces. Cite only earlier decisions, as "decision NNN". Name any open
-     topic this decision depends on. -->
+<!-- The problem and the forces. Cite other decisions as "decision NNN", only current ones. Name
+     any open topic this decision depends on. -->
 
 ### Decision Drivers
 
@@ -39,7 +41,8 @@
 | **X (chosen)** | | |
 | Y | | |
 
-<!-- Every cell is filled. An Open decision marks a cell not yet known with "?". -->
+<!-- Every cell is filled. An Open decision marks a cell not yet known with "?". When the chosen
+     option changes, the former choice stays here and the outcome says why it lost. -->
 
 ### Decision Outcome
 

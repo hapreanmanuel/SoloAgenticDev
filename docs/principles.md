@@ -59,7 +59,8 @@ writes code and never changes them; a test it disagrees with goes to the develop
 
 When work comes back wrong, the fix goes where the cause is: the task, the documents, or a new
 check. The work then continues from the fixed task, on the same pull request. Correcting an agent
-in conversation fixes one result; fixing the source fixes the next ones.
+in conversation fixes one result; fixing the source fixes the next ones. A contradiction between a
+decision and other work is fixed when it is found, because each one left in place adds complexity.
 
 ## No secret leaks
 

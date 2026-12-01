@@ -42,7 +42,7 @@ commit the same way.
 
 - An acceptance criterion can't be tested at a boundary.
 - The boundary itself isn't defined in the task file or the documents it links to.
-- Two criteria contradict each other.
+- Two criteria contradict each other, or a criterion contradicts a document the task links to.
 - A test would need a change in production code.
 
 Write each as a blocking question, labeled `(test-writer)`, in the task file, then report it. The

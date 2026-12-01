@@ -111,6 +111,12 @@ Each decision is one entry in `docs/decisions.md`, written from
 - The consequences name the cost of the choice, and what reversing it later would cost.
 - A decision says what and why, never when. Which release builds something belongs in the
   document that plans releases, such as the requirements.
+- An entry states the current agreement. When a decision changes, Claude edits its entry. A former
+  choice stays in Considered Options, with the reason it lost.
+
+`docs/decisions.md` is the one place to read what the project decided and why. When work
+contradicts a decision, Claude quotes both side by side and proposes which one changes. The
+developer chooses, and the same change fixes the other side. A contradiction never waits for later.
 
 The decisions check in CI enforces the rules a script can check; see [Files](#files).
 
@@ -227,7 +233,7 @@ working on its handoffs until the hub decides; a new handoff carries the decisio
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at PR review |
 | Test approval | The implementer's check of the acceptance tests against its plan and the criteria, before it writes code. See [Build roles](#build-roles) |
 | PR review | The developer's check of a pull request before merging it: what no check covers. See [Definition of Done](#definition-of-done) |
-| Decision status | **Open**: not settled yet; names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: points to the decision that replaces it |
+| Decision status | **Open**: not settled yet; names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: folded into the decision it points to. **Dropped**: no longer applies |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output. It names the command or steps that produced it and the revision they ran on |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it. Only a test writer commit changes it |
@@ -290,11 +296,13 @@ tasks/
   title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - A Draft task file has no number yet: `short-name.md`. Planning adds the next number when the task
   becomes Ready, so agents working in parallel never pick the same one.
-- Decisions are numbered in the order they are written, inside `docs/decisions.md`. An entry cites
-  only earlier entries, as `decision NNN`. The index, not the numbering, groups them by topic.
-- An Open decision changes freely until it is settled. Once an entry is merged with any other
-  status, only its status changes. A decision that changes is a new entry, and the old one points
-  to it with `Replaced by NNN`.
+- Decisions are numbered in the order they are written, inside `docs/decisions.md`. A number never
+  changes and is never reused, because chat, tasks and code cite it. The index, not the numbering,
+  groups decisions by topic.
+- A decision cites another as `decision NNN`, and only a current one.
+- A decision folded into another becomes a stub: its title, Date, `Replaced by NNN`, and a Summary
+  saying what moved. A decision that no longer applies becomes a stub with the status Dropped and a
+  Summary saying why.
 - The decisions check, from [templates/decisions-check.yml](templates/decisions-check.yml), fails a
   pull request that breaks these numbering rules or the decision rules in [Loop](#loop).
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
