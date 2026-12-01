@@ -1,7 +1,6 @@
 # Fails a pull request when docs/decisions.md breaks the decision rules in the README: numbers in
-# order with no gaps, one decision per entry, no release timing in titles, references only to
-# earlier entries, every option cell filled, an index row matching each entry, and merged entries
-# that change only their status.
+# order with no gaps, one decision per entry, no release timing in titles, citations only of
+# current entries, every option cell filled, and an index row matching each entry.
 name: Decisions follow the rules
 
 on:
@@ -12,25 +11,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
       - name: Check docs/decisions.md
-        env:
-          BASE_REF: ${{ github.base_ref }}
         run: |
           file=docs/decisions.md
           if [ ! -f "$file" ]; then
             echo "No $file."
             exit 0
           fi
-          parse='
+          awk '
           function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
-          function err(l, m) { if (mode == "dump") return; printf "::error file=%s,line=%d::%s\n", FILENAME, l, m; fail = 1 }
+          function err(l, m) { printf "::error file=%s,line=%d::%s\n", FILENAME, l, m; fail = 1 }
+          function stub(s) { return s ~ /^(Replaced by |Dropped$)/ }
           function finish() {
             if (num == "") return
             if (date == "") err(at, "Decision " num " has no Date. Add the date it was written.")
-            if (status !~ /^(Open|Agreed|Inferred|Replaced by [0-9][0-9][0-9])$/)
-              err(at, "Decision " num " has status \"" status "\". Use Open, Agreed, Inferred or Replaced by NNN.")
+            if (status !~ /^(Open|Agreed|Inferred|Replaced by [0-9][0-9][0-9]|Dropped)$/)
+              err(at, "Decision " num " has status \"" status "\". Use Open, Agreed, Inferred, Replaced by NNN or Dropped.")
             if (summary == "") err(at, "Decision " num " has no Summary. Add one: We chose X over Y. It gives A. We accept B.")
             st[num] = status; sm[num] = summary
             num = ""
@@ -49,7 +45,6 @@ jobs:
               err(FNR, "Decision " num " title holds \"and\". Split it into one decision per entry.")
             if (t ~ /(^|[^a-z])(release|mvp|later)([^a-z]|$)/)
               err(FNR, "Decision " num " title says when. Decisions say what and why; release scope belongs in the requirements.")
-            if (mode == "dump") { out = dir "/" num; print > out }
             next
           }
           /^## / { finish(); sec = ""; next }
@@ -61,12 +56,7 @@ jobs:
             next
           }
           sec != "entry" { next }
-          /^- \*\*Status:\*\*/ {
-            status = trim(substr($0, 14))
-            if (mode == "dump") print status > (dir "/" num ".status")
-            next
-          }
-          mode == "dump" { print > out }
+          /^- \*\*Status:\*\*/ { status = trim(substr($0, 14)); next }
           /^- \*\*Date:\*\*/ { date = trim(substr($0, 12)) }
           /^- \*\*Summary:\*\*/ { summary = trim(substr($0, 15)) }
           /^### / { sub_ = trim(substr($0, 5)) }
@@ -78,51 +68,31 @@ jobs:
           {
             s = $0
             while (match(s, /[Dd]ecisions? [0-9][0-9][0-9]/)) {
-              ref = substr(s, RSTART + RLENGTH - 3, 3)
-              if (ref + 0 >= num + 0)
-                err(FNR, "Decision " num " cites decision " ref ". An entry cites only earlier entries.")
+              nr++; rfrom[nr] = num; rto[nr] = substr(s, RSTART + RLENGTH - 3, 3); rl[nr] = FNR
               s = substr(s, RSTART + RLENGTH)
             }
           }
           END {
             finish()
-            if (mode == "dump") exit 0
             for (i = 1; i <= n; i++) {
               k = nums[i]
               if (k != sprintf("%03d", i))
-                err(ln[k], "Decision " k " is entry " i ". Numbers run 001, 002 and so on, in order, with no gaps.")
+                err(ln[k], "Decision " k " is entry " i ". Numbers run 001, 002 and so on, in order, with no gaps; a number never changes.")
               if (st[k] ~ /^Replaced by /) {
                 r = substr(st[k], 13)
-                if (!(r in ti) || r + 0 <= k + 0)
-                  err(ln[k], "Decision " k " is replaced by " r ", which must be a later entry in this file.")
+                if (!(r in ti) || r == k || stub(st[r]))
+                  err(ln[k], "Decision " k " is replaced by " r ", which must be another current entry in this file.")
               }
               if (!(k in ix)) err(ln[k], "Decision " k " has no row in the Index. Add: | " k " | title | status | summary |")
               else if (ixt[k] != ti[k] || ixs[k] != st[k] || ixm[k] != sm[k])
                 err(ixl[k], "Index row " k " differs from its entry. Copy the title, status and summary from the entry.")
             }
             for (k in ix) if (!(k in ti)) err(ixl[k], "Index row " k " has no entry. Remove the row or add the entry.")
+            for (i = 1; i <= nr; i++) {
+              if (stub(st[rfrom[i]])) continue
+              r = rto[i]
+              if (!(r in ti)) err(rl[i], "Decision " rfrom[i] " cites decision " r ", which does not exist.")
+              else if (stub(st[r])) err(rl[i], "Decision " rfrom[i] " cites decision " r ", which is " st[r] ". Cite the current decision instead.")
+            }
             exit fail
-          }'
-          fail=0
-          awk -v mode=check "$parse" "$file" || fail=1
-          base=$(git merge-base "origin/$BASE_REF" HEAD)
-          if git cat-file -e "$base:$file" 2>/dev/null; then
-            tmp=$(mktemp -d)
-            mkdir "$tmp/base" "$tmp/head"
-            git show "$base:$file" > "$tmp/base.md"
-            awk -v mode=dump -v dir="$tmp/base" "$parse" "$tmp/base.md"
-            awk -v mode=dump -v dir="$tmp/head" "$parse" "$file"
-            for s in "$tmp"/base/*.status; do
-              [ -f "$s" ] || continue
-              [ "$(cat "$s")" = "Open" ] && continue
-              n=$(basename "$s" .status)
-              if [ ! -f "$tmp/head/$n" ]; then
-                echo "::error file=$file::Merged decision $n was removed. Keep it; a decision that changes is replaced by a new entry."
-                fail=1
-              elif ! cmp -s "$tmp/base/$n" "$tmp/head/$n"; then
-                echo "::error file=$file::Merged decision $n changed. Only its status may change; write a new entry that replaces it."
-                fail=1
-              fi
-            done
-          fi
-          exit $fail
+          }' "$file"

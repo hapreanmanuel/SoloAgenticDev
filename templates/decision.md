@@ -13,18 +13,22 @@
 
 ## NNN. Statement of the decision
 
-<!-- The title answers one question, with no "and", and says nothing about when it is built. -->
+<!-- The title answers one question, with no "and", and says nothing about when it is built. It
+     covers every rule in the Decision Outcome. A title that needs "if … if …" or a list holds
+     more than one decision. -->
 
 - **Date:**
-- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN -->
+- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN | Dropped -->
+                                <!-- Replaced or Dropped: the entry keeps only its title, Date,
+                                     Status and a Summary saying what moved or why it went. -->
                                 <!-- Open: not settled yet. Name what it waits on: a parked topic,
                                      or the issue where the hub was asked. -->
 - **Summary:** We chose X over Y and Z. It gives A. We accept B.
 
 ### Context and Problem Statement
 
-<!-- The problem and the forces. Cite only earlier decisions, as "decision NNN". Name any open
-     topic this decision depends on. -->
+<!-- The problem and the forces. Cite other decisions as "decision NNN", only current ones. Name
+     any open topic this decision depends on. -->
 
 ### Decision Drivers
 
@@ -37,13 +41,16 @@
 | **X (chosen)** | | |
 | Y | | |
 
-<!-- Every cell is filled. An Open decision marks a cell not yet known with "?". -->
+<!-- Every cell is filled. An Open decision marks a cell not yet known with "?". When the chosen
+     option changes, the former choice stays here and the outcome says why it lost. -->
 
 ### Decision Outcome
 
 Chosen option: X, because <which drivers decided it and why the other options lost>.
 
-<!-- The rules the choice sets. A rule that forbids something also names what to use instead.
+<!-- The rules the choice sets. Each one follows from the chosen option; a rule that could have
+     gone another way is a decision of its own, in its own entry. A rule that forbids something
+     also names what to use instead.
      An Open decision leaves this section empty. -->
 
 #### Consequences
