@@ -1,6 +1,7 @@
 # Fails a pull request when docs/decisions.md breaks the decision rules in the README: numbers in
-# order with no gaps, one decision per entry, no release timing in titles, citations only of
-# current entries, every option cell filled, and an index row matching each entry.
+# order with no gaps, one decision per entry, no release timing in titles, a question title only
+# while Open, citations only of current entries, every option cell filled, and an index row
+# matching each entry.
 name: Decisions follow the rules
 
 on:
@@ -28,6 +29,8 @@ jobs:
             if (status !~ /^(Open|Agreed|Inferred|Replaced by [0-9][0-9][0-9]|Dropped)$/)
               err(at, "Decision " num " has status \"" status "\". Use Open, Agreed, Inferred, Replaced by NNN or Dropped.")
             if (summary == "") err(at, "Decision " num " has no Summary. Add one: We chose X over Y. It gives A. We accept B.")
+            if (title ~ /\?$/ && status != "Open" && !stub(status))
+              err(at, "Decision " num " is " status " but its title is still a question. Rewrite it as the statement of the decision.")
             st[num] = status; sm[num] = summary
             num = ""
           }
