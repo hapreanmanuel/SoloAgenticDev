@@ -13,7 +13,9 @@
 
 ## NNN. Statement of the decision
 
-<!-- The title answers one question, with no "and", and says nothing about when it is built. -->
+<!-- The title answers one question, with no "and", and says nothing about when it is built. It
+     covers every rule in the Decision Outcome. A title that needs "if … if …" or a list holds
+     more than one decision. -->
 
 - **Date:**
 - **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN -->
@@ -43,7 +45,9 @@
 
 Chosen option: X, because <which drivers decided it and why the other options lost>.
 
-<!-- The rules the choice sets. A rule that forbids something also names what to use instead.
+<!-- The rules the choice sets. Each one follows from the chosen option; a rule that could have
+     gone another way is a decision of its own, in its own entry. A rule that forbids something
+     also names what to use instead.
      An Open decision leaves this section empty. -->
 
 #### Consequences

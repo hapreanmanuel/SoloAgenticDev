@@ -103,8 +103,10 @@ then says only the reading the developer chose.
 Each decision is one entry in `docs/decisions.md`, written from
 [templates/decision.md](templates/decision.md):
 
-- One decision per entry. The title answers one question and holds no "and". Claude splits a
-  combined decision before writing it.
+- One decision per entry. The title answers one question and holds no "and", and it covers every
+  rule in the outcome. Claude splits a combined decision before writing it.
+- Every rule in the outcome follows from the chosen option. A rule that could have gone another way
+  answers a question of its own, so it gets its own entry.
 - The options are weighed against the decision drivers in one table.
 - The consequences name the cost of the choice, and what reversing it later would cost.
 - A decision says what and why, never when. Which release builds something belongs in the

@@ -62,6 +62,8 @@ Write each decision from the template and the README's rules in Loop and Files. 
 `docs/decisions.md`, check what the decisions check can't:
 
 - The entry holds one decision. Split a combined one into two entries first.
+- The title covers every rule in the outcome, and each rule follows from the chosen option. Move a
+  rule that could have gone another way to its own entry.
 - No goal, non-goal or decision can be read two ways.
 - Nothing in it says when something is built.
 - The index row matches the entry.
