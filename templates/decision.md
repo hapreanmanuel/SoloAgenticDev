@@ -1,28 +1,61 @@
-## NNN. Title
+<!-- One entry in docs/decisions.md. The file starts with an index, one row per entry:
+
+     # Decisions
+
+     ## Index
+
+     | No. | Decision | Status | Summary |
+     |---|---|---|---|
+     | 001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+
+     The index may group its rows under topic headings. The entries follow, in number order.
+     Section names follow MADR 4.0. -->
+
+## NNN. Statement of the decision
+
+<!-- The title answers one question, with no "and", and says nothing about when it is built. -->
 
 - **Date:**
 - **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN -->
                                 <!-- Open: not settled yet. Name what it waits on: a parked topic,
                                      or the issue where the hub was asked. -->
+- **Summary:** We chose X over Y and Z. It gives A. We accept B.
 
-### Context
+### Context and Problem Statement
 
-<!-- Name any open topic this decision depends on. -->
+<!-- The problem and the forces. Cite only earlier decisions, as "decision NNN". Name any open
+     topic this decision depends on. -->
 
-### Options
+### Decision Drivers
 
-| Option | Gains | Costs |
+- <!-- criterion -->
+
+### Considered Options
+
+| Option | <driver 1> | <driver 2> |
 |---|---|---|
-| | | |
+| **X (chosen)** | | |
+| Y | | |
 
-### Choice
+<!-- Every cell is filled. An Open decision marks a cell not yet known with "?". -->
 
-<!-- A choice that forbids something also names what to use instead. -->
+### Decision Outcome
 
-### Cost
+Chosen option: X, because <which drivers decided it and why the other options lost>.
 
-- **Now:**
-- **If added later:**
-- **First release:**             <!-- builds it | designs it only -->
+<!-- The rules the choice sets. A rule that forbids something also names what to use instead.
+     An Open decision leaves this section empty. -->
 
-### Reason
+#### Consequences
+
+- Good, because …
+- Bad, because …
+- Reversal: <!-- what changing this decision later would cost -->
+
+#### Confirmation
+
+<!-- Optional. How the decision is checked to hold: a build rule, a test, a review. -->
+
+### More Information
+
+<!-- Optional. Sources: the documentation, articles and code the decision relied on, as links. -->

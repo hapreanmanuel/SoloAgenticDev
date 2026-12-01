@@ -52,6 +52,28 @@ handoff it concerns, or else a new issue labeled `question`. Then continue with 
 discovery absorbs a handoff or an answer, the pull request that updates the documents closes the
 issue with `Closes #N`.
 
+When project discovery questions the project's own scope or existence, follow the README's product
+question path: stop that topic and write the developer a note for the hub. Never put it in a
+`question` issue.
+
+## Decisions
+
+Write each decision from the template and the README's rules in Loop and Files. Before you commit
+`docs/decisions.md`, check what the decisions check can't:
+
+- The entry holds one decision. Split a combined one into two entries first.
+- No goal, non-goal or decision can be read two ways.
+- Nothing in it says when something is built.
+- The index row matches the entry.
+
+When the project's `.github/workflows/` lacks `acceptance-tests.yml` or `decisions-check.yml`,
+copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`.
+
+## Other work
+
+When work turns toward another project, ask whether it belongs in its own session before acting.
+Feedback on the workflow itself becomes a finding, and nothing else changes in this session.
+
 ## Build
 
 For a task marked Developer, follow the README's Developer tasks section. For each other task:
