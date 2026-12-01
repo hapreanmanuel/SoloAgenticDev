@@ -96,6 +96,16 @@ Discovery takes one topic at a time, with at most two questions per turn. A topi
 parked as an Open decision until its turn. After each topic, Claude plays a skeptical reviewer from
 the domain and the developer defends the decisions in their own words.
 
+A round of discovery covers a few related topics and starts by drafting their questions. Each
+question is an Open entry in `docs/decisions.md` whose title is the question. The list shows the
+size of the round before any question is answered. The round's pull request answers them, and an
+answered entry's title is rewritten as the statement of the decision. A question still open at
+merge stays Open and names what it waits on.
+
+For each decision, Claude states the question first, then the options and their drawbacks. Claude
+gives its own preference after the options, not as a single recommended option ready to accept.
+When the developer's pick differs from Claude's view, Claude says so and they talk it through.
+
 Claude checks each goal, non-goal and decision for more than one reading, and asks which one is
 meant. A common split is "not in the product" against "not the developer's effort". The wording
 then says only the reading the developer chose.
@@ -233,7 +243,7 @@ working on its handoffs until the hub decides; a new handoff carries the decisio
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at PR review |
 | Test approval | The implementer's check of the acceptance tests against its plan and the criteria, before it writes code. See [Build roles](#build-roles) |
 | PR review | The developer's check of a pull request before merging it: what no check covers. See [Definition of Done](#definition-of-done) |
-| Decision status | **Open**: not settled yet; names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: folded into the decision it points to. **Dropped**: no longer applies |
+| Decision status | **Open**: not settled yet; its title is the question, and it names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: folded into the decision it points to. **Dropped**: no longer applies |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output. It names the command or steps that produced it and the revision they ran on |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it. Only a test writer commit changes it |

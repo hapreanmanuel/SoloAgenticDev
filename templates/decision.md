@@ -7,6 +7,7 @@
      | No. | Decision | Status | Summary |
      |---|---|---|---|
      | 001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+     | 002 | Question the decision answers? | Open | Weighing X and Y. Waits on <what>. |
 
      The index may group its rows under topic headings. The entries follow, in number order.
      Section names follow MADR 4.0. -->
@@ -15,14 +16,17 @@
 
 <!-- The title answers one question, with no "and", and says nothing about when it is built. It
      covers every rule in the Decision Outcome. A title that needs "if … if …" or a list holds
-     more than one decision. -->
+     more than one decision.
+     While the entry is Open, the title is the question itself, ending in "?". When the decision
+     is agreed, the title is rewritten as the statement that answers it. -->
 
 - **Date:**
 - **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN | Dropped -->
                                 <!-- Replaced or Dropped: the entry keeps only its title, Date,
                                      Status and a Summary saying what moved or why it went. -->
-                                <!-- Open: not settled yet. Name what it waits on: a parked topic,
-                                     or the issue where the hub was asked. -->
+                                <!-- Open: not settled yet. The Summary names the options being
+                                     weighed and what it waits on: the current discussion, a parked
+                                     topic, or the issue where the hub was asked. -->
 - **Summary:** We chose X over Y and Z. It gives A. We accept B.
 
 ### Context and Problem Statement
