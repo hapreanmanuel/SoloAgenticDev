@@ -71,6 +71,7 @@ flowchart BT
 
     hub == "handoff issue" ==> project
     project -. "question, on the<br/>project's tracker" .-> hub
+    project -. "product question,<br/>through the developer" .-> hub
 ```
 
 | Step | Pillar | Who | Resolves | Ends when |
@@ -93,10 +94,25 @@ of filling them in. Discovery runs in this order:
 
 Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
 parked as an Open decision until its turn. After each topic, Claude plays a skeptical reviewer from
-the domain and the developer defends the decisions in their own words. Each decision then states
-its cost now, its cost if added later, and whether the first release builds it or only designs it.
+the domain and the developer defends the decisions in their own words.
 
-Besides discovery, planning and build in order, the loop has four paths:
+Claude checks each goal, non-goal and decision for more than one reading, and asks which one is
+meant. A common split is "not in the product" against "not the developer's effort". The wording
+then says only the reading the developer chose.
+
+Each decision is one entry in `docs/decisions.md`, written from
+[templates/decision.md](templates/decision.md):
+
+- One decision per entry. The title answers one question and holds no "and". Claude splits a
+  combined decision before writing it.
+- The options are weighed against the decision drivers in one table.
+- The consequences name the cost of the choice, and what reversing it later would cost.
+- A decision says what and why, never when. Which release builds something belongs in the
+  document that plans releases, such as the requirements.
+
+The decisions check in CI enforces the rules a script can check; see [Files](#files).
+
+Besides discovery, planning and build in order, the loop has five paths:
 
 - A **blocking question** during build goes to the developer. The answer often becomes a new
   decision.
@@ -107,6 +123,9 @@ Besides discovery, planning and build in order, the loop has four paths:
 - A **question** to the hub is one the project's handoffs leave open and the project can't settle
   alone. The project asks it on its own issue tracker, and the hub answers there. See
   [Between hub and projects](#between-hub-and-projects).
+- A **product question** challenges the project's scope or its existence, such as whether an
+  existing product could replace it. It is hub work, and it reaches the hub through the developer.
+  See [Between hub and projects](#between-hub-and-projects).
 
 The project documents hold what is true; archived tasks hold what was done.
 
@@ -128,6 +147,11 @@ which projects the product needs, what each one covers, and which project owns n
 is one codebase that would be run by a separate team or organization in the industry, and that
 makes sense on its own. The first round of Framing ends when each project has its first handoff. A
 later round ends when each project the new work touches has its handoff.
+
+Framing questions the developer the way discovery does: one topic at a time, each goal and
+non-goal checked for more than one reading, one decision per entry in the hub's
+`docs/decisions.md`. Before a project's first handoff, Framing asks whether an existing product or
+service could cover that project instead: build or buy.
 
 ### Handoffs
 
@@ -165,14 +189,21 @@ The project's issue tracker is the only place where hub and project meet:
 | Hub | Its own folder; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues |
 
 Neither side reads or commits to the other's files. Each folder's git-ignored
-`.claude/settings.local.json` denies the `Read` and `Edit` tools on the others' folders, by
-absolute path.
+`.claude/settings.local.json` denies `Read` and `Edit` on the others' folders, by absolute path.
+These rules guard against mistakes; they don't enforce the separation. They block the file tools
+and the file commands Claude Code recognizes in Bash, such as `cat`. A script or a recursive search
+can still read the other folders.
 
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
 exists, it records an Open decision and asks the hub. The question is a comment on the handoff it
 concerns, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
 Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
+
+A product question doesn't fit a `question` issue: the project would ask whether it should exist,
+and it can't name the alternative. Claude stops that topic, says it is hub work, and gives the
+developer a note that stands alone. The developer takes it to a hub session. The project keeps
+working on its handoffs until the hub decides; a new handoff carries the decision.
 
 ## Terms
 
@@ -208,13 +239,15 @@ Every project has:
 |---|---|---|
 | `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
-| `docs/decisions.md` | One entry per decision, from [templates/decision.md](templates/decision.md): status, context, options with their trade-offs, choice, cost now and if added later, whether the first release builds it, reason | Both |
+| `docs/decisions.md` | An index of the decisions, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
 
 A hub has the same three. Its README holds the product idea, the developer's goals and the list of
 projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
-contract or a data model. The project chooses their headings. Each document holds one kind of fact,
+contract or a data model. The project chooses their headings. Before writing a new kind of
+document, Claude looks for published examples of that document type and borrows the structure that
+works. The pull request that adds the document cites them. Each document holds one kind of fact,
 and the README and `CLAUDE.md` link to it. Each fact lives in one document and the others link to
 it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
 agreement can be tested.
@@ -232,6 +265,7 @@ docs/
   architecture.md         only the documents discovery chose
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
+  decisions-check.yml     the decisions check
 tasks/
   order.md                the build order of open tasks
   import-users.md         a Draft, not yet numbered
@@ -254,8 +288,13 @@ tasks/
   title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - A Draft task file has no number yet: `short-name.md`. Planning adds the next number when the task
   becomes Ready, so agents working in parallel never pick the same one.
-- Decisions are numbered the same way inside `docs/decisions.md`. A decision that is replaced keeps
-  its number and points to the one that replaces it.
+- Decisions are numbered in the order they are written, inside `docs/decisions.md`. An entry cites
+  only earlier entries, as `decision NNN`. The index, not the numbering, groups them by topic.
+- An Open decision changes freely until it is settled. Once an entry is merged with any other
+  status, only its status changes. A decision that changes is a new entry, and the old one points
+  to it with `Replaced by NNN`.
+- The decisions check, from [templates/decisions-check.yml](templates/decisions-check.yml), fails a
+  pull request that breaks these numbering rules or the decision rules in [Loop](#loop).
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
   produces `README.md`, `templates/task.md` a task file.
 - An acceptance test's name starts with the task number and the criterion ID, in the language's
@@ -459,5 +498,6 @@ a Draft task.
 ## Credits
 
 Inspired by WS.Eng's write-up of its agent platform, by Șerban Petrescu at Trilogy:
-[wseng.ai](https://wseng.ai/). What was taken, adapted, added and left out:
-[docs/origins.md](docs/origins.md).
+[wseng.ai](https://wseng.ai/). The decision records follow
+[MADR 4.0](https://adr.github.io/madr/). What was taken, adapted, added and left out, and the other
+sources: [docs/origins.md](docs/origins.md).

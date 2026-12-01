@@ -44,6 +44,9 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | A separate test writer before the implementer | The code's author never writes the tests that judge it |
 | Discovery in a fixed order, with a skeptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
 | Hub, Framing and handoffs | One product can span several codebases, each kept to its own scope |
+| Goals and decisions checked for a second reading | A goal read two ways led a decision the wrong way |
+| Build or buy before a project's first handoff | Discovery found an existing product that would replace a whole project |
+| A CI check on the decision log | Rules such as one decision per entry held only while someone remembered them |
 
 ## Left out
 
@@ -62,3 +65,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 |---|---|---|
 | [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/) | Four writing rules: one term per meaning, one item per line, active voice, short sentences | The controlled dictionary and the full rule set; an agent's misreadings come from ambiguity, not from uncommon words |
 | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | The rule to keep certainty as stated. Its plugin works as a companion: it rewrites text on request, and its linter is ready if prose ever needs a check | Its other structural rules, and bundling it into this plugin; our rules apply while writing, its skill rewrites afterwards |
+| [MADR 4.0](https://adr.github.io/madr/), Markdown Architectural Decision Records | The decision template and its section names, so a reader who knows MADR reads the log without a guide; "Chosen option: X, because Y"; Good and Bad consequences; optional Confirmation | Per-option pros and cons, replaced by one table of options against the decision drivers; its status values and front matter |
+| [Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), Michael Nygard | Numbers in order and never reused; a reversed decision stays and points to the one that replaces it | The separate Decision and Consequences headings, covered by MADR's |
+| [Y-statements](https://socadk.github.io/design-practice-repository/artifact-templates/DPR-ArchitecturalDecisionRecordYForm), Olaf Zimmermann | The Summary line: the choice, what it was chosen over, what it gives and what it costs, in two or three short sentences | The single long sentence |
+| [Rust RFC template](https://github.com/rust-lang/rfcs/blob/master/0000-template.md) | A section of its own for sources, as its Prior art | The rest of the RFC process, built for a community |

@@ -27,7 +27,8 @@ the task was incomplete. Short, focused context keeps quality up and cost down.
 
 When Claude states how a tool or system behaves, it says whether the claim comes from
 documentation or from memory. A claim from memory that a decision relies on gets checked first: by
-a short experiment in discovery, or by a spike task in planning.
+a short experiment in discovery, or by a spike task in planning. A decision keeps links to the
+sources it relied on.
 
 ## Ready is a gate
 
@@ -44,7 +45,8 @@ are defined in the [README](../README.md#terms).
 
 A rule that matters is checked at the end of the work by a test, the build or CI, not left to
 instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
-check says what to do instead. The developer's PR review covers what no check can.
+check says what to do instead. A rule no script can check is one Claude checks before it commits.
+The developer's PR review covers what no check can.
 
 ## The writer doesn't grade its own work
 
@@ -68,10 +70,17 @@ start.
 
 Each definition, rule and decision is written in one place. Everything else links to it.
 
+## Other work gets its own session
+
+When work turns toward another project, Claude asks whether it belongs in a session of its own
+before acting on it. A separate session keeps that work visible and its history apart. Feedback on
+the workflow itself is the exception: see the next principle.
+
 ## Small core, improved from use
 
 The workflow exists to make development easier. The core holds only its essence and leaves room to
 extend it. Every rule is a hypothesis until use proves it. Projects that use the workflow report
 what helped, what got in the way and what was missing. Claude names such a finding when it sees
-one, so the developer can take it back to the workflow. A rule that hinders more than it helps
-changes or goes, except one guarding an action that can't be undone.
+one and records it where the developer collects them. The session that records a finding changes
+nothing else. The developer works on findings later, in a session on the workflow. A rule that
+hinders more than it helps changes or goes, except one guarding an action that can't be undone.
