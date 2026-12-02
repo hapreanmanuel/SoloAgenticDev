@@ -257,7 +257,7 @@ Every project has:
 |---|---|---|
 | `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
-| `docs/decisions.md` | An index of the decisions, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
+| `docs/decisions.md` | An index of the decisions grouped by area, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
 
 A hub has the same three. Its README holds the product idea, the developer's goals and the list of
 projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
@@ -306,15 +306,19 @@ tasks/
   title. Numbers run across `tasks/` and `tasks/done/` and are never reused.
 - A Draft task file has no number yet: `short-name.md`. Planning adds the next number when the task
   becomes Ready, so agents working in parallel never pick the same one.
-- Decisions are numbered in the order they are written, inside `docs/decisions.md`. A number never
-  changes and is never reused, because chat, tasks and code cite it. The index, not the numbering,
-  groups decisions by topic.
-- A decision cites another as `decision NNN`, and only a current one.
-- A decision folded into another becomes a stub: its title, Date, `Replaced by NNN`, and a Summary
-  saying what moved. A decision that no longer applies becomes a stub with the status Dropped and a
-  Summary saying why.
+- Decisions in `docs/decisions.md` are grouped by area. An area is a code of two to four capital
+  letters and a name, such as `ARCH` for architecture. Each project picks its own areas;
+  [templates/decision.md](templates/decision.md) suggests a starting set.
+- A decision's ID is its area code and a three-digit number counted within that area: `ARCH-001`,
+  `UX-001`. A new decision takes the next number after the highest in its area.
+- A decision that moves to another area takes the next number there. The same change updates every
+  citation of its old ID, in the documents, the tasks and the code.
+- A decision cites another by its ID, and only a current one.
+- A decision folded into another becomes a stub: its title, Date, `Replaced by` the other's ID, and
+  a Summary saying what moved. A decision that no longer applies becomes a stub with the status
+  Dropped and a Summary saying why.
 - The decisions check, from [templates/decisions-check.yml](templates/decisions-check.yml), fails a
-  pull request that breaks these numbering rules or the decision rules in [Loop](#loop).
+  pull request that breaks these ID rules or the decision rules in [Loop](#loop).
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
   produces `README.md`, `templates/task.md` a task file.
 - An acceptance test's name starts with the task number and the criterion ID, in the language's
