@@ -4,15 +4,27 @@
 
      ## Index
 
-     | No. | Decision | Status | Summary |
-     |---|---|---|---|
-     | 001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
-     | 002 | Question the decision answers? | Open | Weighing X and Y. Waits on <what>. |
+     ### ARCH: Architecture
 
-     The index may group its rows under topic headings. The entries follow, in number order.
+     | ID | Decision | Status | Summary |
+     |---|---|---|---|
+     | ARCH-001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+     | ARCH-002 | Question the decision answers? | Open | Weighing X and Y. Waits on <what>. |
+
+     ### UX: User experience
+
+     | ID | Decision | Status | Summary |
+     |---|---|---|---|
+     | UX-001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+
+     Each area heading gives the area's code and name, and holds the rows of that area's decisions.
+     Suggested areas, to keep, rename, drop or add to as the project needs:
+     ARCH architecture, UX user experience, OPS operations and hosting, DATA data and storage,
+     SEC security, API external interfaces, TEST testing and quality.
+     The entries follow, grouped by area in the index's order, each area in number order.
      Section names follow MADR 4.0. -->
 
-## NNN. Statement of the decision
+## AREA-NNN. Statement of the decision
 
 <!-- The title answers one question, with no "and", and says nothing about when it is built. It
      covers every rule in the Decision Outcome. A title that needs "if … if …" or a list holds
@@ -21,7 +33,7 @@
      is agreed, the title is rewritten as the statement that answers it. -->
 
 - **Date:**
-- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by NNN | Dropped -->
+- **Status:** Agreed            <!-- Open | Agreed | Inferred | Replaced by AREA-NNN | Dropped -->
                                 <!-- Replaced or Dropped: the entry keeps only its title, Date,
                                      Status and a Summary saying what moved or why it went. -->
                                 <!-- Open: not settled yet. The Summary names the options being
@@ -31,8 +43,8 @@
 
 ### Context and Problem Statement
 
-<!-- The problem and the forces. Cite other decisions as "decision NNN", only current ones. Name
-     any open topic this decision depends on. -->
+<!-- The problem and the forces. Cite other decisions by ID, such as ARCH-001, only current
+     ones. Name any open topic this decision depends on. -->
 
 ### Decision Drivers
 
