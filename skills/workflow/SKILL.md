@@ -1,7 +1,7 @@
 ---
 name: workflow
 description: The project's working method. Use whenever work on this project is shaped, planned, built or reviewed, and when the developer asks what to do next or what state the project is in.
-when_to_use: New feature or release ideas, discussing goals or decisions, writing or refining tasks, picking up the next task, working on a task, reviewing a pull request, a task that came back wrong, "what's next", "where are we".
+when_to_use: New feature or release ideas, discussing objectives or decisions, writing or refining tasks, picking up the next task, working on a task, reviewing a pull request, a task that came back wrong, "what's next", "where are we".
 ---
 
 # Workflow
@@ -24,7 +24,7 @@ open issues labeled `handoff` or `question`, with `gh issue list`. Then:
 |---|---|
 | A hub: its `CLAUDE.md` says so | Framing |
 | An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue |
-| No goal and non-goals in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
+| No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
 | Draft tasks, or decided work not yet split into tasks | Planning |
 | Ready tasks whose dependencies are Done | Build, starting with the first such task in `tasks/order.md` |
@@ -64,7 +64,7 @@ Write each decision from the template and the README's rules in Loop and Files. 
 - The entry holds one decision. Split a combined one into two entries first.
 - The title covers every rule in the outcome, and each rule follows from the chosen option. Move a
   rule that could have gone another way to its own entry.
-- No goal, non-goal or decision can be read two ways.
+- No objective, out-of-scope item or decision can be read two ways.
 - Nothing in it says when something is built.
 - The index row matches the entry.
 
