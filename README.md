@@ -328,7 +328,7 @@ tasks/
 
 ## Writing
 
-Task files and project documents follow five rules, so the developer and every agent read them the
+Task files and project documents follow six rules, so the developer and every agent read them the
 same way:
 
 - **One term, one meaning.** The same word names the same thing every time, with no synonyms.
@@ -339,6 +339,13 @@ same way:
 - **Short sentences.** At most 20 words for an instruction, 25 for a description.
 - **Certainty as stated.** A hedge stays a hedge: "may have failed" never becomes "failed". This
   matters most in evidence, stated defaults and pull requests.
+- **Headings say what their section holds.** A reader picks a section from the list of headings
+  alone.
+
+Agents read a document longer than about 300 lines in parts. They read its headings first, or its
+index where it has one, then only the sections the work needs. They find a section by searching
+for its heading and read up to the next heading of the same level. They read the whole document
+only when the work concerns most of it, such as a review of that document.
 
 ## Tasks
 
