@@ -49,6 +49,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | A CI check on the decision log | Rules such as one decision per entry held only while someone remembered them |
 | A decision log that states the current agreement, with contradictions fixed when found | In design, decisions change daily; references to stale entries sent the developer searching for the latest state |
 | Decision IDs that start with their area | At a hundred decisions, bare numbers in chat were hard to tell apart from task numbers and other figures |
+| Long documents read in parts, by their headings or index | A decision log of several thousand lines took a large share of every session's context |
 
 ## Left out
 

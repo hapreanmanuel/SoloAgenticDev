@@ -17,8 +17,10 @@ from them and keep their headings. The project chooses the headings of its other
 
 ## Finding the current step
 
-Read the folder's `README.md`, `CLAUDE.md`, `docs/` and `tasks/`. In a project, also list its
-open issues labeled `handoff` or `question`, with `gh issue list`. Then:
+Read the folder's `README.md` and `CLAUDE.md`. Read `docs/` with the README's Writing rule for
+long documents: the index of `docs/decisions.md`, and the headings of any other long document.
+Read the first lines of each task file in `tasks/`. In a project, also list its open issues
+labeled `handoff` or `question`, with `gh issue list`. Then:
 
 | State | Step |
 |---|---|
@@ -68,12 +70,13 @@ Write each decision from the template and the README's rules in Loop and Files. 
 - Nothing in it says when something is built.
 - The index row matches the entry.
 
-Read the current `docs/decisions.md` before you cite a decision, never what you remember of it. In
-chat, state the rule in words with its ID as a tag: "bets are never retried (PAY-004)". When a
-decision moves to another area, search the documents, tasks and code for its old ID and update
-every citation in the same change. When work contradicts a decision, quote the decision's current
-text and the conflicting point side by side, say which one you would change and why, and ask once.
-Then edit both sides in the same change.
+Before you cite a decision, read its current entry, never what you remember of it: search
+`docs/decisions.md` for its heading, such as `## PAY-004.`, and read up to the next `## `
+heading. In chat, state the rule in words with its ID as a tag: "bets are never retried
+(PAY-004)". When a decision moves to another area, search the documents, tasks and code for its
+old ID and update every citation in the same change. When work contradicts a decision, quote the
+decision's current text and the conflicting point side by side, say which one you would change and
+why, and ask once. Then edit both sides in the same change.
 
 When the project's `.github/workflows/` lacks `acceptance-tests.yml` or `decisions-check.yml`,
 copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`.
