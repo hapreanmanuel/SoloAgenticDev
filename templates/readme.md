@@ -2,11 +2,11 @@
 
 <!-- One line: what the project is. -->
 
-## Goal
+## Objectives
 
-<!-- What the project achieves and for whom, in a few sentences. -->
+<!-- What the project achieves and for whom: one objective per line. -->
 
-## Non-goals
+## Out of scope
 
 <!-- What the project deliberately does not do. -->
 

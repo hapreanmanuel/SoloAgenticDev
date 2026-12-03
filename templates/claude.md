@@ -1,6 +1,6 @@
 # Project name
 
-<!-- One line: what the project is. Goal and non-goals: README.md. -->
+<!-- One line: what the project is. Objectives and Out of scope: README.md. -->
 
 ## Build and test
 

@@ -16,7 +16,7 @@ agentic development. Not every task suits an agent equally: some can be handled 
 confidence, others need the developer. Each task carries a label for how much autonomy it can
 take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by checks.
 
-## Non-goals
+## Out of scope
 
 - Teams. The workflow assumes one developer who holds every role.
 - Project management. It has no sprints, points, velocity or reports.
@@ -26,12 +26,12 @@ take. Work that needs a person gets one; work that doesn't runs on an agent alon
 
 ## Pillars
 
-**Alignment: a common understanding of goal and scope.** Claude questions the developer until
-goals, non-goals and decisions with their trade-offs are settled. It writes the result into the
-project's documents. The agreement lives in the project, not in a session, so the developer and
-every agent start from the same understanding. Produces: the README's goal and non-goals,
-`docs/decisions.md`, and the documents the project needs. In a hub, Framing applies the same pillar
-to the whole product and produces handoffs.
+**Alignment: a common understanding of objectives and scope.** Claude questions the developer
+until the objectives, what is out of scope, and the decisions with their trade-offs are settled. It
+writes the result into the project's documents. The agreement lives in the project, not in a
+session, so the developer and every agent start from the same understanding. Produces: the
+README's Objectives and Out of scope, `docs/decisions.md`, and the documents the project needs. In
+a hub, Framing applies the same pillar to the whole product and produces handoffs.
 
 **Breakdown: work split into small, uniformly described tasks.** Each task has a goal, acceptance
 criteria and an autonomy label. It is clear enough that an agent can do it from the task file and
@@ -77,7 +77,7 @@ flowchart BT
 | Step | Pillar | Who | Resolves | Ends when |
 |---|---|---|---|---|
 | Framing | Alignment, for the product | Developer and Claude together, in the hub | Which projects the product needs, what each covers, which project owns new work | Each project the work touches has its handoff |
-| Discovery | Alignment | Developer and Claude together | Goals, non-goals, priorities, blocking questions | The decisions are written and no blocking question is open |
+| Discovery | Alignment | Developer and Claude together | Objectives, what is out of scope, priorities, blocking questions | The decisions are written and no blocking question is open |
 | Planning | Breakdown | Developer and Claude together | Definition of Ready, autonomy, order, which tasks run in parallel | The agreed tasks are Ready |
 | Build | Verification | Per task, a test writer agent then an implementer agent; the developer does the PR review and merges | Definition of Done | Every task is Done |
 
@@ -106,9 +106,9 @@ For each decision, Claude states the question first, then the options and their 
 gives its own preference after the options, not as a single recommended option ready to accept.
 When the developer's pick differs from Claude's view, Claude says so and they talk it through.
 
-Claude checks each goal, non-goal and decision for more than one reading, and asks which one is
-meant. A common split is "not in the product" against "not the developer's effort". The wording
-then says only the reading the developer chose.
+Claude checks each objective, each out-of-scope item and each decision for more than one reading,
+and asks which one is meant. A common split is "not in the product" against "not the developer's
+effort". The wording then says only the reading the developer chose.
 
 Each decision is one entry in `docs/decisions.md`, written from
 [templates/decision.md](templates/decision.md):
@@ -151,8 +151,8 @@ The project documents hold what is true; archived tasks hold what was done.
 
 The hub is the developer's home for a product. It holds everything outside the scope of the
 product's projects. That covers the idea and the reasons behind it, research, option comparisons
-and the developer's own goals. It also covers business questions such as cost, hosting, or how the
-product reaches people. When a product has several projects, the hub also holds how they fit
+and the developer's own ambitions. It also covers business questions such as cost, hosting, or how
+the product reaches people. When a product has several projects, the hub also holds how they fit
 together.
 
 Any work can start in the hub. The hub stays shallow: it decides what is needed and which project
@@ -166,8 +166,8 @@ is one codebase that would be run by a separate team or organization in the indu
 makes sense on its own. The first round of Framing ends when each project has its first handoff. A
 later round ends when each project the new work touches has its handoff.
 
-Framing questions the developer the way discovery does: one topic at a time, each goal and
-non-goal checked for more than one reading, one decision per entry in the hub's
+Framing questions the developer the way discovery does: one topic at a time, each objective
+and out-of-scope item checked for more than one reading, one decision per entry in the hub's
 `docs/decisions.md`. Before a project's first handoff, Framing asks whether an existing product or
 service could cover that project instead: build or buy.
 
@@ -255,12 +255,12 @@ Every project has:
 
 | Document | Holds | Reader |
 |---|---|---|
-| `README.md` | What the project is, its goal and non-goals in the first lines, and links to the other documents | Developer, first |
+| `README.md` | What the project is, its objectives and what is out of scope in the first lines, and links to the other documents | Developer, first |
 | `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
 | `docs/decisions.md` | An index of the decisions grouped by area, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
 
-A hub has the same three. Its README holds the product idea, the developer's goals and the list of
-projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
+A hub has the same three. Its README holds the product idea, the developer's ambitions and the list
+of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Before writing a new kind of

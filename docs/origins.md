@@ -44,7 +44,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | A separate test writer before the implementer | The code's author never writes the tests that judge it |
 | Discovery in a fixed order, with a skeptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
 | Hub, Framing and handoffs | One product can span several codebases, each kept to its own scope |
-| Goals and decisions checked for a second reading | A goal read two ways led a decision the wrong way |
+| Objectives and decisions checked for a second reading | An objective read two ways led a decision the wrong way |
 | Build or buy before a project's first handoff | Discovery found an existing product that would replace a whole project |
 | A CI check on the decision log | Rules such as one decision per entry held only while someone remembered them |
 | A decision log that states the current agreement, with contradictions fixed when found | In design, decisions change daily; references to stale entries sent the developer searching for the latest state |

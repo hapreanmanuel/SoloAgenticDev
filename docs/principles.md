@@ -2,9 +2,10 @@
 
 ## Agreement comes first
 
-Goals, non-goals and decisions with their trade-offs are agreed between the developer and Claude
-before work starts on them. These judgment calls need a person. Claude's part is to ask until
-nothing important is unclear, and to point out weak spots instead of filling them in.
+Objectives, what is out of scope, and decisions with their trade-offs are agreed between the
+developer and Claude before work starts on them. These judgment calls need a person. Claude's
+part is to ask until nothing important is unclear, and to point out weak spots instead of filling
+them in.
 
 ## The documents hold what was agreed
 
