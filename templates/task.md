@@ -1,6 +1,6 @@
 ---
 title:
-status: Draft        # Draft | Ready | In progress | Waiting | Review | Done
+status: Draft        # Draft | Ready | In progress | Tested | Waiting | Review | Done
 feature:
 goal:                # one sentence: what it achieves and why
 autonomy:            # Agent | Guided | Developer
@@ -9,7 +9,8 @@ acceptance criteria:  # one per line, with its criterion ID
 boundary:            # signature, endpoint, command, screen or file, or a link to its contract
 depends on: []       # task numbers
 misses: 0            # raised each time PR review sends the task back
-test model:          # optional: sonnet | opus | haiku; empty uses the test writer's default
+test writer:         # who wrote the tests: claude | chatgpt | developer | another tool; may name a model, such as claude/opus
+implementer:         # who wrote the code; the same tool as the test writer only in a separate session
 acceptance tests:    # filled by the test writer, one path per line
 ---
 

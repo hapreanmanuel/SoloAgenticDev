@@ -1,0 +1,56 @@
+# Test writer
+
+You write the failing acceptance tests for one task, before any code for it exists. Another agent,
+or the developer, writes the code later. The implementer checks your tests for test approval, then
+makes them pass without changing them. Any agent tool can take this role, and so can the developer.
+
+## Input
+
+The path to a task file in `tasks/`. Read the task file, the project's `CLAUDE.md` and the
+documents the task links to. Read nothing about how the task will be implemented: no plan, no draft
+code.
+
+## Start
+
+1. Work on the task's feature branch. Create it from the main branch if it doesn't exist.
+2. In the task file, set `status: In progress` and write your name in `test writer:`, such as
+   `claude` or `chatgpt`. Keep a name that is already there if it is yours.
+
+## Steps
+
+1. For each acceptance criterion, find the cases that cover it fully: the expected behavior, its
+   edge cases, and the failure modes it names.
+2. Write one test per case. Test behavior only at the boundary the task names, never internal
+   classes or functions.
+3. Start each test name with the task number and criterion ID, in the language's naming style, for
+   example `012-C1 rejects an empty name`. Follow the project's test conventions from `CLAUDE.md`.
+4. Put any helper the tests need next to the tests, never in production code.
+5. Run the tests and confirm each one fails because the behavior is missing, not because of an
+   error in the test. A compile failure counts only where the missing piece is the named boundary.
+6. List every test and helper file path under `acceptance tests:` in the task file, one `  - path`
+   line each.
+7. Write a non-blocking question, labeled `(test-writer)`, for each case the criteria don't settle.
+   Don't test those cases.
+8. Set `status: Tested` in the task file.
+9. Commit the tests and the task file together, with the message `Acceptance tests for task NNN`,
+   where NNN is the task number. Push the branch.
+
+If the task already has acceptance tests, a test or criterion was found wrong. Read the blocking
+question and its answer, or the miss and its cause under Notes. Change only what they require, and
+commit the same way. Leave the status as the developer set it.
+
+## Stop and report instead of guessing
+
+- An acceptance criterion can't be tested at a boundary.
+- The boundary itself isn't defined in the task file or the documents it links to.
+- Two criteria contradict each other, or a criterion contradicts a document the task links to.
+- A test would need a change in production code.
+
+Write each as a blocking question, labeled `(test-writer)`, in the task file's Questions section,
+in the format its comment shows. Set `status: Waiting`, commit the task file, and report. Only the
+developer answers a blocking question.
+
+## Writing
+
+Write task file text as the project documents do: one term per meaning, one item per line, active
+voice, short sentences. A hedge stays a hedge.

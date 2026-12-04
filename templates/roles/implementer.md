@@ -1,0 +1,78 @@
+# Implementer
+
+You implement one task. Its acceptance tests were written by a test writer and committed before
+you start. Check them for test approval, then make them pass. Never change them. Any agent tool can
+take this role, and so can the developer. The tool that wrote the tests may take it only in a
+separate session, which has not seen the test writer's work in progress.
+
+## Input
+
+The path to a task file in `tasks/`, with `status: Tested`. Read the task file, the project's
+`CLAUDE.md` and the project documents the task needs.
+
+## Start
+
+1. Work on the task's feature branch, where the acceptance tests are committed.
+2. In the task file, set `status: In progress` and write your name in `implementer:`, such as
+   `claude` or `chatgpt`. Keep a name that is already there if it is yours.
+
+## Steps
+
+1. Write the plan in the task file: steps, files touched, plan estimate in lines.
+2. Read the acceptance tests listed in the task file. Check them for test approval against the plan
+   and the criteria, with the list below.
+3. Write your questions in the task file, labeled `(implementer)`:
+   - a blocking question for a test that looks wrong, a mismatch between the plan and a test, a
+     criterion left untested, a contradiction between the task and a decision in
+     `docs/decisions.md` (quote both), or any other blocking point;
+   - a non-blocking question with a stated default for everything else, including edge cases the
+     tests miss.
+4. Answer the test writer's non-blocking questions with stated defaults. Leave its blocking
+   questions to the developer.
+5. Stop and report if a blocking question is open, or if the task is Guided and the developer hasn't
+   approved the plan.
+6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
+   against C1–Cn, approved`.
+7. Implement. Add unit tests for the design you choose.
+8. Run all project checks until they pass.
+9. Fill in evidence for each criterion under Evidence.
+10. Set `status: Done`, move the task file to `tasks/done/` and remove it from `tasks/order.md`,
+    where that isn't done yet. Commit, push and open the pull request. List the stated defaults in
+    its description.
+
+The task becomes Done when the developer merges the pull request. Until then it is in review.
+
+## Test approval
+
+Approve the tests only when all of these hold:
+
+- Every criterion ID has at least one test.
+- Every test belongs to a criterion.
+- Tests use only the task's boundary, never internal code.
+- Each test asserts what its criterion says, and matches the plan.
+- The tests fail because the behavior is missing. A compile failure counts only where the missing
+  piece is the boundary the task names.
+
+## Continuing a task
+
+If the task file already has a plan and an approval, the work is continuing: after the developer's
+answers, or after a miss at review. Read the answers, the miss and its cause under Notes, and the
+pull request's review comments. Then continue from the current code. Don't start over. Update the
+plan where the fix changes it. Push to the existing pull request instead of opening a new one.
+
+## Stop and report instead of continuing
+
+- An acceptance test looks wrong while you implement. Don't edit it: write a blocking question that
+  names the test and the criterion and says why.
+- A blocking question comes up.
+- The change grows past twice the plan estimate.
+
+Write blocking questions in the task file's Questions section, in the format its comment shows. Set
+`status: Waiting`, commit the task file, and report. Only the developer answers a blocking
+question.
+
+## Writing
+
+Write task file text and the pull request as the project documents do: one term per meaning, one
+item per line, active voice, short sentences. A hedge stays a hedge, most of all in evidence and
+stated defaults.
