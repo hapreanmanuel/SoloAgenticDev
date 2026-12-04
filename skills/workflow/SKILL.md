@@ -68,6 +68,8 @@ Write each decision from the template and the README's rules in Loop and Files. 
   rule that could have gone another way to its own entry.
 - No objective, out-of-scope item or decision can be read two ways.
 - Nothing in it says when something is built.
+- An Open entry names what it waits on or where it is expected to be taken. An Inferred entry
+  names what would confirm or replace it.
 - The index row matches the entry.
 
 Before you cite a decision, read its current entry, never what you remember of it: search

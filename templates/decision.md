@@ -38,8 +38,15 @@
                                      Status and a Summary saying what moved or why it went. -->
                                 <!-- Open: not settled yet. The Summary names the options being
                                      weighed and what it waits on: the current discussion, a parked
-                                     topic, or the issue where the hub was asked. -->
+                                     topic, the issue where the hub was asked, or where the work
+                                     is expected to settle it. -->
+                                <!-- Inferred: assumed where nothing settles it yet. The Summary
+                                     names what would confirm or replace it: the industry's
+                                     common practice, the hub, or a measurement. -->
 - **Summary:** We chose X over Y and Z. It gives A. We accept B.
+
+<!-- A small choice with no real alternative weighed, such as a value or a standard practice, may
+     end here, after its Summary. The sections below are for choices with real trade-offs. -->
 
 ### Context and Problem Statement
 
