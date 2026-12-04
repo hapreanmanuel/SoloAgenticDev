@@ -268,17 +268,18 @@ Every project has:
 | Document | Holds | Reader |
 |---|---|---|
 | `README.md` | What the project is, its objectives and what is out of scope in the first lines, and links to the other documents | Developer, first |
-| `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
+| `AGENTS.md` | How to build, test and run, the conventions, how to take a build role, and links to the other documents | Agents of every tool, first |
+| `CLAUDE.md` | An import of `AGENTS.md`, then only what is specific to Claude | Claude |
 | `docs/decisions.md` | An index of the decisions grouped by area, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
 
-A hub has the same three. Its README holds the product idea, the developer's ambitions and the list
-of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
+A hub has the same documents. Its README holds the product idea, the developer's ambitions and the
+list of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Before writing a new kind of
 document, Claude looks for published examples of that document type and borrows the structure that
 works. The pull request that adds the document cites them. Each document holds one kind of fact,
-and the README and `CLAUDE.md` link to it. Each fact lives in one document and the others link to
+and the README and `AGENTS.md` link to it. Each fact lives in one document and the others link to
 it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
 agreement can be tested.
 
@@ -295,10 +296,14 @@ gap found in a project becomes a change to the template.
 
 ```text
 README.md
+AGENTS.md
 CLAUDE.md
 docs/
   decisions.md
   architecture.md         only the documents discovery chose
+  roles/
+    test-writer.md        the role texts, copied from the templates
+    implementer.md
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
   decisions-check.yml     the decisions check
@@ -310,12 +315,12 @@ tasks/
     001-project-setup.md  archived tasks
 ```
 
-- Each document keeps one file name for its whole life, and the README and `CLAUDE.md` link to it,
-  so Claude finds it without searching.
+- Each document keeps one file name for its whole life, and the README and `AGENTS.md` link to it,
+  so every agent finds it without searching.
 - Project files never name a folder on one machine. Machine-local settings go in the git-ignored
   `.claude/settings.local.json`.
-- File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`
-  and `CLAUDE.md` keep the names their tools expect.
+- File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`,
+  `AGENTS.md` and `CLAUDE.md` keep the names their tools expect.
 - A document that outgrows one file becomes a folder with the same name, for example
   `docs/architecture/`, with a `README.md` as its entry point.
 - Machine-checkable files keep the names their tools expect, such as `openapi.yaml` or
@@ -384,49 +389,45 @@ The first lines of every task file hold its title, feature, goal and autonomy. O
 | Status | Meaning | Enters when | Leaves when |
 |---|---|---|---|
 | Draft | Captured, not yet clear | Created in discovery or found during work | It meets the Definition of Ready and the developer agrees, in planning, which gives it its number |
-| Ready | Clear enough to start | Agreed in planning | An agent starts it, or the developer for a Developer task, once every task it depends on is Done |
-| In progress | Being worked on | The agent or the developer starts it, or a miss sends it back from Review | The work is finished, or it needs the developer |
+| Ready | Clear enough to start | Agreed in planning | A test writer starts it, or the developer for a Developer task, once every task it depends on is Done |
+| In progress | Being worked on: tests first, then code | A test writer starts it from Ready, an implementer starts it from Tested, or a miss sends it back from Review | The tests are committed (Tested), the pull request is opened (Review), or it needs the developer (Waiting) |
+| Tested | Acceptance tests committed, waiting for an implementer | The test writer commits the tests with no blocking question open | An implementer starts it |
 | Waiting | Stopped on the developer | A blocking question is asked, a Guided task's plan needs approval, or the change outgrows its plan estimate | The developer answers, approves or resizes; the task goes back to In progress |
 | Review | Finished, waiting for acceptance | The pull request is opened | The developer merges it (Done), or it misses (In progress) |
 | Done | Accepted | The pull request that set this status is merged, or a Developer task's evidence is recorded | Never; the file stays in the archive |
 
 The pull request sets the status to Done and moves the task file to `tasks/done/`. The task
 becomes Done and archived exactly when the developer merges it. Waiting and Review are the tasks
-that wait on the developer. A Developer task can end without a pull request; see
+that wait on the developer. A Developer task skips Tested, and can end without a pull request; see
 [Developer tasks](#developer-tasks).
 
 ### Build roles
 
-In build, two agents work on each task, one after the other. The agent that writes the code never
-writes the tests that judge it.
+In build, two roles work on each task, one after the other, on the task's feature branch. Whoever
+writes the code never writes the tests that judge it.
 
 | Role | Gets | Produces |
 |---|---|---|
 | Test writer | The task file and the documents it links to | Failing acceptance tests that cover each criterion and its edge cases, in one commit, listed in the task file; questions on what the criteria don't settle |
 | Implementer | The task file, the project documents and the failing tests | A plan, the approval of the tests, code that passes them, its own unit tests, and the pull request |
 
-The implementer works in this order:
+The implementer writes its plan, then checks the acceptance tests against the plan and the
+criteria: that is test approval. It stops on a blocking question or a Guided task. Otherwise it
+records the approval in Evidence and implements, with the acceptance tests untouched.
 
-1. It writes the plan.
-2. It checks the acceptance tests against the plan and the criteria, for test approval.
-3. It adds its own questions and stated defaults.
-4. It stops if a blocking question is open or the task is Guided. Otherwise it records the test
-   approval in Evidence and continues.
-5. It implements. The acceptance tests stay untouched.
+Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
+to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
+two separate sessions. The developer takes at most one of the two.
+The task file records who took each role, in `test writer:` and `implementer:`, such as `claude`,
+`chatgpt` or `developer`. Planning may fill them in ahead; whoever starts a role writes or keeps
+their name. Claude's test writer runs on a cheaper model by default. A name may carry a model, such
+as `claude/opus`, for tests that need more reasoning, such as complex state or concurrency.
+With the misses count, the names show which pairings come back wrong.
 
-Test approval needs all of these:
-
-- Every criterion ID has at least one test.
-- Every test belongs to a criterion.
-- Tests use only the task's boundary, never internal code.
-- Each test asserts what its criterion says, and matches the plan.
-- The tests fail because the behavior is missing. A compile failure counts only where the missing
-  piece is the boundary the task names.
-
-The test writer runs on a cheaper model by default. A task whose tests need more reasoning, such as
-complex state, concurrency or external systems, sets its `test model`. Each run of the test writer
-ends with its commit. A later fix to the tests is another test writer commit, never an implementer
-change. The main session only hands work to the two agents, so it stays small.
+Each role's steps live in its role text, [templates/roles/](templates/roles/), copied into the
+project's `docs/roles/`. Every tool reads the same text, and a project may adapt its copy. Each run
+of the test writer ends with its commit. A later fix to the tests is another test writer commit,
+never an implementer change. The main session only hands work to the roles, so it stays small.
 
 ### Developer tasks
 
@@ -449,7 +450,7 @@ Questions live in the task file's Questions section, each naming its criterion a
   - Default (implementer): Newest first.
 ```
 
-- Either agent may write a question. Only the developer answers a blocking question.
+- Either role may write a question. Only the developer answers a blocking question.
 - An agent answers a non-blocking question only with a stated default.
 - A mismatch between the plan and a test is always a question, never a silent fix.
 - An edge case the tests miss is a non-blocking question, unless it leaves a criterion untested.

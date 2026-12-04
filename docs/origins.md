@@ -53,6 +53,7 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | An architecture overview that grows each round, reviewed as a solution architect | A hundred decisions without a map lost the system's shape; the overview came only after discovery |
 | Decisions left Open until the work reaches them, and values Inferred until measured | Game values chosen before any measurement were reversed the same day |
 | Short entries for small choices | Values and standard practice each cost a full entry to write and review |
+| Build roles any agent tool can take, with a Tested status between them | The developer works with more than one agent tool and wants to hand either role, or a whole task, to either one |
 
 ## Left out
 

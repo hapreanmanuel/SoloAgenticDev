@@ -17,8 +17,9 @@ from them and keep their headings. The project chooses the headings of its other
 
 ## Finding the current step
 
-Read the folder's `README.md` and `CLAUDE.md`. Read `docs/` with the README's Writing rule for
-long documents: the index of `docs/decisions.md`, and the headings of any other long document.
+Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the README's Writing
+rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
+document.
 Read the first lines of each task file in `tasks/`. In a project, also list its open issues
 labeled `handoff` or `question`, with `gh issue list`. Then:
 
@@ -29,7 +30,7 @@ labeled `handoff` or `question`, with `gh issue list`. Then:
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
 | Draft tasks, or decided work not yet split into tasks | Planning |
-| Ready tasks whose dependencies are Done | Build, starting with the first such task in `tasks/order.md` |
+| Tested tasks, or Ready tasks whose dependencies are Done | Build, starting with the first such task in `tasks/order.md` |
 | Tasks in Waiting or Review | Tell the developer what waits on them |
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
@@ -90,15 +91,27 @@ Feedback on the workflow itself becomes a finding, and nothing else changes in t
 
 ## Build
 
-For a task marked Developer, follow the README's Developer tasks section. For each other task:
+For a task marked Developer, follow the README's Developer tasks section. For each other task, run
+the role its status calls for: the test writer for a Ready task, the implementer for a Tested one.
 
-1. Create the task's feature branch and set the task to In progress.
-2. Start the `soloclaudestyle:test-writer` agent with the task file path. If the task sets
-   `test model`, pass that model when you start the agent.
-3. When its tests are committed, start the `soloclaudestyle:implementer` agent with the task file
-   path.
-4. Relay what either agent reports: a blocking question, a Guided plan to approve, or the pull
-   request. Set the task to Waiting or Review to match.
+When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
+what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with
+`@AGENTS.md`, as in `${CLAUDE_PLUGIN_ROOT}/templates/claude.md`. Show the developer the move.
+
+When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/roles/` there. When a
+copy differs from its template, show the developer the difference and ask whether to update it: the
+project may have adapted it on purpose.
+
+For each role, read the task's `test writer:` or `implementer:` field:
+
+- Empty or `claude`: start the `soloclaudestyle:test-writer` or `soloclaudestyle:implementer`
+  agent with the task file path. If the name carries a model, such as `claude/opus`, pass it.
+- `developer`: tell the developer the role is theirs, with the role text's path.
+- Another tool: tell the developer to start that tool on the task file, with the role text's path
+  and the task's feature branch. Continue when the task's status changes.
+
+Relay what each role reports: a blocking question, a Guided plan to approve, or the pull request.
+Check that the task's status matches: Tested, Waiting or Review.
 
 When the developer answers a blocking question, write the answer and its cause under the question
 in the task file. Then resume from the fix the README's Questions section gives for that cause.
@@ -108,4 +121,4 @@ cause under the task file's Notes, raise `misses`, and set the status to In prog
 source with the developer first, then resume from the fix the Questions section gives for that
 cause, on the same branch and pull request.
 
-Do the task's work only through these agents, so the main session stays small.
+Do the task's work only through the roles, so the main session stays small.

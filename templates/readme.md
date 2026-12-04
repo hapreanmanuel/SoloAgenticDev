@@ -12,4 +12,4 @@
 
 ## Documents
 
-<!-- Links to CLAUDE.md, docs/decisions.md and the other project documents. -->
+<!-- Links to AGENTS.md, docs/decisions.md and the other project documents. -->
