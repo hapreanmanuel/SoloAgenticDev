@@ -102,6 +102,16 @@ size of the round before any question is answered. The round's pull request answ
 answered entry's title is rewritten as the statement of the decision. A question still open at
 merge stays Open and names what it waits on.
 
+Discovery need not settle everything up front. For each topic, Claude asks whether the first build
+would go wrong if it stays undecided. A decision best taken when the work reaches it stays
+Open, and names where it is expected to be taken, such as "when the first build reaches payouts". A
+value that needs data nobody has measured yet is Inferred, and names the measurement that confirms
+or replaces it.
+
+Where the project keeps an architecture overview (see [Project documents](#project-documents)),
+the round's pull request updates it. The developer reviews the overview and the decisions it
+cites, as a solution architect would. This adds to the reviewer pass after each topic.
+
 For each decision, Claude states the question first, then the options and their drawbacks. Claude
 gives its own preference after the options, not as a single recommended option ready to accept.
 When the developer's pick differs from Claude's view, Claude says so and they talk it through.
@@ -117,7 +127,9 @@ Each decision is one entry in `docs/decisions.md`, written from
   rule in the outcome. Claude splits a combined decision before writing it.
 - Every rule in the outcome follows from the chosen option. A rule that could have gone another way
   answers a question of its own, so it gets its own entry.
-- The options are weighed against the decision drivers in one table.
+- The options are weighed against the decision drivers in one table. A small choice with no real
+  alternative weighed, such as a value or a standard practice, may keep only its title, date,
+  status and summary.
 - The consequences name the cost of the choice, and what reversing it later would cost.
 - A decision says what and why, never when. Which release builds something belongs in the
   document that plans releases, such as the requirements.
@@ -243,7 +255,7 @@ working on its handoffs until the hub decides; a new handoff carries the decisio
 | Stated default | Claude's choice on any other open point, written in the task with its reason. The developer can overrule it at PR review |
 | Test approval | The implementer's check of the acceptance tests against its plan and the criteria, before it writes code. See [Build roles](#build-roles) |
 | PR review | The developer's check of a pull request before merging it: what no check covers. See [Definition of Done](#definition-of-done) |
-| Decision status | **Open**: not settled yet; its title is the question, and it names what it waits on. **Inferred**: assumed as a team in the industry would, where nothing settles it. **Agreed**: settled with the developer. **Replaced**: folded into the decision it points to. **Dropped**: no longer applies |
+| Decision status | **Open**: not settled yet; its title is the question, and it names what it waits on or where it is expected to be taken. **Inferred**: assumed where nothing settles it yet, as a team in the industry would or as a first value until data exists; it names what would confirm or replace it. **Agreed**: settled with the developer. **Replaced**: folded into the decision it points to. **Dropped**: no longer applies |
 | Check | A test, build step or CI job that passes or fails without anyone's judgment |
 | Evidence | Output that shows an acceptance criterion holds where no check can: a log, a screenshot, a command's output. It names the command or steps that produced it and the revision they ran on |
 | Acceptance test | A test the test writer derives from an acceptance criterion before any code exists. The implementer approves it before writing code, makes it pass and never changes it. Only a test writer commit changes it |
@@ -269,6 +281,12 @@ works. The pull request that adds the document cites them. Each document holds o
 and the README and `CLAUDE.md` link to it. Each fact lives in one document and the others link to
 it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
 agreement can be tested.
+
+When a project has more than one part, such as a server and a client, discovery suggests an
+architecture overview, `docs/architecture.md`. It starts in the first round, before the decisions
+on data and technology, and grows with each round. Its diagrams show the parts and the main flows.
+Each part and flow links to the decisions that shape it, and the decisions don't repeat the
+diagrams. The project picks its diagrams and headings, or skips the overview.
 
 [templates/](templates/) holds only the files the loop needs to run. They change through use: a
 gap found in a project becomes a change to the template.

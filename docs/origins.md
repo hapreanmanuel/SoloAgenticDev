@@ -50,6 +50,9 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | A decision log that states the current agreement, with contradictions fixed when found | In design, decisions change daily; references to stale entries sent the developer searching for the latest state |
 | Decision IDs that start with their area | At a hundred decisions, bare numbers in chat were hard to tell apart from task numbers and other figures |
 | Long documents read in parts, by their headings or index | A decision log of several thousand lines took a large share of every session's context |
+| An architecture overview that grows each round, reviewed as a solution architect | A hundred decisions without a map lost the system's shape; the overview came only after discovery |
+| Decisions left Open until the work reaches them, and values Inferred until measured | Game values chosen before any measurement were reversed the same day |
+| Short entries for small choices | Values and standard practice each cost a full entry to write and review |
 
 ## Left out
 
