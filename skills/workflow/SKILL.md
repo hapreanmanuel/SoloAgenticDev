@@ -17,8 +17,9 @@ from them and keep their headings. The project chooses the headings of its other
 
 ## Finding the current step
 
-Read the folder's `README.md` and `CLAUDE.md`. Read `docs/` with the README's Writing rule for
-long documents: the index of `docs/decisions.md`, and the headings of any other long document.
+Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the README's Writing
+rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
+document.
 Read the first lines of each task file in `tasks/`. In a project, also list its open issues
 labeled `handoff` or `question`, with `gh issue list`. Then:
 
@@ -92,6 +93,10 @@ Feedback on the workflow itself becomes a finding, and nothing else changes in t
 
 For a task marked Developer, follow the README's Developer tasks section. For each other task, run
 the role its status calls for: the test writer for a Ready task, the implementer for a Tested one.
+
+When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
+what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with
+`@AGENTS.md`, as in `${CLAUDE_PLUGIN_ROOT}/templates/claude.md`. Show the developer the move.
 
 When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/roles/` there. When a
 copy differs from its template, show the developer the difference and ask whether to update it: the

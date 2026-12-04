@@ -268,17 +268,18 @@ Every project has:
 | Document | Holds | Reader |
 |---|---|---|
 | `README.md` | What the project is, its objectives and what is out of scope in the first lines, and links to the other documents | Developer, first |
-| `CLAUDE.md` | How to build, test and run, the conventions, and links to the other documents | Agents, first |
+| `AGENTS.md` | How to build, test and run, the conventions, how to take a build role, and links to the other documents | Agents of every tool, first |
+| `CLAUDE.md` | An import of `AGENTS.md`, then only what is specific to Claude | Claude |
 | `docs/decisions.md` | An index of the decisions grouped by area, one summary line each, then one entry per decision from [templates/decision.md](templates/decision.md): status, context, decision drivers, options weighed against them, the chosen option and why, its consequences and the cost of reversing it, and its sources | Both |
 
-A hub has the same three. Its README holds the product idea, the developer's ambitions and the list
-of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
+A hub has the same documents. Its README holds the product idea, the developer's ambitions and the
+list of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Before writing a new kind of
 document, Claude looks for published examples of that document type and borrows the structure that
 works. The pull request that adds the document cites them. Each document holds one kind of fact,
-and the README and `CLAUDE.md` link to it. Each fact lives in one document and the others link to
+and the README and `AGENTS.md` link to it. Each fact lives in one document and the others link to
 it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
 agreement can be tested.
 
@@ -295,6 +296,7 @@ gap found in a project becomes a change to the template.
 
 ```text
 README.md
+AGENTS.md
 CLAUDE.md
 docs/
   decisions.md
@@ -313,12 +315,12 @@ tasks/
     001-project-setup.md  archived tasks
 ```
 
-- Each document keeps one file name for its whole life, and the README and `CLAUDE.md` link to it,
-  so Claude finds it without searching.
+- Each document keeps one file name for its whole life, and the README and `AGENTS.md` link to it,
+  so every agent finds it without searching.
 - Project files never name a folder on one machine. Machine-local settings go in the git-ignored
   `.claude/settings.local.json`.
-- File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`
-  and `CLAUDE.md` keep the names their tools expect.
+- File and folder names are lowercase English nouns in kebab-case, ending in `.md`. `README.md`,
+  `AGENTS.md` and `CLAUDE.md` keep the names their tools expect.
 - A document that outgrows one file becomes a folder with the same name, for example
   `docs/architecture/`, with a `README.md` as its entry point.
 - Machine-checkable files keep the names their tools expect, such as `openapi.yaml` or

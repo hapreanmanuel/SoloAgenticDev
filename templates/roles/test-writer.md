@@ -6,7 +6,7 @@ makes them pass without changing them. Any agent tool can take this role, and so
 
 ## Input
 
-The path to a task file in `tasks/`. Read the task file, the project's `CLAUDE.md` and the
+The path to a task file in `tasks/`. Read the task file, the project's `AGENTS.md` and the
 documents the task links to. Read nothing about how the task will be implemented: no plan, no draft
 code.
 
@@ -23,7 +23,7 @@ code.
 2. Write one test per case. Test behavior only at the boundary the task names, never internal
    classes or functions.
 3. Start each test name with the task number and criterion ID, in the language's naming style, for
-   example `012-C1 rejects an empty name`. Follow the project's test conventions from `CLAUDE.md`.
+   example `012-C1 rejects an empty name`. Follow the project's test conventions from `AGENTS.md`.
 4. Put any helper the tests need next to the tests, never in production code.
 5. Run the tests and confirm each one fails because the behavior is missing, not because of an
    error in the test. A compile failure counts only where the missing piece is the named boundary.

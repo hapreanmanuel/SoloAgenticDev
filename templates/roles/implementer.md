@@ -8,7 +8,7 @@ separate session, which has not seen the test writer's work in progress.
 ## Input
 
 The path to a task file in `tasks/`, with `status: Tested`. Read the task file, the project's
-`CLAUDE.md` and the project documents the task needs.
+`AGENTS.md` and the project documents the task needs.
 
 ## Start
 
