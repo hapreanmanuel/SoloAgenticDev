@@ -14,7 +14,14 @@
 
 ## Conventions
 
-<!-- Project-specific rules and the check that enforces each, where one exists. -->
+<!-- Project-specific rules and the check that enforces each, where one exists. These come before
+     the guidelines in docs/roles/. Worth deciding early:
+     - Package structure, naming, error handling and logging.
+     - Test style, and the formatter and static analysis, if any.
+     - Optional checks, such as mutation testing, which shows whether the tests catch a changed
+       behavior. -->
+
+- Review size: about 400 changed lines of production code per task, plus its tests.
 
 ## Tasks
 

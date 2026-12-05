@@ -50,6 +50,20 @@ Write each as a blocking question, labeled `(test-writer)`, in the task file's Q
 in the format its comment shows. Set `status: Waiting`, commit the task file, and report. Only the
 developer answers a blocking question.
 
+## Test quality
+
+The tests are often the first thing a reader opens to understand the code, and a debugger session
+starts from them. Write them to be read. These are guidelines; the conventions in `AGENTS.md` come
+first.
+
+- The test names read together as the specification of the behavior.
+- One behavior per test, in three visible parts: given, when, then. No loops or branches in a test.
+- Assert the outcome at the boundary, never which internal calls were made. Replace only what the
+  project doesn't own, such as an external service or the clock.
+- Keep test data minimal, and name it for why it matters, such as `expiredToken`.
+- A failing test says what went wrong, without the reader opening the code.
+- Each test gives the same result on every run: no real time, randomness or order left to chance.
+
 ## Writing
 
 Write task file text as the project documents do: one term per meaning, one item per line, active
