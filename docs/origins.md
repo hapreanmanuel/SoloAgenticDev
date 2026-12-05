@@ -54,6 +54,8 @@ about twenty engineers shipping about a thousand agent-made pull requests a week
 | Decisions left Open until the work reaches them, and values Inferred until measured | Game values chosen before any measurement were reversed the same day |
 | Short entries for small choices | Values and standard practice each cost a full entry to write and review |
 | Build roles any agent tool can take, with a Tested status between them | The developer works with more than one agent tool and wants to hand either role, or a whole task, to either one |
+| Guidelines for shaping tasks and for readable code and tests, with editable defaults | The developer wants defaults to start from, with few rules enforced; tests are the first place a reader looks to understand the code |
+| Decisions recorded in any step | Planning found choices discovery never reached; a discovery round for four small choices would be ceremony |
 
 ## Left out
 

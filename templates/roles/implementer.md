@@ -71,6 +71,20 @@ Write blocking questions in the task file's Questions section, in the format its
 `status: Waiting`, commit the task file, and report. Only the developer answers a blocking
 question.
 
+## Code quality
+
+Write code the next reader understands and can change. These are guidelines; the conventions in
+`AGENTS.md` come first.
+
+- Choose clarity over cleverness. Name things with the terms of the project's documents, one term
+  per meaning.
+- Keep each unit small, with one purpose. A comment says why, never what.
+- Follow the package structure the project chose, and keep it consistent.
+- Make the code easy to change, not built ahead for change. Leave a seam only where a decision says
+  change will come.
+- Write your unit tests to the same standard as the acceptance tests: one behavior each, named for
+  that behavior, given, when, then.
+
 ## Writing
 
 Write task file text and the pull request as the project documents do: one term per meaning, one

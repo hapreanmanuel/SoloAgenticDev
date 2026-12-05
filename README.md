@@ -140,6 +140,11 @@ Each decision is one entry in `docs/decisions.md`, written from
 contradicts a decision, Claude quotes both side by side and proposes which one changes. The
 developer chooses, and the same change fixes the other side. A contradiction never waits for later.
 
+A decision can come up in any step, not only in discovery. Planning may find a choice discovery
+never reached, such as a build tool or a test stack. It is recorded in the pull request of the work
+that found it, with the same entry rules and the agreed points confirmed first. Discovery stays the
+step for topics that need exploring.
+
 The decisions check in CI enforces the rules a script can check; see [Files](#files).
 
 Besides discovery, planning and build in order, the loop has five paths:
@@ -384,6 +389,28 @@ list.
 The first lines of every task file hold its title, feature, goal and autonomy. One search over
 `tasks/done/` then lists what has been built, by feature.
 
+### Shaping tasks
+
+These are guidelines for planning. The project adapts them, and none is checked.
+
+- **Vertical slices.** A task delivers one behavior through one boundary, end to end, such as an
+  endpoint, a command or a screen. A horizontal task, such as "the repository layer", has no
+  boundary a test writer can use.
+- **Foundation tasks** are the exception, for setup that several slices need, such as the project
+  skeleton or a first migration. Each still names a boundary that can be checked, such as "the
+  build runs".
+- **Contract tasks** fix an interface between two parts before either side is built, such as a
+  change to an OpenAPI document. Both sides can then be built in parallel.
+- **A walking skeleton first.** A new project starts with the thinnest slice that touches every part
+  in the architecture overview.
+- **Real dependencies only.** A task depends on another when its tests need the other's boundary.
+  Being in the same area is no dependency. Fewer dependencies leave more tasks ready at once.
+- **A dependency diagram.** The planning pull request may show the round's tasks as a small graph,
+  so the developer reviews the plan's shape, not only a list.
+- **A size one person can review in one sitting.** The default is about 400 changed lines of
+  production code, plus its tests; the project sets its own limit in `AGENTS.md`. More than about
+  five acceptance criteria, more than one boundary, or a goal that needs "and" suggest a split.
+
 ### Statuses
 
 | Status | Meaning | Enters when | Leaves when |
@@ -428,6 +455,10 @@ Each role's steps live in its role text, [templates/roles/](templates/roles/), c
 project's `docs/roles/`. Every tool reads the same text, and a project may adapt its copy. Each run
 of the test writer ends with its commit. A later fix to the tests is another test writer commit,
 never an implementer change. The main session only hands work to the roles, so it stays small.
+
+The role texts also carry guidelines for readable tests and code. The tests matter most: a reader
+opens them first to understand the code. The project's conventions in `AGENTS.md` come before
+the guidelines.
 
 ### Developer tasks
 
@@ -482,7 +513,7 @@ code and the fixed task file; it doesn't start over.
 - Its autonomy is set.
 - The tasks it depends on are named.
 - No blocking question is open.
-- It fits one pull request.
+- It fits one pull request a person can review in one sitting; see [Shaping tasks](#shaping-tasks).
 
 ### Definition of Done
 
