@@ -64,6 +64,8 @@ question path: stop that topic and write the developer a note for the hub. Never
 Write each decision from the template and the README's rules in Loop and Files. Before you commit
 `docs/decisions.md`, check what the decisions check can't:
 
+- The developer said yes to the agreed points, and the entry still says each of them, also after
+  any edit for style. Each defined term in a rule means what its definition says.
 - The entry holds one decision. Split a combined one into two entries first.
 - The title covers every rule in the outcome, and each rule follows from the chosen option. Move a
   rule that could have gone another way to its own entry.
@@ -113,8 +115,11 @@ For each role, read the task's `test writer:` or `implementer:` field:
 Relay what each role reports: a blocking question, a Guided plan to approve, or the pull request.
 Check that the task's status matches: Tested, Waiting or Review.
 
-When the developer answers a blocking question, write the answer and its cause under the question
-in the task file. Then resume from the fix the README's Questions section gives for that cause.
+Fetch before you read task states or relay questions: another tool may have pushed since. When a
+question reaches the developer without the context to answer it, rebuild that context before
+asking. When the developer answers a blocking question, write the answer and its cause under the
+question in the task file. Then resume from the fix the README's Questions section gives for that
+cause.
 
 When the developer sends a pull request back at PR review, it is a miss. Write the miss and its
 cause under the task file's Notes, raise `misses`, and set the status to In progress. Fix the

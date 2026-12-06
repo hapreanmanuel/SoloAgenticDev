@@ -120,6 +120,12 @@ Claude checks each objective, each out-of-scope item and each decision for more 
 and asks which one is meant. A common split is "not in the product" against "not the developer's
 effort". The wording then says only the reading the developer chose.
 
+Before writing a decision, Claude lists the agreed points in chat as one-line bullets, in the
+developer's words where they gave them, and gets a yes. After writing, and again after any edit for
+style, Claude checks the entry against that list point by point. Each defined term in a rule, such
+as a state or a glossary term, is checked against its definition. The list goes in the pull request
+description. Drift enters when a discussion becomes an entry, and when an entry is shortened.
+
 Each decision is one entry in `docs/decisions.md`, written from
 [templates/decision.md](templates/decision.md):
 
@@ -398,7 +404,12 @@ These are guidelines for planning. The project adapts them, and none is checked.
   boundary a test writer can use.
 - **Foundation tasks** are the exception, for setup that several slices need, such as the project
   skeleton or a first migration. Each still names a boundary that can be checked, such as "the
-  build runs".
+  build runs". Most of its criteria are shown by evidence, and the task says which.
+- **Setup names its places.** A setup task names what every later task builds on: module folders,
+  packages, project or group IDs and paths. Left open, they stop the test writer.
+- **Managed versions checked.** When the build framework manages library versions, planning
+  compares them with the versions the technology decisions name. The decision records the version
+  the build actually uses.
 - **Contract tasks** fix an interface between two parts before either side is built, such as a
   change to an OpenAPI document. Both sides can then be built in parallel.
 - **A walking skeleton first.** A new project starts with the thinnest slice that touches every part
@@ -445,10 +456,12 @@ records the approval in Evidence and implements, with the acceptance tests untou
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
 two separate sessions. The developer takes at most one of the two.
-The task file records who took each role, in `test writer:` and `implementer:`, such as `claude`,
-`chatgpt` or `developer`. Planning may fill them in ahead; whoever starts a role writes or keeps
-their name. Claude's test writer runs on a cheaper model by default. A name may carry a model, such
-as `claude/opus`, for tests that need more reasoning, such as complex state or concurrency.
+The task file records who took each role, in `test writer:` and `implementer:`, by the agent
+tool's own name, such as `claude` or `codex`, or `developer`. Each tool has one name, the same in
+every session, and `AGENTS.md` lists the names the project uses. Planning may fill them in ahead;
+whoever starts a role writes or keeps their name. Claude's test writer runs on a cheaper model by
+default. A name may carry a model, such as `claude/opus`, for tests that need more reasoning, such
+as complex state or concurrency.
 With the misses count, the names show which pairings come back wrong.
 
 Each role's steps live in its role text, [templates/roles/](templates/roles/), copied into the
@@ -475,13 +488,22 @@ Questions live in the task file's Questions section, each naming its criterion a
 
 ```text
 - [blocking] C2 (test-writer): Is a blank name the same as a missing one?
-  - Answer (developer): Yes.
+  - Context: the signup form trims the name, then checks that it is present.
+  - Conflict: C2 refuses a missing name, and says nothing of a name of only spaces.
+  - Stakes: one validation rule and its error message.
+  - Options: the same as missing, refused with the same error; or a separate error.
+  - Proposal: the same as missing.
+  - Answer (developer): The same as missing.
   - Cause: unclear task
 - C3 (implementer): The sort order isn't stated.
   - Default (implementer): Newest first.
 ```
 
 - Either role may write a question. Only the developer answers a blocking question.
+- A blocking question stands on its own, so the developer can answer it without opening the code.
+  Its context works through the inputs and the rule in plain words, with no names only the code
+  defines. Its stakes say how much rides on the answer, from a test example to a published name or
+  an amount.
 - An agent answers a non-blocking question only with a stated default.
 - A mismatch between the plan and a test is always a question, never a silent fix.
 - An edge case the tests miss is a non-blocking question, unless it leaves a criterion untested.
@@ -496,7 +518,9 @@ Questions live in the task file's Questions section, each naming its criterion a
 | Wrong test | The test writer fixes the test, and the implementer continues |
 | Wrong implementation | The test stays, and the implementer continues |
 
-A decision that changes a criterion makes the cause an unclear task.
+A decision that changes a criterion makes the cause an unclear task. So does a decision that
+exists but leaves a term, a name or an order undefined. A decision the build has overtaken, such as
+a library version the build framework sets, is a missing decision: its entry is updated.
 
 Every fix keeps the task on its branch and pull request. The implementer continues from the current
 code and the fixed task file; it doesn't start over.

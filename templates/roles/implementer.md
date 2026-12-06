@@ -12,9 +12,13 @@ The path to a task file in `tasks/`, with `status: Tested`. Read the task file, 
 
 ## Start
 
-1. Work on the task's feature branch, where the acceptance tests are committed.
-2. In the task file, set `status: In progress` and write your name in `implementer:`, such as
-   `claude` or `chatgpt`. Keep a name that is already there if it is yours.
+1. Work in a checkout that no other agent or the developer uses at the same time, such as a
+   worktree or clone of your own.
+2. Fetch first: another tool may have pushed since you last looked. Work on the task's feature
+   branch, where the acceptance tests are committed.
+3. In the task file, set `status: In progress` and write your tool's name in `implementer:`, such
+   as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name that is already there if
+   it is yours.
 
 ## Steps
 
@@ -28,7 +32,7 @@ The path to a task file in `tasks/`, with `status: Tested`. Read the task file, 
    - a non-blocking question with a stated default for everything else, including edge cases the
      tests miss.
 4. Answer the test writer's non-blocking questions with stated defaults. Leave its blocking
-   questions to the developer.
+   questions to the developer. Keep the names the test writer chose inside the boundary.
 5. Stop and report if a blocking question is open, or if the task is Guided and the developer hasn't
    approved the plan.
 6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
@@ -37,8 +41,10 @@ The path to a task file in `tasks/`, with `status: Tested`. Read the task file, 
 8. Run all project checks until they pass.
 9. Fill in evidence for each criterion under Evidence.
 10. Set `status: Done`, move the task file to `tasks/done/` and remove it from `tasks/order.md`,
-    where that isn't done yet. Commit, push and open the pull request. List the stated defaults in
-    its description.
+    where that isn't done yet. Commit, push and open the pull request ready for review, or mark an
+    existing draft ready. List the stated defaults in its description. An agent ends each commit
+    message with a `Co-Authored-By:` line naming its tool and model, and the pull request
+    description with a line naming who wrote it.
 
 The task becomes Done when the developer merges the pull request. Until then it is in review.
 
@@ -67,9 +73,9 @@ plan where the fix changes it. Push to the existing pull request instead of open
 - A blocking question comes up.
 - The change grows past twice the plan estimate.
 
-Write blocking questions in the task file's Questions section, in the format its comment shows. Set
-`status: Waiting`, commit the task file, and report. Only the developer answers a blocking
-question.
+Write blocking questions in the task file's Questions section, in the format its comment shows, so
+the developer can answer them without opening the code. Set `status: Waiting`, commit the task
+file, and report. Only the developer answers a blocking question.
 
 ## Code quality
 
