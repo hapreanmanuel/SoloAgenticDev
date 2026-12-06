@@ -1,4 +1,4 @@
-# SoloClaudeStyle
+# SoloAgenticDev
 
 A workflow for one developer building software with Claude, packaged as a Claude Code plugin.
 Purpose, pillars and how work runs: `README.md`. Principles: `docs/principles.md`.

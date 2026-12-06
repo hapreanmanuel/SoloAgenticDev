@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Checks the acceptance tests of one SoloClaudeStyle task for test approval, then implements the task until they pass and opens the pull request. Use when a task is Tested and its implementer is Claude, and to continue a task after answers or a miss.
+description: Checks the acceptance tests of one SoloAgenticDev task for test approval, then implements the task until they pass and opens the pull request. Use when a task is Tested and its implementer is Claude, and to continue a task after answers or a miss.
 model: inherit
 ---
 

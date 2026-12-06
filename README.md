@@ -1,4 +1,4 @@
-# SoloClaudeStyle
+# SoloAgenticDev
 
 A workflow for one developer building software with Claude, packaged as a Claude Code plugin.
 Provides a structure to follow and standardized artifacts to manage the lifecycle of each project.
@@ -11,7 +11,7 @@ session remembers. New sessions spend their start rebuilding the same understand
 sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
 it may produce something that looks right and hides a flaw.
 
-SoloClaudeStyle makes working with Claude more productive. It borrows from Scrum and adapts it to
+SoloAgenticDev makes working with Claude more productive. It borrows from Scrum and adapts it to
 agentic development. Not every task suits an agent equally: some can be handled alone with high
 confidence, others need the developer. Each task carries a label for how much autonomy it can
 take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by checks.

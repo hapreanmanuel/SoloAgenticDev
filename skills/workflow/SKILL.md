@@ -6,7 +6,7 @@ when_to_use: New feature or release ideas, discussing objectives or decisions, w
 
 # Workflow
 
-This project follows SoloClaudeStyle. Read these before acting, and follow them:
+This project follows SoloAgenticDev. Read these before acting, and follow them:
 
 - `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, hub, terms, project documents, files, task
   statuses, Definitions of Ready and Done, misses.
@@ -104,7 +104,7 @@ project may have adapted it on purpose.
 
 For each role, read the task's `test writer:` or `implementer:` field:
 
-- Empty or `claude`: start the `soloclaudestyle:test-writer` or `soloclaudestyle:implementer`
+- Empty or `claude`: start the `soloagenticdev:test-writer` or `soloagenticdev:implementer`
   agent with the task file path. If the name carries a model, such as `claude/opus`, pass it.
 - `developer`: tell the developer the role is theirs, with the role text's path.
 - Another tool: tell the developer to start that tool on the task file, with the role text's path
