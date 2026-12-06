@@ -15,7 +15,10 @@
 ## Conventions
 
 <!-- Project-specific rules and the check that enforces each, where one exists. These come before
-     the guidelines in docs/roles/. Worth deciding early:
+     the guidelines in docs/roles/. Write each one so an agent of any tool can follow it without
+     asking: rules kept in one tool's own memory don't reach the others. Worth deciding early:
+     - How work reaches the main branch: branch names, pull requests, who merges and how.
+     - Commit trailers, such as Signed-off-by.
      - Package structure, naming, error handling and logging.
      - Test style, and the formatter and static analysis, if any.
      - Optional checks, such as mutation testing, which shows whether the tests catch a changed
@@ -26,7 +29,8 @@
 ## Tasks
 
 Work is split into task files in `tasks/`, with the build order in `tasks/order.md`. A task file's
-status and its `test writer:` and `implementer:` fields say what it needs next and who takes it. To
+status and its `test writer:` and `implementer:` fields say what it needs next and who takes it.
+Role fields use these names: <!-- one per agent tool, such as claude, codex, plus developer -->. To
 write a task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
 `docs/roles/implementer.md`.
 
