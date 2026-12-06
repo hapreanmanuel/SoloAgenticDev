@@ -8,22 +8,27 @@
 
      | ID | Decision | Status | Summary |
      |---|---|---|---|
-     | ARCH-001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
-     | ARCH-002 | Question the decision answers? | Open | Weighing X and Y. Waits on <what>. |
+     | [ARCH-001](#arch-001) | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+     | [ARCH-002](#arch-002) | Question the decision answers? | Open | Weighing X and Y. Waits on <what>. |
 
      ### UX: User experience
 
      | ID | Decision | Status | Summary |
      |---|---|---|---|
-     | UX-001 | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
+     | [UX-001](#ux-001) | Statement of the decision | Agreed | We chose X over Y. It gives A. We accept B. |
 
      Each area heading gives the area's code and name, and holds the rows of that area's decisions.
      Suggested areas, to keep, rename, drop or add to as the project needs:
      ARCH architecture, UX user experience, OPS operations and hosting, DATA data and storage,
      SEC security, API external interfaces, TEST testing and quality.
+     Each ID in the index links to its entry.
      The entries follow, grouped by area in the index's order, each area in number order.
+     Each entry has an anchor with its ID in lowercase on the line above its heading, so links to
+     it survive a title change. Other documents link to it from the repository root:
+     [ARCH-001](/docs/decisions.md#arch-001).
      Section names follow MADR 4.0. -->
 
+<a id="area-nnn"></a>
 ## AREA-NNN. Statement of the decision
 
 <!-- The title answers one question, with no "and", and says nothing about when it is built. It

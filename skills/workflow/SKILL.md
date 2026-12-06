@@ -104,7 +104,7 @@ When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/role
 copy differs from its template, show the developer the difference and ask whether to update it: the
 project may have adapted it on purpose.
 
-For each role, read the task's `test writer:` or `implementer:` field:
+For each role, read the task's Test writer or Implementer field:
 
 - Empty or `claude`: start the `soloagenticdev:test-writer` or `soloagenticdev:implementer`
   agent with the task file path. If the name carries a model, such as `claude/opus`, pass it.
@@ -122,7 +122,7 @@ question in the task file. Then resume from the fix the README's Questions secti
 cause.
 
 When the developer sends a pull request back at PR review, it is a miss. Write the miss and its
-cause under the task file's Notes, raise `misses`, and set the status to In progress. Fix the
+cause under the task file's Notes, raise Misses, and set the Status to In progress. Fix the
 source with the developer first, then resume from the fix the Questions section gives for that
 cause, on the same branch and pull request.
 

@@ -1,5 +1,6 @@
 # Fails a pull request when a commit other than an "Acceptance tests for task NNN" commit changes
-# a file listed under `acceptance tests:` in a task file the pull request touches.
+# a file listed in the Acceptance tests section of a task file the pull request touches. It also
+# reads the `acceptance tests:` front matter field of task files written before that section.
 name: Acceptance tests unchanged
 
 on:
@@ -20,7 +21,19 @@ jobs:
           paths=""
           for task in $(git diff --name-only "$base" HEAD -- 'tasks/*.md' 'tasks/done/*.md'); do
             [ -f "$task" ] || continue
-            paths="$paths $(awk '{sub(/\r$/, "")} /^acceptance tests:/ {f=1; next} f && /^  - / {sub(/^  - /, ""); print; next} f {f=0}' "$task")"
+            paths="$paths $(awk '
+              { sub(/\r$/, "") }
+              /^## / { s = ($0 ~ /^## Acceptance tests[ \t]*$/); next }
+              s && /^- / {
+                p = substr($0, 3)
+                if (match(p, /\]\([^)]*\)/)) p = substr(p, RSTART + 2, RLENGTH - 3)
+                gsub(/`/, "", p); sub(/^\//, "", p); sub(/[ \t]+$/, "", p)
+                print p; next
+              }
+              /^acceptance tests:/ { f = 1; next }
+              f && /^  - / { sub(/^  - /, ""); print; next }
+              f { f = 0 }
+            ' "$task")"
           done
           if [ -z "${paths// /}" ]; then
             echo "No acceptance tests listed."

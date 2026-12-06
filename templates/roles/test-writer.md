@@ -16,9 +16,9 @@ code.
    worktree or clone of your own.
 2. Fetch first: another tool may have pushed since you last looked. Work on the task's feature
    branch. Create it from the main branch if it doesn't exist.
-3. In the task file, set `status: In progress` and write your tool's name in `test writer:`, such
-   as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name that is already there if
-   it is yours.
+3. In the task file, set the Status field to In progress and write your tool's name in the Test
+   writer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name that
+   is already there if it is yours.
 
 ## Steps
 
@@ -34,11 +34,11 @@ code.
    with your stated default. The implementer keeps them.
 6. Run the tests and confirm each one fails because the behavior is missing, not because of an
    error in the test. A compile failure counts only where the missing piece is the named boundary.
-7. List every test and helper file path under `acceptance tests:` in the task file, one `  - path`
-   line each.
+7. List every test and helper file in the task file's Acceptance tests section, one per line, as
+   a link from the repository root: `- [src/test/signup_test.py](/src/test/signup_test.py)`.
 8. Write a non-blocking question, labeled `(test-writer)`, for each case the criteria don't settle.
    Don't test those cases.
-9. Set `status: Tested` in the task file.
+9. Set the task's Status to Tested.
 10. Commit the tests and the task file together, with the message `Acceptance tests for task NNN`,
     where NNN is the task number. An agent ends the message with a `Co-Authored-By:` line naming
     its tool and model. Push the branch.
@@ -57,7 +57,7 @@ commit the same way. Leave the status as the developer set it.
 
 Write each as a blocking question, labeled `(test-writer)`, in the task file's Questions section,
 in the format its comment shows, so the developer can answer it without opening the code. Set
-`status: Waiting`, commit the task file, and report. Only the developer answers a blocking
+the Status to Waiting, commit the task file, and report. Only the developer answers a blocking
 question.
 
 ## Test quality

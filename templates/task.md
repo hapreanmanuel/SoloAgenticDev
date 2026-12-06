@@ -1,22 +1,28 @@
----
-title:
-status: Draft        # Draft | Ready | In progress | Tested | Waiting | Review | Done
-feature:
-goal:                # one sentence: what it achieves and why
-autonomy:            # Agent | Guided | Developer
-acceptance criteria:  # one per line, with its criterion ID
-  - C1:
-boundary:            # signature, endpoint, command, screen or file, or a link to its contract
-depends on: []       # task numbers
-misses: 0            # raised each time PR review sends the task back
-test writer:         # the tool that wrote the tests, by its own name (claude, codex) or developer; may name a model, such as claude/opus
-implementer:         # who wrote the code; the same tool as the test writer only in a separate session
-acceptance tests:    # filled by the test writer, one path per line
----
+# Title
 
-## Plan
+<!-- Fields, one per line, as a list so GitHub renders them as text:
+     Status: Draft | Ready | In progress | Tested | Waiting | Review | Done
+     Autonomy: Agent | Guided | Developer
+     Feature: a link to the feature's part of the project documents
+     Depends on: links to the task files, or none
+     Test writer: the tool that wrote the tests, by its own name (claude, codex), or developer;
+       may name a model, such as claude/opus
+     Implementer: who wrote the code; the same tool as the test writer only in a separate session
+     Misses: raised each time PR review sends the task back
+     Links start with / so they resolve from the repository root, also after the move to
+     tasks/done/. -->
 
-<!-- Steps, files touched, plan estimate in lines -->
+- **Status:** Draft
+- **Autonomy:**
+- **Feature:**
+- **Depends on:** none
+- **Test writer:**
+- **Implementer:**
+- **Misses:** 0
+
+## Goal
+
+<!-- One sentence: what it achieves and why. -->
 
 ## Questions
 
@@ -32,6 +38,27 @@ acceptance tests:    # filled by the test writer, one path per line
                 wrong implementation
      - C1 (test-writer | implementer): question
        - Default (implementer): ... -->
+
+## Acceptance criteria
+
+<!-- One per line, with its criterion ID. Link each decision it cites, such as
+     [ARCH-001](/docs/decisions.md#arch-001). -->
+
+- **C1:**
+
+## Boundary
+
+<!-- Signature, endpoint, command, screen or file, with its module and entry point, or a link to
+     the document that defines it, such as a contract. -->
+
+## Plan
+
+<!-- Steps, files touched, plan estimate in lines. -->
+
+## Acceptance tests
+
+<!-- Filled by the test writer: one linked path per line, such as
+     - [src/test/signup_test.py](/src/test/signup_test.py) -->
 
 ## Evidence
 

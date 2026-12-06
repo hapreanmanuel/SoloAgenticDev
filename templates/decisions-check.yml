@@ -1,7 +1,8 @@
 # Fails a pull request when docs/decisions.md breaks the decision rules in the README: IDs made of a
 # defined area and a number, unique and in order within the area, one decision per entry, no
 # release timing in titles, a question title only while Open, citations only of current entries,
-# every option cell filled, and an index row under the right area matching each entry.
+# every option cell filled, an anchor above each entry so links to it survive a title change, and
+# an index row under the right area matching each entry.
 name: Decisions follow the rules
 
 on:
@@ -39,6 +40,10 @@ jobs:
           { sub(/\r$/, "") }
           incomment { if (index($0, "-->") == 0) next; sub(/^.*-->/, ""); incomment = 0 }
           { gsub(/<!--.*-->/, ""); if (index($0, "<!--")) { sub(/<!--.*$/, ""); incomment = 1 } }
+          /^<a id="[a-z][a-z][a-z]?[a-z]?-[0-9][0-9][0-9]"><\/a>[ \t]*$/ {
+            aid = substr($0, 8); sub(/".*$/, "", aid); next
+          }
+          /[^ \t]/ && !/^## [A-Z][A-Z][A-Z]?[A-Z]?-[0-9][0-9][0-9]\. / { aid = "" }
           /^## Index[ \t]*$/ { finish(); sec = "index"; cur = ""; next }
           sec == "index" && /^### / {
             if (match($0, /^### [A-Z][A-Z][A-Z]?[A-Z]?: /)) {
@@ -56,6 +61,9 @@ jobs:
             p = index($0, ". ")
             id = substr($0, 4, p - 4); title = trim(substr($0, p + 2)); at = FNR
             a = area(id); num = substr(id, length(a) + 2) + 0
+            if (aid != tolower(id))
+              err(FNR, "Decision " id " has no anchor on the line above its heading. Add <a id=\"" tolower(id) "\"></a> there, in lowercase as GitHub writes anchors, so links to it survive a title change.")
+            aid = ""
             if (id in ti) err(FNR, "Decision " id " appears twice. Give the second one the next free number in its area.")
             else { n++; ids[n] = id; ti[id] = title; ln[id] = FNR }
             if (!(a in ao))
@@ -77,7 +85,8 @@ jobs:
           sec == "index" && /^\|/ {
             if ($0 ~ /^\|[-| :]+\|?[ \t]*$/) next
             c = split($0, cell, "|")
-            r = trim(cell[2]); if (!isid(r)) next
+            r = trim(cell[2]); if (match(r, /^\[[^]]*\]/)) r = substr(r, 2, RLENGTH - 2)
+            if (!isid(r)) next
             if (area(r) != cur)
               err(FNR, "Index row " r " sits under " (cur == "" ? "no area heading" : "area " cur) ". Move it under ### " area(r) ".")
             ix[r] = 1; ixt[r] = trim(cell[3]); ixs[r] = trim(cell[4]); ixm[r] = trim(cell[5]); ixl[r] = FNR

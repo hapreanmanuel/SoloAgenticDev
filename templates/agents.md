@@ -29,7 +29,7 @@
 ## Tasks
 
 Work is split into task files in `tasks/`, with the build order in `tasks/order.md`. A task file's
-status and its `test writer:` and `implementer:` fields say what it needs next and who takes it.
+Status, Test writer and Implementer fields say what it needs next and who takes it.
 Role fields use these names: <!-- one per agent tool, such as claude, codex, plus developer -->. To
 write a task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
 `docs/roles/implementer.md`.
