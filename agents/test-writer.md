@@ -1,6 +1,6 @@
 ---
 name: test-writer
-description: Writes the failing acceptance tests for one SoloClaudeStyle task from its task file, before any code exists. Use when a task's test writer is Claude, at the start of build and again when a test or criterion was found wrong.
+description: Writes the failing acceptance tests for one SoloAgenticDev task from its task file, before any code exists. Use when a task's test writer is Claude, at the start of build and again when a test or criterion was found wrong.
 model: sonnet
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---

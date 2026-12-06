@@ -1,7 +1,8 @@
 # Origins
 
-SoloClaudeStyle started from WS.Eng's essays and operating journal at [wseng.ai](https://wseng.ai/),
-about twenty engineers shipping about a thousand agent-made pull requests a week on an in-house platform called Nex.
+SoloAgenticDev, first named SoloClaudeStyle, started from WS.Eng's essays and operating journal at
+[wseng.ai](https://wseng.ai/), about twenty engineers shipping about a thousand agent-made pull
+requests a week on an in-house platform called Nex.
 
 ## Taken
 
