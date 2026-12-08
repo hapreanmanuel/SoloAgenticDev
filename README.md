@@ -20,8 +20,10 @@ take. Work that needs a person gets one; work that doesn't runs on an agent alon
 
 - Teams. The workflow assumes one developer who holds every role.
 - Project management. It has no sprints, points, velocity or reports.
-- A fixed structure above the project. A hub is there for the developer who works that way, never
-  required.
+- Throwaways and prototypes. The workflow is for products with an ecosystem around the code, and
+  a developer applies it to them by choice.
+- A fixed structure above the project. A product proposes a hub, even with one project, and adapts
+  its layout.
 - A replacement for CI. It adds checks to a project's CI, it doesn't provide one.
 
 ## Pillars
@@ -152,8 +154,8 @@ Each decision is one entry in `docs/decisions.md`, written from
   alternative weighed, such as a value or a standard practice, may keep only its title, date,
   status and summary.
 - The consequences name the cost of the choice, and what reversing it later would cost.
-- A decision says what and why, never when. Which release builds something belongs in the
-  document that plans releases, such as the requirements.
+- A decision says what and why, never when. Which release builds something belongs in the hub's
+  go-live plan, or without a hub in the document that plans releases, such as the requirements.
 - An entry states the current agreement. When a decision changes, Claude edits its entry. A former
   choice stays in Considered Options, with the reason it lost.
 
@@ -188,13 +190,23 @@ The project documents hold what is true; archived tasks hold what was done.
 ## Hub
 
 The hub is the developer's home for a product. It holds everything outside the scope of the
-product's projects. That covers the idea and the reasons behind it, research, option comparisons
-and the developer's own ambitions. It also covers business questions such as cost, hosting, or how
-the product reaches people. When a product has several projects, the hub also holds how they fit
-together.
+product's projects. A product with one project still has material that lives outside its code,
+such as market research, pricing or a release date. Its contents fall into these buckets:
+
+- **Ambitions:** why the developer builds the product, such as income, learning or a portfolio.
+- **Product:** who it serves, its market, how it differs, its pricing.
+- **Product scope:** what the product as a whole does, its goals and its non-goals.
+- **Product map:** which projects the product needs, what each one owns, and how they fit together.
+- **Running the business:** cost limits, legal, content, the go-live plan and the business risks.
+
+What no project owns lands in the hub by exclusion, such as a local setup that runs several
+projects together. A technical risk belongs to the project it concerns, though the hub may test it
+with a spike.
 
 Any work can start in the hub. The hub stays shallow: it decides what is needed and which project
-owns it, and hands the rest to the projects.
+owns it, and hands the rest to the projects. A hub limit reaches a project as a requirement, never
+as a reason: "runs for under €20 a month", not the budget behind it. The go-live plan says what
+each release must offer, and its handoffs pass that on to the projects.
 
 ### Framing
 
@@ -261,6 +273,9 @@ and it can't name the alternative. Claude stops that topic, says it is hub work,
 developer a note that stands alone. The developer takes it to a hub session. The project keeps
 working on its handoffs until the hub decides; a new handoff carries the decision.
 
+Project work can also turn up material that belongs in one of the hub's buckets, such as a pricing
+idea or a cost concern. Claude names it and gives the developer a note for the hub, the same way.
+
 ## Terms
 
 - **Product:** What the developer builds and offers, made of one or more projects.
@@ -268,7 +283,11 @@ working on its handoffs until the hub decides; a new handoff carries the decisio
   [Hub](#hub).
 - **Framing:** The hub's step: which projects the product needs and which one owns new work. See
   [Framing](#framing).
+- **Ambition:** Why the developer builds the product. It lives in the hub.
+- **Goal:** A result the product should reach, measurable where it can be. It lives in the hub.
+- **Non-goal:** Something the product deliberately doesn't do or pursue. It lives in the hub.
 - **Project:** One codebase that makes sense on its own and runs through the loop.
+- **Objective:** What one project achieves for its users, in its own terms, with no hub reason.
 - **Handoff:** An issue the hub opens on a project's repository to pass it work. See
   [Handoffs](#handoffs).
 - **Feature:** A capability the project gains, described in the project documents and split into
@@ -330,8 +349,11 @@ Every project has:
   drivers, options weighed against them, the chosen option and why, its consequences and the cost of
   reversing it, and its sources. Reader: both.
 
-A hub has the same documents. Its README holds the product idea, the developer's ambitions and the
-list of projects with their repositories. Its `CLAUDE.md` states that the folder is a hub.
+A hub has the same documents. Its README starts with the product idea in one line, and proposes
+the sections Ambitions, Goals, Non-goals, Projects with their repositories, and Documents, from
+[templates/hub-readme.md](templates/hub-readme.md). The hub adapts them to the product. Its
+`CLAUDE.md` states that the folder is a hub. The hub chooses its other documents, such as a product
+map or a go-live plan.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Before writing a new kind of
@@ -405,7 +427,8 @@ tasks/
 - The decisions check, from [templates/decisions-check.yml](templates/decisions-check.yml), fails a
   pull request that breaks these ID rules or the decision rules in [Loop](#loop).
 - Templates are named after the document type they produce, in lowercase: `templates/readme.md`
-  produces `README.md`, `templates/task.md` a task file.
+  produces `README.md`, `templates/hub-readme.md` a hub's `README.md`, `templates/task.md` a task
+  file.
 - An acceptance test's name starts with the task number and the criterion ID, in the language's
   own naming style: `012-C1 rejects an empty name`, `test_012_c1_rejects_empty_name`.
 - The framework's own parts (skills, agents) are named after their role, in lowercase kebab-case:

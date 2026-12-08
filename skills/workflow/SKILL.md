@@ -57,7 +57,7 @@ issue with `Closes #N`.
 
 When project discovery questions the project's own scope or existence, follow the README's product
 question path: stop that topic and write the developer a note for the hub. Never put it in a
-`question` issue.
+`question` issue. Do the same when project work turns up material for one of the hub's buckets.
 
 ## Decisions
 
