@@ -16,8 +16,10 @@ The path to a task file in `tasks/` whose Status is Tested. Read the task file, 
    worktree or clone of your own.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md`
    lists the task in the current cycle's section. If it doesn't, stop and report. Work on the
-   task's feature branch, where the acceptance tests are committed.
-3. In the task file, set the Status field to In progress and write your tool's name in the
+   task's branch and pull request, where the acceptance tests are committed.
+3. Comment on the pull request that you take the implementer role. If a newer comment takes the
+   same role, another session holds it: stop and report.
+4. In the task file, set the Status field to In progress and write your tool's name in the
    Implementer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name
    that is already there if it is yours.
 
@@ -43,10 +45,9 @@ The path to a task file in `tasks/` whose Status is Tested. Read the task file, 
 9. Fill in evidence for each criterion under Evidence.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
     `tasks/order.md`, where that isn't done yet. Update the links to it in other task files.
-    Commit, push and open the pull request ready for review, or mark an existing draft ready. List
-    the stated defaults in its description. An agent ends each commit message with a
-    `Co-Authored-By:` line naming its tool and model, and the pull request description with a line
-    naming who wrote it.
+    Commit, push and mark the task's draft pull request ready for review. List the stated defaults
+    in its description. An agent ends each commit message with a `Co-Authored-By:` line naming its
+    tool and model, and the pull request description with a line naming who wrote it.
 
 The task becomes Done when the developer merges the pull request. Until then it is in review.
 
@@ -78,8 +79,8 @@ plan where the fix changes it. Push to the existing pull request instead of open
 - The change grows past twice the plan estimate.
 
 Write blocking questions in the task file's Questions section, in the format its comment shows, so
-the developer can answer them without opening the code. Set the Status to Waiting, commit the
-task file, and report. Only the developer answers a blocking question.
+the developer can answer them without opening the code. Set the Status to Waiting, commit and push
+the task file, and report. Only the developer answers a blocking question.
 
 ## Code quality
 

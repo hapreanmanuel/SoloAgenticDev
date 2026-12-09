@@ -141,7 +141,9 @@ For each role, read the task's Test writer or Implementer field:
 Relay what each role reports: a blocking question, a Guided plan to approve, or the pull request.
 Check that the task's status matches: Tested, Waiting or Review.
 
-Fetch before you read task states or relay questions: another tool may have pushed since. When a
+Fetch before you read task states or relay questions: another tool may have pushed since. A task
+with an open pull request is claimed: read its status from the task file on that branch, not on
+the main branch, and its questions and answers from the pull request. When a
 question reaches the developer without the context to answer it, rebuild that context before
 asking. Never write a branch a role holds, as the README's Build roles section says. When the
 developer answers a blocking question or approves a Guided plan, make sure the answer is a comment

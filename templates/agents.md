@@ -29,8 +29,9 @@
 ## Tasks
 
 Work is split into task files in `tasks/`, with the current cycle and the build order in
-`tasks/order.md`. Build roles start only on a task in the current cycle. A task file's Status, Test
-writer and Implementer fields say what it needs next and who takes it.
+`tasks/order.md`. Build roles start only on a task in the current cycle. A task is claimed with a
+draft pull request before any work, and only the role that holds a task writes its branch. A task
+file's Status, Test writer and Implementer fields say what it needs next and who takes it.
 Role fields use these names: <!-- one per agent tool, such as claude, codex, plus developer -->. To
 write a task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
 `docs/roles/implementer.md`.

@@ -15,11 +15,17 @@ code.
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
    worktree or clone of your own.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md`
-   lists the task in the current cycle's section. If it doesn't, stop and report. Work on the
-   task's feature branch. Create it from the main branch if it doesn't exist.
-3. In the task file, set the Status field to In progress and write your tool's name in the Test
-   writer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name that
-   is already there if it is yours.
+   lists the task in the current cycle's section. If it doesn't, stop and report.
+3. If the task has no pull request yet, claim it before any other work. Look for an open pull
+   request with the task number in its title; if one exists, another agent holds the task: stop
+   and report. Create the task's branch from the main branch. In the task file, set the Status
+   field to In progress and write your tool's name in the Test writer field, such as `claude` or
+   `codex`, from the names `AGENTS.md` lists. Commit, push the branch and open a draft pull
+   request titled with the task number and title. A rejected push means another agent claimed it
+   first: stop and report.
+4. If the task already has a pull request, work on its branch. Comment on the pull request that
+   you take the test writer role. If a newer comment takes the same role, another session holds
+   it: stop and report.
 
 ## Steps
 
@@ -42,7 +48,8 @@ code.
 9. Set the task's Status to Tested.
 10. Commit the tests and the task file together, with the message `Acceptance tests for task NNN`,
     where NNN is the task number. An agent ends the message with a `Co-Authored-By:` line naming
-    its tool and model. Push the branch.
+    its tool and model. Push the branch, and comment on the pull request that the task is
+    Tested.
 
 If the task already has acceptance tests, a test or criterion was found wrong. Read the developer's
 answer, or the miss with its cause and any fix to the task file, in the pull request's comments.
@@ -60,8 +67,8 @@ set the Status to Tested, and commit the same way.
 
 Write each as a blocking question, labeled `(test-writer)`, in the task file's Questions section,
 in the format its comment shows, so the developer can answer it without opening the code. Set
-the Status to Waiting, commit the task file, and report. Only the developer answers a blocking
-question.
+the Status to Waiting, commit and push the task file, and report. Only the developer answers a
+blocking question.
 
 ## Test quality
 

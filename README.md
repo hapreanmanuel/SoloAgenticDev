@@ -731,6 +731,15 @@ project's `docs/roles/`. Every tool reads the same text, and a project may adapt
 of the test writer ends with its commit. A later fix to the tests is another test writer commit,
 never an implementer change. The main session only hands work to the roles, so it stays small.
 
+A task is claimed before any work on it. The role that starts a Ready task pushes the task's branch
+at once and opens a draft pull request titled with the task number and title. An open pull request
+with that number means another agent holds the task; a rejected push means the same, when two
+claim at once. Each role then claims its turn with a comment on the pull request naming the role.
+A newer comment taking the same role means another session holds it. The task keeps this one
+branch and pull request until it is Done: the implementer continues on it and marks it ready for
+review. A claim is not an assignment: Planning may fill in the role fields ahead, and the claim
+shows who started.
+
 One writer per branch: only the role that holds a task writes the task's branch. The developer and
 the navigator may create branches and pull requests of their own, but never write a branch another
 agent holds. They act on a task through comments on its pull request: an answer to a blocking
@@ -836,8 +845,8 @@ comment too; a decision goes in a pull request of its own. The role that takes t
 records the miss, its cause and the fix under Notes, raises the Misses field and sets the task to
 In progress. The [Questions](#questions) table gives the fix for the cause.
 
-After a miss, planning reviews the task's autonomy and
-size: it may lower the label, split the task, or make it a Developer task.
+After a miss, planning reviews the task's autonomy and size: it may lower the label, split the
+task, or make it a Developer task.
 
 When the same kind of miss happens again, planning considers a fix beyond the task: a principle, a
 check, better tooling, or simpler tasks. It doesn't wait for the retro, which sees the misses again
