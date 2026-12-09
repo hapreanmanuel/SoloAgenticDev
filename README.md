@@ -731,6 +731,23 @@ project's `docs/roles/`. Every tool reads the same text, and a project may adapt
 of the test writer ends with its commit. A later fix to the tests is another test writer commit,
 never an implementer change. The main session only hands work to the roles, so it stays small.
 
+A task is claimed before any work on it. The role that starts a Ready task pushes the task's branch
+at once and opens a draft pull request titled with the task number and title. An open pull request
+with that number means another agent holds the task; a rejected push means the same, when two
+claim at once. Each role then claims its turn with a comment on the pull request naming the role.
+A newer comment taking the same role means another session holds it. The task keeps this one
+branch and pull request until it is Done: the implementer continues on it and marks it ready for
+review. A claim is not an assignment: Planning may fill in the role fields ahead, and the claim
+shows who started.
+
+One writer per branch: only the role that holds a task writes the task's branch. The developer and
+the navigator may create branches and pull requests of their own, but never write a branch another
+agent holds. They act on a task through comments on its pull request: an answer to a blocking
+question, the approval of a Guided plan, a miss and its cause, and a fix to the task file after a
+miss. The role that takes the task next records each one word for word in the task file, and sets
+the status. A second writer on a branch risks a rejected push or a silently stale copy, and blurs
+who wrote what.
+
 The role texts also carry guidelines for readable tests and code. The tests matter most: a reader
 opens them first to understand the code. The project's conventions in `AGENTS.md` come before
 the guidelines.
@@ -761,7 +778,9 @@ Questions live in the task file's Questions section, each naming its criterion a
   - Default (implementer): Newest first.
 ```
 
-- Either role may write a question. Only the developer answers a blocking question.
+- Either role may write a question. Only the developer answers a blocking question, in a comment
+  on the task's pull request. The role that asked records the answer and its cause under the
+  question, word for word, then continues.
 - A blocking question stands on its own, so the developer can answer it without opening the code.
   Its context works through the inputs and the rule in plain words, with no names only the code
   defines. Its stakes say how much rides on the answer, from a test example to a published name or
@@ -819,13 +838,15 @@ code and the fixed task file; it doesn't start over.
 
 ### Misses
 
-A miss is a task the developer sends back at PR review. The developer names its cause, as for a
-blocking question. The source is fixed first: a clearer goal, sharper acceptance criteria, a
-missing decision added to the documents. The task goes back to In progress, and the
-[Questions](#questions) table gives the fix for the cause.
+A miss is a task the developer sends back at PR review. The developer names its cause in a
+comment on the pull request, as for a blocking question. The source is fixed first: a clearer goal,
+sharper acceptance criteria, a missing decision added to the documents. A fix to the task file is a
+comment too; a decision goes in a pull request of its own. The role that takes the task next
+records the miss, its cause and the fix under Notes, raises the Misses field and sets the task to
+In progress. The [Questions](#questions) table gives the fix for the cause.
 
-Each miss raises the task's Misses field. After a miss, planning reviews the task's autonomy and
-size: it may lower the label, split the task, or make it a Developer task.
+After a miss, planning reviews the task's autonomy and size: it may lower the label, split the
+task, or make it a Developer task.
 
 When the same kind of miss happens again, planning considers a fix beyond the task: a principle, a
 check, better tooling, or simpler tasks. It doesn't wait for the retro, which sees the misses again

@@ -7,17 +7,23 @@ separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
-The path to a task file in `tasks/` whose Status is Tested. Read the task file, the project's
-`AGENTS.md` and the project documents the task needs.
+The path to a task file whose Status is Tested, or one you are continuing: after the developer's
+answers or plan approval, or after a miss, when the file is in `tasks/done/` on the task's branch.
+See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
+project documents the task needs.
 
 ## Start
 
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
    worktree or clone of your own.
-2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md`
-   lists the task in the current cycle's section. If it doesn't, stop and report. Work on the
-   task's feature branch, where the acceptance tests are committed.
-3. In the task file, set the Status field to In progress and write your tool's name in the
+2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
+   the main branch lists the task in the current cycle's section. If it doesn't, stop and report.
+   Read it on the main branch: the task's own branch removes the task from it once the pull
+   request is ready for review. Work on the task's branch and pull request, where the acceptance
+   tests are committed.
+3. Comment on the pull request that you take the implementer role, then read its comments again.
+   If a newer comment takes the same role, another session holds it: stop and report.
+4. In the task file, set the Status field to In progress and write your tool's name in the
    Implementer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name
    that is already there if it is yours.
 
@@ -35,7 +41,7 @@ The path to a task file in `tasks/` whose Status is Tested. Read the task file, 
 4. Answer the test writer's non-blocking questions with stated defaults. Leave its blocking
    questions to the developer. Keep the names the test writer chose inside the boundary.
 5. Stop and report if a blocking question is open, or if the task is Guided and the developer hasn't
-   approved the plan.
+   approved the plan in a comment on the pull request.
 6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
    against C1–Cn, approved`.
 7. Implement. Add unit tests for the design you choose.
@@ -43,10 +49,9 @@ The path to a task file in `tasks/` whose Status is Tested. Read the task file, 
 9. Fill in evidence for each criterion under Evidence.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
     `tasks/order.md`, where that isn't done yet. Update the links to it in other task files.
-    Commit, push and open the pull request ready for review, or mark an existing draft ready. List
-    the stated defaults in its description. An agent ends each commit message with a
-    `Co-Authored-By:` line naming its tool and model, and the pull request description with a line
-    naming who wrote it.
+    Commit, push and mark the task's draft pull request ready for review. List the stated defaults
+    in its description. An agent ends each commit message with a `Co-Authored-By:` line naming its
+    tool and model, and the pull request description with a line naming who wrote it.
 
 The task becomes Done when the developer merges the pull request. Until then it is in review.
 
@@ -64,8 +69,10 @@ Approve the tests only when all of these hold:
 ## Continuing a task
 
 If the task file already has a plan and an approval, the work is continuing: after the developer's
-answers, or after a miss at review. Read the answers, the miss and its cause under Notes, and the
-pull request's review comments. Then continue from the current code. Don't start over. Update the
+answers, a plan approval, or a miss at review. Read the pull request's comments. Record each answer
+word for word under its question, a plan approval under Evidence, and a miss with its cause and
+any fix to the task file under Notes. For a miss, raise the Misses field and apply the fix to the
+task file. Then continue from the current code. Don't start over. Update the
 plan where the fix changes it. Push to the existing pull request instead of opening a new one.
 
 ## Stop and report instead of continuing
@@ -76,8 +83,8 @@ plan where the fix changes it. Push to the existing pull request instead of open
 - The change grows past twice the plan estimate.
 
 Write blocking questions in the task file's Questions section, in the format its comment shows, so
-the developer can answer them without opening the code. Set the Status to Waiting, commit the
-task file, and report. Only the developer answers a blocking question.
+the developer can answer them without opening the code. Set the Status to Waiting, commit and push
+the task file, and report. Only the developer answers a blocking question.
 
 ## Code quality
 
