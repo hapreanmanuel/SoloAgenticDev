@@ -144,8 +144,9 @@ payouts". A value that needs data nobody has measured yet is Inferred, and names
 that confirms or replaces it.
 
 Where the project keeps an architecture overview (see [Project documents](#project-documents)),
-each round's pull request updates it. The developer reviews the overview and the decisions it
-cites, as a solution architect would. This adds to the reviewer pass after each topic.
+the pull request of each round of discovery updates it. The developer reviews the overview and
+the decisions it cites, as a solution architect would. This adds to the reviewer pass after each
+topic.
 
 For each decision, the navigator states the question first, then the options and their drawbacks.
 The navigator gives its own preference after the options, not as a single recommended option ready

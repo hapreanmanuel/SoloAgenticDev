@@ -30,7 +30,7 @@ labeled `handoff` or `question`, with `gh issue list`. Then:
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
 | Draft tasks, or decided work not yet split into tasks | Planning |
-| Every task in the current cycle is Done, or the developer closes the cycle | Retro |
+| The `## Cycle N` section in `tasks/order.md` lists no task, or the developer closes the cycle | Retro |
 | Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` |
 | Ready tasks and no current cycle | Cycle start |
 | Tasks in Waiting or Review | Tell the developer what waits on them |
