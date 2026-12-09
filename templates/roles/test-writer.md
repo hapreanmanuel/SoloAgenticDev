@@ -14,8 +14,9 @@ code.
 
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
    worktree or clone of your own.
-2. Fetch first: another tool may have pushed since you last looked. Work on the task's feature
-   branch. Create it from the main branch if it doesn't exist.
+2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md`
+   lists the task in the current cycle's section. If it doesn't, stop and report. Work on the
+   task's feature branch. Create it from the main branch if it doesn't exist.
 3. In the task file, set the Status field to In progress and write your tool's name in the Test
    writer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name that
    is already there if it is yours.

@@ -1,0 +1,40 @@
+<!-- The description of a cycle-closing pull request, labeled `retro`. The title is
+     `Cycle N retro`. The Project Navigator and the developer write it together in one session.
+     Keep every heading and every row of Numbers; a project may add rows. -->
+
+- **Goal:** <!-- The cycle's goal, as written in tasks/order.md. Then: met, partly met or not met,
+  and why in one sentence. -->
+- **Dates:** <!-- From the cycle start to this pull request. -->
+- **Tasks:** <!-- The cycle's task numbers, and which agent tool took each role. -->
+
+## Numbers
+
+| Measure | Value |
+|---|---|
+| Tasks done | |
+| Tasks carried over | |
+| Tasks added mid-cycle | |
+| Misses (by cause) | |
+| Blocking questions (test writer / implementer) | |
+| Question causes | |
+
+## What worked
+
+<!-- One item per line. -->
+
+## What didn't
+
+<!-- One item per line. -->
+
+## Lessons
+
+<!-- What to do differently, each stated so it applies beyond this cycle. -->
+
+## Actions
+
+<!-- Every action names its home: a change in this pull request (AGENTS.md, a check, a decision,
+     a task), or a note for the hub or for the workflow through the developer. -->
+
+| Action | Home |
+|---|---|
+| | |

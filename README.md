@@ -21,7 +21,7 @@ checks.
 ## Out of scope
 
 - Teams. The workflow assumes one developer who holds every role.
-- Project management. It has no sprints, points, velocity or reports.
+- Project management. It has no time boxes, points, velocity or reports.
 - Throwaways and prototypes. The workflow is for products with an ecosystem around the code, and
   a developer applies it to them by choice.
 - A fixed structure above the project. A product proposes a hub, even with one project, and adapts
@@ -50,8 +50,10 @@ no check can. Produces: tests, checks, evidence, a pull request.
 
 ## Loop
 
-Each round of work in a project runs through three steps, one per pillar. In a hub, Framing comes
-before them and hands each project its work.
+Work in a project runs through Discovery and Planning, then through cycles. Each cycle builds a
+group of Ready tasks and ends in a retro, then the next cycle starts. Discovery and Planning run
+again when new work arrives or too few Ready tasks are left. In a hub, Framing comes first and
+hands each project its work.
 
 ```mermaid
 flowchart BT
@@ -63,14 +65,22 @@ flowchart BT
         direction LR
         discovery["<b>Discovery</b><br/>alignment"]
         planning["<b>Planning</b><br/>breakdown"]
-        build["<b>Build</b><br/>verification"]
         docs[("Project<br/>documents")]
 
-        discovery --> planning --> build
+        subgraph cycle["Cycle: repeats"]
+            direction LR
+            start["<b>Cycle start</b><br/>tasks and a goal"]
+            build["<b>Build</b><br/>verification"]
+            retro["<b>Retro</b><br/>looking back"]
+            start --> build --> retro
+        end
+
+        discovery --> planning --> start
+        retro -- "next cycle" --> start
         build -- "miss: fix the task" --> planning
         build -- "blocking question" --> discovery
         build -- "Done" --> docs
-        docs -- "next round" --> discovery
+        docs -- "new work" --> discovery
     end
 
     hub == "handoff issue" ==> project
@@ -93,12 +103,24 @@ flowchart BT
   - Who: the developer and the Project Navigator together.
   - Resolves: Definition of Ready, autonomy, order, which tasks run in parallel.
   - Ends when: the agreed tasks are Ready.
+- **Cycle start**
+  - Pillar: Breakdown.
+  - Who: the developer and the Project Navigator together.
+  - Resolves: the cycle's tasks and its goal.
+  - Ends when: the developer merges the pull request that adds the cycle to `tasks/order.md`.
 - **Build**
   - Pillar: Verification.
   - Who: per task, a test writer agent then an implementer agent; the developer does the PR review
     and merges.
   - Resolves: Definition of Done.
-  - Ends when: every task is Done.
+  - Ends when: every task in the cycle is Done, or carried over to the next cycle.
+- **Retro**
+  - Pillar: Verification, for the way of working.
+  - Who: the developer and the Project Navigator together.
+  - Resolves: what the cycle showed, and what changes because of it.
+  - Ends when: the developer merges the cycle-closing pull request.
+
+See [Cycles](#cycles) for how a cycle starts, ends and is looked back on.
 
 In discovery the navigator opens with questions: what the work is for, who it serves, what is out
 of scope, which options exist and what each costs. The navigator names weak spots and unclear points
@@ -128,8 +150,9 @@ payouts". A value that needs data nobody has measured yet is Inferred, and names
 that confirms or replaces it.
 
 Where the project keeps an architecture overview (see [Project documents](#project-documents)),
-the round's pull request updates it. The developer reviews the overview and the decisions it
-cites, as a solution architect would. This adds to the reviewer pass after each topic.
+the pull request of each round of discovery updates it. The developer reviews the overview and
+the decisions it cites, as a solution architect would. This adds to the reviewer pass after each
+topic.
 
 For each decision, the navigator states the question first, then the options and their drawbacks.
 The navigator gives its own preference after the options, not as a single recommended option ready
@@ -174,14 +197,14 @@ step for topics that need exploring.
 
 The decisions check in CI enforces the rules a script can check; see [Files](#files).
 
-Besides discovery, planning and build in order, the loop has five paths:
+Besides discovery, planning and cycles in order, the loop has five paths:
 
 - A **blocking question** during build goes to the developer. The answer often becomes a new
   decision.
 - A **miss** at PR review sends the task back with a clearer task file, and the work continues on
   the same pull request.
-- A task that is **Done** updates the project documents and moves to the archive. The next round
-  starts from them.
+- A task that is **Done** updates the project documents and moves to the archive. Later discovery
+  and planning start from those documents.
 - A **question** to the hub is one the project's handoffs leave open and the project can't settle
   alone. The project asks it on its own issue tracker, and the hub answers there. See
   [Between hub and projects](#between-hub-and-projects).
@@ -190,6 +213,61 @@ Besides discovery, planning and build in order, the loop has five paths:
   See [Between hub and projects](#between-hub-and-projects).
 
 The project documents hold what is true; archived tasks hold what was done.
+
+## Cycles
+
+A cycle is a group of Ready tasks that should go in together, built toward one goal and ended by a
+retro. The retro brings hindsight while the work is fresh, and lessons reach the next cycle instead
+of piling up. Planning can therefore think far ahead: it writes the tasks, and each cycle takes the
+ones that go in next. A cycle can take every Ready task.
+
+### Cycle start
+
+The developer and the Project Navigator pick the cycle's tasks and its goal. The goal is one
+sentence saying what is true once the cycle's tasks are Done. It is free text: cycles and releases
+are independent, and the go-live plan alone says what a release holds.
+
+The pick is a `## Cycle N` section at the top of `tasks/order.md`, with N counted from 1 in each
+project. See [Tasks](#tasks). One cycle runs at a time. Agents start a build role only on a task in
+the current cycle. A task that arrives during a cycle joins it or waits for a later cycle; the
+developer chooses. A task that joins gets a line under Notes, `Added during cycle N`.
+
+### Cycle end
+
+A cycle ends when its tasks are Done. Carrying an unfinished task over to the next cycle is the
+exception: the developer chooses it, and the task file gets a line under Notes,
+`Carried over from cycle N`. A task carried over a second time goes back to Planning, to be split or
+rethought.
+
+### Retro
+
+Every cycle ends in a retro. The Project Navigator runs it with the developer in one session, and
+they fill in the numbers together. It reads the task files of the cycle's tasks and the cycle's
+pull requests. The Notes lines `Added during cycle N` and `Carried over from cycle N` give the
+tasks added mid-cycle and the tasks carried over.
+
+The retro is the description of the cycle-closing pull request, written from
+[templates/retro.md](templates/retro.md) and labeled `retro`. It keeps the template's headings:
+Goal, Dates, Tasks, Numbers, What worked, What didn't, Lessons and Actions. Its Numbers table keeps
+these rows, named as written, so every project's retros can be compared:
+
+- Tasks done
+- Tasks carried over
+- Tasks added mid-cycle
+- Misses (by cause)
+- Blocking questions (test writer / implementer)
+- Question causes
+
+A project may add rows, never rename or remove these.
+
+Every action names its home. An action for the project is a change in the same pull request, such
+as a rule in `AGENTS.md`, a check, a fixed decision or a task. The pull request also removes the
+`## Cycle N` section from `tasks/order.md`. A carried-over task moves to the top of the tasks not in
+a cycle, and the next cycle includes it. An action for the hub or for the workflow leaves as a note
+through the developer. No retro file stays in the project and the hub keeps no copy: the merged
+pull request is the record.
+
+The cycle-closing pull request only closes the cycle. The next cycle starts on its own.
 
 ## Hub
 
@@ -217,8 +295,8 @@ each release must offer, and its handoffs pass that on to the projects.
 Framing is the hub's only step: the Alignment pillar applied to the whole product. It decides
 which projects the product needs, what each one covers, and which project owns new work. A project
 is one codebase that would be run by a separate team or organization in the industry, and that
-makes sense on its own. The first round of Framing ends when each project has its first handoff. A
-later round ends when each project the new work touches has its handoff.
+makes sense on its own. Framing for a new product ends when each project has its first handoff.
+Framing for new work ends when each project the work touches has its handoff.
 
 Framing questions the developer the way discovery does: one topic at a time, each objective
 and out-of-scope item checked for more than one reading, one decision per entry in the hub's
@@ -309,6 +387,8 @@ way.
   file. A code task ends in one pull request.
 - **Chore:** A change that adds no behavior at a boundary, made without a task file. See
   [Chores](#chores).
+- **Cycle:** A group of Ready tasks built together toward one goal, ended by a retro. See
+  [Cycles](#cycles).
 - **Boundary:** Where a task's behavior is seen from outside: a signature, an endpoint, a command, a
   screen or a file. The task names it before any test is written.
 - **Acceptance criteria:** Checkable statements that prove a task works. Each has a fixed ID within
@@ -377,10 +457,11 @@ others link to it. Where a checkable format exists, such as OpenAPI or JSON Sche
 uses it, so the agreement can be tested.
 
 When a project has more than one part, such as a server and a client, discovery suggests an
-architecture overview, `docs/architecture.md`. It starts in the first round, before the decisions
-on data and technology, and grows with each round. Its diagrams show the parts and the main flows.
-Each part and flow links to the decisions that shape it, and the decisions don't repeat the
-diagrams. The project picks its diagrams and headings, or skips the overview.
+architecture overview, `docs/architecture.md`. It starts in the first round of discovery, before
+the decisions on data and technology, and grows with each round of discovery. Its diagrams show
+the parts and the main flows. Each part and flow links to the decisions that shape it, and the
+decisions don't repeat the diagrams. The project picks its diagrams and headings, or skips the
+overview.
 
 [templates/](templates/) holds only the files the loop needs to run. They change through use: a
 gap found in a project becomes a change to the template.
@@ -401,7 +482,7 @@ docs/
   acceptance-tests.yml    the acceptance test check
   decisions-check.yml     the decisions check
 tasks/
-  order.md                the build order of open tasks
+  order.md                the current cycle and the build order of open tasks
   import-users.md         a Draft, not yet numbered
   014-export-to-csv.md    open tasks
   done/
@@ -479,9 +560,26 @@ number in its name is its identity, never its place in the order. Template:
 [templates/task.md](templates/task.md).
 
 `tasks/order.md` holds the order: every numbered task not yet Done, one file name per line, in the
-order the developer wants them built. Planning changes the order. The next task is the first one in
-the list whose dependencies are Done. The pull request that makes a task Done removes it from the
-list.
+order the developer wants them built. The current cycle's section comes first, with its goal, then
+the tasks not in a cycle:
+
+```text
+## Cycle 3
+
+- **Goal:** One player can launch and spin the first game on staging.
+
+012-launch.md
+013-game-state.md
+
+## Not in a cycle
+
+014-spin.md
+015-game-client.md
+```
+
+Planning changes the order of the tasks not in a cycle; a cycle start or a task added during the
+cycle changes the cycle's section. The next task is the first one in the cycle's section whose
+dependencies are Done. The pull request that makes a task Done removes it from the list.
 
 A task file reads as a page on GitHub. It starts with its title, then its fields as a list, such
 as `- **Status:** Ready`, then its goal. It has no front matter, which GitHub shows as one wide
@@ -494,10 +592,10 @@ what has been built, by feature.
 
 These are guidelines for planning. The project adapts them, and none is checked.
 
-- **Vertical slices.** A task delivers one behavior through one boundary, end to end, such as an
+- **End to end.** A task delivers one behavior through one boundary, end to end, such as an
   endpoint, a command or a screen. A horizontal task, such as "the repository layer", has no
   boundary a test writer can use.
-- **Foundation tasks** are the exception, for setup that several slices need, such as the project
+- **Foundation tasks** are the exception, for setup that several tasks need, such as the project
   skeleton or a first migration. Each still names a boundary that can be checked, such as "the
   build runs". Most of its criteria are shown by evidence, and the task says which.
 - **Setup names its places.** A setup task names what every later task builds on: module folders,
@@ -507,11 +605,11 @@ These are guidelines for planning. The project adapts them, and none is checked.
   the build actually uses.
 - **Contract tasks** fix an interface between two parts before either side is built, such as a
   change to an OpenAPI document. Both sides can then be built in parallel.
-- **A walking skeleton first.** A new project starts with the thinnest slice that touches every part
-  in the architecture overview.
+- **A walking skeleton first.** A new project starts with the thinnest end-to-end task that touches
+  every part in the architecture overview.
 - **Real dependencies only.** A task depends on another when its tests need the other's boundary.
   Being in the same area is no dependency. Fewer dependencies leave more tasks ready at once.
-- **A dependency diagram.** The planning pull request may show the round's tasks as a small graph,
+- **A dependency diagram.** The planning pull request may show the planned tasks as a small graph,
   so the developer reviews the plan's shape, not only a list.
 - **A size one person can review in one sitting.** The default is about 400 changed lines of
   production code, plus its tests; the project sets its own limit in `AGENTS.md`. More than about
@@ -547,7 +645,7 @@ stateDiagram-v2
 - **Ready:** Clear enough to start.
   - Enters when: agreed in planning.
   - Leaves when: a test writer starts it, or the developer for a Developer task, once every task it
-    depends on is Done.
+    depends on is Done and it is in the current cycle.
 - **In progress:** Being worked on: tests first, then code.
   - Enters when: a test writer starts it from Ready, an implementer starts it from Tested, or a miss
     sends it back from Review.
@@ -704,7 +802,8 @@ Each miss raises the task's Misses field. After a miss, planning reviews the tas
 size: it may lower the label, split the task, or make it a Developer task.
 
 When the same kind of miss happens again, planning considers a fix beyond the task: a principle, a
-check, better tooling, or simpler tasks.
+check, better tooling, or simpler tasks. It doesn't wait for the retro, which sees the misses again
+in its numbers.
 
 When the implementer finds an acceptance test that looks wrong, it asks a blocking question and the
 task goes to Waiting. This holds during test approval and later while implementing. The developer
