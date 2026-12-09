@@ -69,13 +69,14 @@ flowchart BT
 
         subgraph cycle["Cycle: repeats"]
             direction LR
+            start["<b>Cycle start</b><br/>tasks and a goal"]
             build["<b>Build</b><br/>verification"]
             retro["<b>Retro</b><br/>looking back"]
-            build --> retro
+            start --> build --> retro
         end
 
-        discovery --> planning -- "pick tasks and a goal" --> build
-        retro -- "next cycle" --> build
+        discovery --> planning --> start
+        retro -- "next cycle" --> start
         build -- "miss: fix the task" --> planning
         build -- "blocking question" --> discovery
         build -- "Done" --> docs
@@ -102,6 +103,11 @@ flowchart BT
   - Who: the developer and the Project Navigator together.
   - Resolves: Definition of Ready, autonomy, order, which tasks run in parallel.
   - Ends when: the agreed tasks are Ready.
+- **Cycle start**
+  - Pillar: Breakdown.
+  - Who: the developer and the Project Navigator together.
+  - Resolves: the cycle's tasks and its goal.
+  - Ends when: the developer merges the pull request that adds the cycle to `tasks/order.md`.
 - **Build**
   - Pillar: Verification.
   - Who: per task, a test writer agent then an implementer agent; the developer does the PR review
@@ -224,7 +230,7 @@ are independent, and the go-live plan alone says what a release holds.
 The pick is a `## Cycle N` section at the top of `tasks/order.md`, with N counted from 1 in each
 project. See [Tasks](#tasks). One cycle runs at a time. Agents start a build role only on a task in
 the current cycle. A task that arrives during a cycle joins it or waits for a later cycle; the
-developer chooses.
+developer chooses. A task that joins gets a line under Notes, `Added during cycle N`.
 
 ### Cycle end
 
@@ -236,8 +242,9 @@ rethought.
 ### Retro
 
 Every cycle ends in a retro. The Project Navigator runs it with the developer in one session, and
-they fill in the numbers together. It reads the task files of the cycle's tasks, the history of
-`tasks/order.md` during the cycle, and the cycle's pull requests.
+they fill in the numbers together. It reads the task files of the cycle's tasks and the cycle's
+pull requests. The Notes lines `Added during cycle N` and `Carried over from cycle N` give the
+tasks added mid-cycle and the tasks carried over.
 
 The retro is the description of the cycle-closing pull request, written from
 [templates/retro.md](templates/retro.md) and labeled `retro`. It keeps the template's headings:
