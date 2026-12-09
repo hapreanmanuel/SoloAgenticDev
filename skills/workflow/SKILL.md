@@ -86,6 +86,12 @@ why, and ask once. Then edit both sides in the same change.
 When the project's `.github/workflows/` lacks `acceptance-tests.yml` or `decisions-check.yml`,
 copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
+## Agent instructions
+
+When a change adds or edits a rule in `AGENTS.md` or `CLAUDE.md`, ask whether a test, the build, a
+lint rule or a hook could check it instead, as the principle Checks decide Done asks. Propose that
+check to the developer. Prose keeps only what no check can cover.
+
 ## Other work
 
 When work turns toward another project, ask whether it belongs in its own session before acting.
@@ -98,7 +104,9 @@ the role its status calls for: the test writer for a Ready task, the implementer
 
 When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
 what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with
-`@AGENTS.md`, as in `${CLAUDE_PLUGIN_ROOT}/templates/claude.md`. Show the developer the move.
+`@AGENTS.md`, as in `${CLAUDE_PLUGIN_ROOT}/templates/claude.md`. Ask of each rule that moves
+whether a check could enforce it, as the Agent instructions section says. Show the developer the
+move.
 
 When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/roles/` there. When a
 copy differs from its template, show the developer the difference and ask whether to update it: the
