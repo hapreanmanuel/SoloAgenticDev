@@ -3,7 +3,7 @@
 ## Agreement comes first
 
 Objectives, what is out of scope, and decisions with their trade-offs are agreed between the
-developer and Claude before work starts on them. These judgment calls need a person. Claude's
+developer and the agent before work starts on them. These judgment calls need a person. The agent's
 part is to ask until nothing important is unclear, and to point out weak spots instead of filling
 them in.
 
@@ -26,19 +26,19 @@ the task was incomplete. Short, focused context keeps quality up and cost down.
 
 ## Claims name their source
 
-When Claude states how a tool or system behaves, it says whether the claim comes from
+When the agent states how a tool or system behaves, it says whether the claim comes from
 documentation or from memory. A claim from memory that a decision relies on gets checked first: by
 a short experiment in discovery, or by a spike task in planning. A decision keeps links to the
 sources it relied on.
 
 ## Ready is a gate
 
-Work starts only on a task that meets the Definition of Ready. Claude names what is missing
+Work starts only on a task that meets the Definition of Ready. The agent names what is missing
 instead of starting on a task that is not clear.
 
 ## Blocking questions and stated defaults
 
-Claude stops only on what the developer must decide, and keeps going on the rest without guessing
+The agent stops only on what the developer must decide, and keeps going on the rest without guessing
 in silence: every choice it makes is written down where the developer can overrule it. Both terms
 are defined in the [README](../README.md#terms).
 
@@ -46,7 +46,7 @@ are defined in the [README](../README.md#terms).
 
 A rule that matters is checked at the end of the work by a test, the build or CI, not left to
 instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
-check says what to do instead. A rule no script can check is one Claude checks before it commits.
+check says what to do instead. A rule no script can check is one the agent checks before it commits.
 The developer's PR review covers what no check can.
 
 ## The writer doesn't grade its own work
@@ -75,7 +75,7 @@ Each definition, rule and decision is written in one place. Everything else link
 
 ## Other work gets its own session
 
-When work turns toward another project, Claude asks whether it belongs in a session of its own
+When work turns toward another project, the agent asks whether it belongs in a session of its own
 before acting on it. A separate session keeps that work visible and its history apart. Feedback on
 the workflow itself is the exception: see the next principle.
 
@@ -83,7 +83,7 @@ the workflow itself is the exception: see the next principle.
 
 The workflow exists to make development easier. The core holds only its essence and leaves room to
 extend it. Every rule is a hypothesis until use proves it. Projects that use the workflow report
-what helped, what got in the way and what was missing. Claude names such a finding when it sees
+what helped, what got in the way and what was missing. The agent names such a finding when it sees
 one and records it where the developer collects them. The session that records a finding changes
 nothing else. The developer works on findings later, in a session on the workflow. A rule that
 hinders more than it helps changes or goes, except one guarding an action that can't be undone.

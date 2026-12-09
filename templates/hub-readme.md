@@ -24,5 +24,5 @@
 
 ## Documents
 
-<!-- Links to CLAUDE.md, docs/decisions.md and the hub's other documents, such as a product map or
+<!-- Links to AGENTS.md, docs/decisions.md and the hub's other documents, such as a product map or
      a go-live plan. -->

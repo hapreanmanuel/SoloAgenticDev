@@ -1,17 +1,18 @@
 # SoloAgenticDev
 
-A workflow for one developer building software with Claude, packaged as a Claude Code plugin.
+A workflow for one developer building software with coding agents, packaged as a Claude Code
+plugin and usable by any agent tool via `AGENTS.md`.
 Provides a structure to follow and standardized artifacts to manage the lifecycle of each project.
 
 ## Purpose
 
-A solo developer working with Claude plays every role at once: product owner, analyst, architect
+A solo developer working with an agent plays every role at once: product owner, analyst, architect
 and QA. Without structure, what was agreed lives in the developer's head and in whatever one
 session remembers. New sessions spend their start rebuilding the same understanding, and long
 sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
 it may produce something that looks right and hides a flaw.
 
-SoloAgenticDev makes working with Claude more productive. It borrows from Scrum and adapts it to
+SoloAgenticDev makes working with agents more productive. It borrows from Scrum and adapts it to
 agentic development. Not every task suits an agent equally: some can be handled alone with high
 confidence, others need the developer. Each task carries a label for how much autonomy it can
 take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by checks.
@@ -28,7 +29,7 @@ take. Work that needs a person gets one; work that doesn't runs on an agent alon
 
 ## Pillars
 
-**Alignment: a common understanding of objectives and scope.** Claude questions the developer
+**Alignment: a common understanding of objectives and scope.** The agent questions the developer
 until the objectives, what is out of scope, and the decisions with their trade-offs are settled. It
 writes the result into the project's documents. The agreement lives in the project, not in a
 session, so the developer and every agent start from the same understanding. Produces: the
@@ -78,17 +79,17 @@ flowchart BT
 
 - **Framing**
   - Pillar: Alignment, for the product.
-  - Who: the developer and Claude together, in the hub.
+  - Who: the developer and the agent together, in the hub.
   - Resolves: which projects the product needs, what each covers, which project owns new work.
   - Ends when: each project the work touches has its handoff.
 - **Discovery**
   - Pillar: Alignment.
-  - Who: the developer and Claude together.
+  - Who: the developer and the agent together.
   - Resolves: objectives, what is out of scope, priorities, blocking questions.
   - Ends when: the decisions are written and no blocking question is open.
 - **Planning**
   - Pillar: Breakdown.
-  - Who: the developer and Claude together.
+  - Who: the developer and the agent together.
   - Resolves: Definition of Ready, autonomy, order, which tasks run in parallel.
   - Ends when: the agreed tasks are Ready.
 - **Build**
@@ -98,8 +99,8 @@ flowchart BT
   - Resolves: Definition of Done.
   - Ends when: every task is Done.
 
-In discovery Claude leads with questions: what the work is for, who it serves, what is out of
-scope, which options exist and what each costs. Claude names weak spots and unclear points instead
+In discovery the agent leads with questions: what the work is for, who it serves, what is out of
+scope, which options exist and what each costs. The agent names weak spots and unclear points instead
 of filling them in. Discovery runs in this order:
 
 1. An overview of the domain: its parts and their trade-offs, before any decision is asked for.
@@ -110,7 +111,7 @@ of filling them in. Discovery runs in this order:
 6. Technology.
 
 Discovery takes one topic at a time, with at most two questions per turn. A topic raised early is
-parked as an Open decision until its turn. After each topic, Claude plays a skeptical reviewer from
+parked as an Open decision until its turn. After each topic, the agent plays a skeptical reviewer from
 the domain and the developer defends the decisions in their own words.
 
 A round of discovery covers a few related topics and starts by drafting their questions. Each
@@ -119,7 +120,7 @@ size of the round before any question is answered. The round's pull request answ
 answered entry's title is rewritten as the statement of the decision. A question still open at
 merge stays Open and names what it waits on.
 
-Discovery need not settle everything up front. For each topic, Claude asks whether the first build
+Discovery need not settle everything up front. For each topic, the agent asks whether the first build
 would go wrong if it stays undecided. A decision best taken when the work reaches it stays
 Open, and names where it is expected to be taken, such as "when the first build reaches payouts". A
 value that needs data nobody has measured yet is Inferred, and names the measurement that confirms
@@ -129,17 +130,17 @@ Where the project keeps an architecture overview (see [Project documents](#proje
 the round's pull request updates it. The developer reviews the overview and the decisions it
 cites, as a solution architect would. This adds to the reviewer pass after each topic.
 
-For each decision, Claude states the question first, then the options and their drawbacks. Claude
+For each decision, the agent states the question first, then the options and their drawbacks. The agent
 gives its own preference after the options, not as a single recommended option ready to accept.
-When the developer's pick differs from Claude's view, Claude says so and they talk it through.
+When the developer's pick differs from the agent's view, the agent says so and they talk it through.
 
-Claude checks each objective, each out-of-scope item and each decision for more than one reading,
+The agent checks each objective, each out-of-scope item and each decision for more than one reading,
 and asks which one is meant. A common split is "not in the product" against "not the developer's
 effort". The wording then says only the reading the developer chose.
 
-Before writing a decision, Claude lists the agreed points in chat as one-line bullets, in the
+Before writing a decision, the agent lists the agreed points in chat as one-line bullets, in the
 developer's words where they gave them, and gets a yes. After writing, and again after any edit for
-style, Claude checks the entry against that list point by point. Each defined term in a rule, such
+style, the agent checks the entry against that list point by point. Each defined term in a rule, such
 as a state or a glossary term, is checked against its definition. The list goes in the pull request
 description. Drift enters when a discussion becomes an entry, and when an entry is shortened.
 
@@ -147,7 +148,7 @@ Each decision is one entry in `docs/decisions.md`, written from
 [templates/decision.md](templates/decision.md):
 
 - One decision per entry. The title answers one question and holds no "and", and it covers every
-  rule in the outcome. Claude splits a combined decision before writing it.
+  rule in the outcome. The agent splits a combined decision before writing it.
 - Every rule in the outcome follows from the chosen option. A rule that could have gone another way
   answers a question of its own, so it gets its own entry.
 - The options are weighed against the decision drivers in one table. A small choice with no real
@@ -156,11 +157,11 @@ Each decision is one entry in `docs/decisions.md`, written from
 - The consequences name the cost of the choice, and what reversing it later would cost.
 - A decision says what and why, never when. Which release builds something belongs in the hub's
   go-live plan, or without a hub in the document that plans releases, such as the requirements.
-- An entry states the current agreement. When a decision changes, Claude edits its entry. A former
+- An entry states the current agreement. When a decision changes, the agent edits its entry. A former
   choice stays in Considered Options, with the reason it lost.
 
 `docs/decisions.md` is the one place to read what the project decided and why. When work
-contradicts a decision, Claude quotes both side by side and proposes which one changes. The
+contradicts a decision, the agent quotes both side by side and proposes which one changes. The
 developer chooses, and the same change fixes the other side. A contradiction never waits for later.
 
 A decision can come up in any step, not only in discovery. Planning may find a choice discovery
@@ -243,9 +244,9 @@ that updates the documents closes it. The issues stay as the record of what the 
    "a game studio".
 3. **Who and what, never how.** The hub decides which project owns a need and what it must do. The
    project's discovery decides how. When a topic is agreed for one project, or needs detail inside
-   one project, Claude says so and proposes a handoff.
+   one project, the agent says so and proposes a handoff.
 4. **Spikes are throwaway.** The hub can write a spike. It stays in the hub until it has given its
-   value. Claude then records the lesson and proposes deleting it.
+   value. The agent then records the lesson and proposes deleting it.
 
 ### Between hub and projects
 
@@ -265,16 +266,16 @@ can still read the other folders.
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
 exists, it records an Open decision and asks the hub. The question is a comment on the handoff it
-concerns, or else a new issue labeled `question`. Claude writes the question so it stands alone. The
+concerns, or else a new issue labeled `question`. The agent writes the question so it stands alone. The
 Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
 
 A product question doesn't fit a `question` issue: the project would ask whether it should exist,
-and it can't name the alternative. Claude stops that topic, says it is hub work, and gives the
+and it can't name the alternative. The agent stops that topic, says it is hub work, and gives the
 developer a note that stands alone. The developer takes it to a hub session. The project keeps
 working on its handoffs until the hub decides; a new handoff carries the decision.
 
 Project work can also turn up material that belongs in one of the hub's buckets, such as a pricing
-idea or a cost concern. Claude names it and gives the developer a note for the hub, the same way.
+idea or a cost concern. The agent names it and gives the developer a note for the hub, the same way.
 
 ## Terms
 
@@ -311,7 +312,7 @@ idea or a cost concern. Claude names it and gives the developer a note for the h
   new size.
 - **Blocking question:** An open point about something irreversible, a contract, the data model,
   scope, money, security or privacy. It stops the task until the developer answers.
-- **Stated default:** Claude's choice on any other open point, written in the task with its reason.
+- **Stated default:** The agent's choice on any other open point, written in the task with its reason.
   The developer can overrule it at PR review.
 - **Test approval:** The implementer's check of the acceptance tests against its plan and the
   criteria, before it writes code. See [Build roles](#build-roles).
@@ -352,12 +353,12 @@ Every project has:
 A hub has the same documents. Its README starts with the product idea in one line, and proposes
 the sections Ambitions, Goals, Non-goals, Projects with their repositories, and Documents, from
 [templates/hub-readme.md](templates/hub-readme.md). The hub adapts them to the product. Its
-`CLAUDE.md` states that the folder is a hub. The hub chooses its other documents, such as a product
-map or a go-live plan.
+`AGENTS.md` (and `CLAUDE.md`, where used) states that the folder is a hub. The hub chooses its other
+documents, such as a product map or a go-live plan.
 
 Discovery adds the other documents the project needs, such as requirements, architecture, a
 contract or a data model. The project chooses their headings. Before writing a new kind of
-document, Claude looks for published examples of that document type and borrows the structure that
+document, the agent looks for published examples of that document type and borrows the structure that
 works. The pull request that adds the document cites them. Each document holds one kind of fact,
 and the README and `AGENTS.md` link to it. Each fact lives in one document and the others link to
 it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
@@ -506,6 +507,24 @@ These are guidelines for planning. The project adapts them, and none is checked.
 
 ### Statuses
 
+```mermaid
+stateDiagram-v2
+    [*] --> Draft: Captured in Discovery or Build
+    Draft --> Ready: Planning (DoR met, NNN assigned)
+    Ready --> In_progress_TW: Test writer claims task
+    In_progress_TW: In progress (Test writer)
+    In_progress_TW --> Waiting: Blocking question
+    In_progress_TW --> Tested: Acceptance tests committed
+    Tested --> In_progress_Impl: Implementer claims task
+    In_progress_Impl: In progress (Implementer)
+    In_progress_Impl --> Waiting: Blocking question, Guided plan, or >2x estimate
+    Waiting --> In_progress_Impl: Developer answers, approves, or resizes
+    In_progress_Impl --> Review: Checks pass and PR opened
+    Review --> In_progress_Impl: Miss (fix source first)
+    Review --> Done: Developer merges PR (archived to tasks/done/)
+    Done --> [*]
+```
+
 - **Draft:** Captured, not yet clear.
   - Enters when: created in discovery or found during work.
   - Leaves when: it meets the Definition of Ready and the developer agrees, in planning, which gives
@@ -579,8 +598,8 @@ the guidelines.
 
 ### Developer tasks
 
-A Developer task has no agents. The developer starts it and does the work, and Claude helps where
-asked. It has no acceptance tests: evidence shows each criterion. Once Claude or the developer
+A Developer task has no agents. The developer starts it and does the work, and the agent helps where
+asked. It has no acceptance tests: evidence shows each criterion. Once the agent or the developer
 records that evidence in the task file, the task is Done. If the task changed files, its pull
 request sets Done and archives it, as for any task. Otherwise the next pull request moves its file
 to `tasks/done/`. The Definition of Done items about acceptance tests, test approval and stated
@@ -689,14 +708,14 @@ A chore is a change that adds no behavior at a boundary. Examples are a typo, a 
 refactor, or a bug fix where the documents or existing checks already say what is right. A chore
 has no task file and no build roles:
 
-1. Claude makes the change on its own branch.
+1. The agent makes the change on its own branch.
 2. A bug fix adds a regression test that fails before the fix.
 3. All project checks pass.
 4. The pull request says that the change is a chore, and why.
 
-Claude decides that a change is a chore. The developer can overrule that at PR review, and the
+The agent decides that a change is a chore. The developer can overrule that at PR review, and the
 change then becomes a task. A change that touches a contract, the data model, or anything
-irreversible is never a chore. If a chore turns out to touch one, Claude stops and captures it as
+irreversible is never a chore. If a chore turns out to touch one, the agent stops and captures it as
 a Draft task.
 
 ## Further reading

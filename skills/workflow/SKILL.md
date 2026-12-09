@@ -6,7 +6,8 @@ when_to_use: New feature or release ideas, discussing objectives or decisions, w
 
 # Workflow
 
-This project follows SoloAgenticDev. Read these before acting, and follow them:
+This project follows SoloAgenticDev. Read these before acting, and follow them (from
+`${CLAUDE_PLUGIN_ROOT}` in the Claude Code plugin, or the framework repository root in other tools):
 
 - `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, hub, terms, project documents, files, task
   statuses, Definitions of Ready and Done, misses.
@@ -25,7 +26,7 @@ labeled `handoff` or `question`, with `gh issue list`. Then:
 
 | State | Step |
 |---|---|
-| A hub: its `CLAUDE.md` says so | Framing |
+| A hub: its `AGENTS.md` (or `CLAUDE.md`) says so | Framing |
 | An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue |
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
@@ -114,8 +115,10 @@ project may have adapted it on purpose.
 
 For each role, read the task's Test writer or Implementer field:
 
-- Empty or `claude`: start the `soloagenticdev:test-writer` or `soloagenticdev:implementer`
-  agent with the task file path. If the name carries a model, such as `claude/opus`, pass it.
+- Empty or the active tool's own name (such as `claude`, `codex`, or `antigravity`): run the
+  test-writer or implementer role with the task file path in a separate subagent or fresh session
+  (in Claude Code, start `soloagenticdev:test-writer` or `soloagenticdev:implementer`; if the name
+  carries a model, such as `claude/opus`, pass it).
 - `developer`: tell the developer the role is theirs, with the role text's path.
 - Another tool: tell the developer to start that tool on the task file, with the role text's path
   and the task's feature branch. Continue when the task's status changes.
