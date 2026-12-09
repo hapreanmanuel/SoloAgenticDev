@@ -8,7 +8,7 @@
     {
       "name": "soloagenticdev",
       "source": "./",
-      "description": "A workflow for one developer building software with Claude: alignment, breakdown into tasks, verification by checks."
+      "description": "A workflow for one developer building software with coding agents: alignment, breakdown into tasks, verification by checks."
     }
   ]
 }
