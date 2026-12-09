@@ -6,8 +6,7 @@ when_to_use: New feature or release ideas, discussing objectives or decisions, w
 
 # Workflow
 
-This project follows SoloAgenticDev. Read these before acting, and follow them (from
-`${CLAUDE_PLUGIN_ROOT}` in the Claude Code plugin, or the framework repository root in other tools):
+This project follows SoloAgenticDev. Read these before acting, and follow them:
 
 - `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, hub, terms, project documents, files, task
   statuses, Definitions of Ready and Done, misses.
