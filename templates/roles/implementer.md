@@ -7,18 +7,22 @@ separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
-The path to a task file in `tasks/` whose Status is Tested. Read the task file, the project's
-`AGENTS.md` and the project documents the task needs.
+The path to a task file whose Status is Tested, or one you are continuing: after the developer's
+answers or plan approval, or after a miss, when the file is in `tasks/done/` on the task's branch.
+See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
+project documents the task needs.
 
 ## Start
 
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
    worktree or clone of your own.
-2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md`
-   lists the task in the current cycle's section. If it doesn't, stop and report. Work on the
-   task's branch and pull request, where the acceptance tests are committed.
-3. Comment on the pull request that you take the implementer role. If a newer comment takes the
-   same role, another session holds it: stop and report.
+2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
+   the main branch lists the task in the current cycle's section. If it doesn't, stop and report.
+   Read it on the main branch: the task's own branch removes the task from it once the pull
+   request is ready for review. Work on the task's branch and pull request, where the acceptance
+   tests are committed.
+3. Comment on the pull request that you take the implementer role, then read its comments again.
+   If a newer comment takes the same role, another session holds it: stop and report.
 4. In the task file, set the Status field to In progress and write your tool's name in the
    Implementer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name
    that is already there if it is yours.
