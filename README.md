@@ -519,6 +519,27 @@ These are guidelines for planning. The project adapts them, and none is checked.
 
 ### Statuses
 
+```mermaid
+stateDiagram-v2
+    [*] --> Draft: captured
+    Draft --> Ready: agreed in planning
+    Ready --> In_progress: claimed
+    In_progress: In progress
+    note right of In_progress
+        Test writer, Implementer,
+        or Developer
+    end note
+    In_progress --> Waiting: blocking question, plan approval, or outgrew plan estimate
+    Waiting --> In_progress: answered, approved, or resized
+    In_progress --> Tested: tests committed
+    Tested --> In_progress: implementer starts
+    In_progress --> Review: PR opened
+    Review --> In_progress: miss
+    Review --> Done: PR merged
+    In_progress --> Done: evidence recorded (Developer task)
+    Done --> [*]
+```
+
 - **Draft:** Captured, not yet clear.
   - Enters when: created in discovery or found during work.
   - Leaves when: it meets the Definition of Ready and the developer agrees, in planning, which gives
