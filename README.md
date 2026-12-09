@@ -4,6 +4,32 @@ A workflow for one developer building software with coding agents, packaged as a
 plugin with build roles any agent tool can take via `AGENTS.md`.
 Provides a structure to follow and standardized artifacts to manage the lifecycle of each project.
 
+## Status
+
+Experimental. One developer has built and used the workflow on a few projects since November
+2026. It changes often, with no versions, changelog or migration notes yet. Parts of it, such as
+cycles and retros, haven't run through real use. Feedback is welcome as issues.
+
+## Install
+
+In Claude Code, add the marketplace and install the plugin:
+
+```text
+/plugin marketplace add hapreanmanuel/SoloAgenticDev
+/plugin install soloagenticdev@soloagenticdev
+```
+
+From a shell, the same is `claude plugin marketplace add hapreanmanuel/SoloAgenticDev`, then
+`claude plugin install soloagenticdev@soloagenticdev`. To update, run
+`claude plugin update soloagenticdev@soloagenticdev`, or choose Update now in `/plugin`. The plugin
+has no version number, so an update takes the latest commit. See Claude Code's
+[plugin docs](https://code.claude.com/docs/en/plugins/install.md).
+
+Other agent tools take the build roles without the plugin. Copy
+[templates/agents.md](templates/agents.md) to the project's `AGENTS.md` and
+[templates/roles/](templates/roles/) to its `docs/roles/`, then start the tool on a task file with
+its role text.
+
 ## Purpose
 
 A solo developer working with coding agents plays every role at once: product owner, analyst,

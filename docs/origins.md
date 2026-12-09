@@ -1,8 +1,8 @@
 # Origins
 
-SoloAgenticDev, first named SoloClaudeStyle, started from WS.Eng's essays and operating journal at
-[wseng.ai](https://wseng.ai/), about twenty engineers shipping about a thousand agent-made pull
-requests a week on an in-house platform called Nex.
+SoloAgenticDev started from WS.Eng's essays and operating journal at [wseng.ai](https://wseng.ai/),
+about twenty engineers shipping about a thousand agent-made pull requests a week on an in-house
+platform called Nex.
 
 ## Taken
 
@@ -39,8 +39,8 @@ requests a week on an in-house platform called Nex.
 | Idea | Why |
 |---|---|
 | Autonomy label per task | Shows which work needs the developer and which an agent can take alone |
-| Ready as a gate checked by Claude | Holds the developer's part to the same standard |
-| Blocking questions and stated defaults | Claude keeps working without guessing on what matters |
+| Ready as a gate checked by an agent | Holds the developer's part to the same standard |
+| Blocking questions and stated defaults | An agent keeps working without guessing on what matters |
 | Fix at the source, sorted by cause | Turns each miss into a better task, rule or doc |
 | A separate test writer before the implementer | The code's author never writes the tests that judge it |
 | Discovery in a fixed order, with a skeptical reviewer | Matches how a solo project starts, and tests each decision before it is written |
