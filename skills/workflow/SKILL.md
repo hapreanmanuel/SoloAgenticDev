@@ -30,7 +30,9 @@ labeled `handoff` or `question`, with `gh issue list`. Then:
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
 | Draft tasks, or decided work not yet split into tasks | Planning |
-| Tested tasks, or Ready tasks whose dependencies are Done | Build, starting with the first such task in `tasks/order.md` |
+| Every task in the current cycle is Done, or the developer closes the cycle | Retro |
+| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` |
+| Ready tasks and no current cycle | Cycle start |
 | Tasks in Waiting or Review | Tell the developer what waits on them |
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
@@ -96,6 +98,20 @@ check to the developer. Prose keeps only what no check can cover.
 
 When work turns toward another project, ask whether it belongs in its own session before acting.
 Feedback on the workflow itself becomes a finding, and nothing else changes in this session.
+
+## Cycles
+
+Follow the README's Cycles section.
+
+At Cycle start, propose the tasks and a goal from the order and the dependencies, and let the
+developer pick. Write the `## Cycle N` section in its own pull request.
+
+At Retro, gather the numbers from the cycle's task files, the history of `tasks/order.md` and the
+cycle's pull requests, and fill them in with the developer. Ask for the developer's view of what
+worked and what didn't. Write the description from `${CLAUDE_PLUGIN_ROOT}/templates/retro.md`,
+label the pull request `retro`, and create the label first if the repository lacks it. For each
+action that adds a rule, ask whether a check could enforce it, as the Agent instructions section
+says.
 
 ## Build
 
