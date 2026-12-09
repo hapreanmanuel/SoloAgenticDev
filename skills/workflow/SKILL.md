@@ -143,13 +143,15 @@ Check that the task's status matches: Tested, Waiting or Review.
 
 Fetch before you read task states or relay questions: another tool may have pushed since. When a
 question reaches the developer without the context to answer it, rebuild that context before
-asking. When the developer answers a blocking question, write the answer and its cause under the
-question in the task file. Then resume from the fix the README's Questions section gives for that
-cause.
+asking. Never write a branch a role holds, as the README's Build roles section says. When the
+developer answers a blocking question or approves a Guided plan, make sure the answer is a comment
+on the task's pull request, posting it in the developer's words if they gave it in chat. Then
+resume the role that asked, which records it, from the fix the README's Questions section gives
+for that cause.
 
-When the developer sends a pull request back at PR review, it is a miss. Write the miss and its
-cause under the task file's Notes, raise Misses, and set the Status to In progress. Fix the
-source with the developer first, then resume from the fix the Questions section gives for that
-cause, on the same branch and pull request.
+When the developer sends a pull request back at PR review, it is a miss. Fix the source with the
+developer first. Post the miss, its cause and any fix to the task file as a comment on the pull
+request; a missing decision goes in a pull request of its own. Then resume the role the Questions
+section names for that cause, on the same branch and pull request. That role records the miss.
 
 Do the task's work only through the roles, so the main session stays small.

@@ -44,9 +44,11 @@ code.
     where NNN is the task number. An agent ends the message with a `Co-Authored-By:` line naming
     its tool and model. Push the branch.
 
-If the task already has acceptance tests, a test or criterion was found wrong. Read the blocking
-question and its answer, or the miss and its cause under Notes. Change only what they require, and
-commit the same way. Leave the status as the developer set it.
+If the task already has acceptance tests, a test or criterion was found wrong. Read the developer's
+answer, or the miss with its cause and any fix to the task file, in the pull request's comments.
+Record each word for word in the task file: an answer under its question, a miss under Notes. For
+a miss, raise the Misses field and apply the fix to the task file. Change only what they require,
+set the Status to Tested, and commit the same way.
 
 ## Stop and report instead of guessing
 
