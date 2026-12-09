@@ -516,7 +516,7 @@ stateDiagram-v2
         Test writer, Implementer,
         or Developer
     end note
-    In_progress --> Waiting: blocking question, plan approval, or size limit
+    In_progress --> Waiting: blocking question, plan approval, or outgrew plan estimate
     Waiting --> In_progress: answered, approved, or resized
     In_progress --> Tested: tests committed
     Tested --> In_progress: implementer starts
