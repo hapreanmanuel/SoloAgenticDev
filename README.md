@@ -13,10 +13,10 @@ sessions grow costly. When a task is vague, an agent working alone is more likel
 it may produce something that looks right and hides a flaw.
 
 SoloAgenticDev makes working with coding agents more productive. It borrows from Scrum and adapts
-it to
-agentic development. Not every task suits an agent equally: some can be handled alone with high
-confidence, others need the developer. Each task carries a label for how much autonomy it can
-take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by checks.
+it to agentic development. Not every task suits an agent equally: some can be handled alone with
+high confidence, others need the developer. Each task carries a label for how much autonomy it can
+take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by
+checks.
 
 ## Out of scope
 
@@ -33,8 +33,7 @@ take. Work that needs a person gets one; work that doesn't runs on an agent alon
 **Alignment: a common understanding of objectives and scope.** The navigator questions the
 developer until the objectives, what is out of scope, and the decisions with their trade-offs are
 settled. It writes the result into the project's documents. The agreement lives in the project, not
-in a
-session, so the developer and every agent start from the same understanding. Produces: the
+in a session, so the developer and every agent start from the same understanding. Produces: the
 README's Objectives and Out of scope, `docs/decisions.md`, and the documents the project needs. In
 a hub, Framing applies the same pillar to the whole product and produces handoffs.
 
@@ -81,17 +80,17 @@ flowchart BT
 
 - **Framing**
   - Pillar: Alignment, for the product.
-  - Who: the developer and the hub navigator together, in the hub.
+  - Who: the developer and the Hub Navigator together, in the hub.
   - Resolves: which projects the product needs, what each covers, which project owns new work.
   - Ends when: each project the work touches has its handoff.
 - **Discovery**
   - Pillar: Alignment.
-  - Who: the developer and the project navigator together.
+  - Who: the developer and the Project Navigator together.
   - Resolves: objectives, what is out of scope, priorities, blocking questions.
   - Ends when: the decisions are written and no blocking question is open.
 - **Planning**
   - Pillar: Breakdown.
-  - Who: the developer and the project navigator together.
+  - Who: the developer and the Project Navigator together.
   - Resolves: Definition of Ready, autonomy, order, which tasks run in parallel.
   - Ends when: the agreed tasks are Ready.
 - **Build**
@@ -122,12 +121,11 @@ size of the round before any question is answered. The round's pull request answ
 answered entry's title is rewritten as the statement of the decision. A question still open at
 merge stays Open and names what it waits on.
 
-Discovery need not settle everything up front. For each topic, the navigator asks whether the first
-build
-would go wrong if it stays undecided. A decision best taken when the work reaches it stays
-Open, and names where it is expected to be taken, such as "when the first build reaches payouts". A
-value that needs data nobody has measured yet is Inferred, and names the measurement that confirms
-or replaces it.
+Discovery need not settle everything up front. For each topic, the navigator asks whether the
+first build would go wrong if it stays undecided. A decision best taken when the work reaches it
+stays Open, and names where it is expected to be taken, such as "when the first build reaches
+payouts". A value that needs data nobody has measured yet is Inferred, and names the measurement
+that confirms or replaces it.
 
 Where the project keeps an architecture overview (see [Project documents](#project-documents)),
 the round's pull request updates it. The developer reviews the overview and the decisions it
@@ -145,9 +143,9 @@ developer's effort". The wording then says only the reading the developer chose.
 Before writing a decision, the navigator lists the agreed points in chat as one-line bullets, in
 the developer's words where they gave them, and gets a yes. After writing, and again after any edit
 for style, the navigator checks the entry against that list point by point. Each defined term in a
-rule, such
-as a state or a glossary term, is checked against its definition. The list goes in the pull request
-description. Drift enters when a discussion becomes an entry, and when an entry is shortened.
+rule, such as a state or a glossary term, is checked against its definition. The list goes in the
+pull request description. Drift enters when a discussion becomes an entry, and when an entry is
+shortened.
 
 Each decision is one entry in `docs/decisions.md`, written from
 [templates/decision.md](templates/decision.md):
@@ -326,9 +324,8 @@ way.
   new size.
 - **Blocking question:** An open point about something irreversible, a contract, the data model,
   scope, money, security or privacy. It stops the task until the developer answers.
-- **Stated default:** The navigator's choice on any other open point, written in the task with its
-  reason.
-  The developer can overrule it at PR review.
+- **Stated default:** An agent's choice on any other open point, written in the task with its
+  reason. The developer can overrule it at PR review.
 - **Test approval:** The implementer's check of the acceptance tests against its plan and the
   criteria, before it writes code. See [Build roles](#build-roles).
 - **PR review:** The developer's check of a pull request before merging it: what no check covers.
@@ -375,10 +372,9 @@ Discovery adds the other documents the project needs, such as requirements, arch
 contract or a data model. The project chooses their headings. Before writing a new kind of
 document, the navigator looks for published examples of that document type and borrows the
 structure that works. The pull request that adds the document cites them. Each document holds one
-kind of fact,
-and the README and `AGENTS.md` link to it. Each fact lives in one document and the others link to
-it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document uses it, so the
-agreement can be tested.
+kind of fact, and the README and `AGENTS.md` link to it. Each fact lives in one document and the
+others link to it. Where a checkable format exists, such as OpenAPI or JSON Schema, the document
+uses it, so the agreement can be tested.
 
 When a project has more than one part, such as a server and a client, discovery suggests an
 architecture overview, `docs/architecture.md`. It starts in the first round, before the decisions
@@ -599,10 +595,9 @@ the guidelines.
 A Developer task has no agents. The developer starts it and does the work, and the navigator helps
 where asked. It has no acceptance tests: evidence shows each criterion. Once the navigator or the
 developer records that evidence in the task file, the task is Done. If the task changed files, its
-pull
-request sets Done and archives it, as for any task. Otherwise the next pull request moves its file
-to `tasks/done/`. The Definition of Done items about acceptance tests, test approval and stated
-defaults don't apply.
+pull request sets Done and archives it, as for any task. Otherwise the next pull request moves its
+file to `tasks/done/`. The Definition of Done items about acceptance tests, test approval and
+stated defaults don't apply.
 
 ### Questions
 
