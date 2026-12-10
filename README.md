@@ -221,8 +221,8 @@ The decisions check in CI enforces the rules a script can check; see [Files](#fi
 
 Besides discovery, planning and cycles in order, the loop has five paths:
 
-- A **stop** during build goes to the developer: an answer, a pick or an action. An answer often
-  becomes a new decision. See [Stops](#stops).
+- A **stop** during build goes to the developer: an answer, a pick or an action. An answer or a pick
+  often becomes a new decision. See [Stops](#stops).
 - A **miss** at PR review sends the task back with a clearer task file, and the work continues on
   the same pull request.
 - A task that is **Done** updates the project documents and moves to the archive. Later discovery
@@ -279,7 +279,7 @@ these rows, named as written, so every project's retros can be compared:
 - Misses (by cause)
 - Blocking questions (test writer / implementer)
 - Question causes
-- Stops (expected / unforeseen)
+- Judgment calls and actions (expected / unforeseen)
 
 A project may add rows, never rename or remove these.
 
@@ -436,14 +436,16 @@ way.
 - **Stop:** A point where a task needs something only the developer can give: an answer, a pick or
   an action. The task waits until it gets it. See [Stops](#stops).
 - **Blocking question:** An open point where a wrong guess would be costly or hard to undo, such as
-  something irreversible, a contract, the data model, scope, spending, security or privacy. It stops
-  the task until the developer answers.
+  something irreversible, a contract, the data model, scope, spending, security or privacy. A choice
+  PR review can still change cheaply, such as a name in the documents' terms, isn't costly: it gets
+  a stated default. A blocking question stops the task until the developer answers.
 - **Judgment call:** An open point that rests on the developer's judgment rather than a check, such
-  as look and feel, tuning or a choice between valid options, and that can't be settled until part
-  of the task is built. A foreseeable one is settled in planning instead.
+  as look and feel, tuning or a choice between valid options, and that can't be decided until part
+  of the task is built. One that can be decided earlier is settled in planning and becomes a
+  criterion. One that is foreseen but needs something built first is an expected stop.
 - **Stated default:** An agent's choice on an open point that needs no stop, written in the task
-  with its reason. A judgment call the task doesn't name gets one. The developer can overrule it at
-  PR review.
+  with its reason. A judgment call the task doesn't name gets one, in a `[judgment]` entry. The
+  developer can overrule it at PR review.
 - **Test approval:** The implementer's check of the acceptance tests against its plan and the
   criteria, before it writes code. See [Build roles](#build-roles).
 - **PR review:** The developer's check of a pull request before merging it: what no check covers.
@@ -785,8 +787,9 @@ A task pauses when it needs something only the developer can give, and resumes o
 
 Planning writes the judgment calls and actions it expects in the task's Questions section. Blocking
 questions are settled before the task is Ready. An agent stops at every blocking question and
-action, expected or not, and at each judgment call the task names. Any other judgment call gets a
-stated default.
+action, expected or not, and at each judgment call the task names. The implementer writes any other
+judgment call it meets as a `[judgment]` entry with a stated default, so the developer sees it at PR
+review and the retro counts it.
 
 Every stop runs the same way. The role writes what it needs in the task file, with what makes the
 reply possible: for a pick, the options and something to see or try, such as variants, sample output
@@ -795,8 +798,9 @@ developer replies in a comment on the pull request, with a navigator session whe
 navigator takes the developer through a question or a pick with the [decision flow](#decision-flow).
 The role records the reply word for word and continues.
 
-The retro compares the stops a cycle had with those planning expected. Stops nobody expected show
-where planning can see further next time.
+An entry planning wrote is expected; an entry a role wrote is unforeseen. The retro counts judgment
+calls and actions both ways, and blocking questions in their own row. Unforeseen entries show where
+planning can see further next time.
 
 ### Questions
 
@@ -815,7 +819,9 @@ and who wrote it:
 - C3 (implementer): The sort order isn't stated.
   - Default (implementer): Newest first.
 - [judgment] C4 (planning): Which color theme ships?
-  - Options: three themes, each applied to the signup screen on the branch.
+  - Context: the theme sets the look of every screen that follows.
+  - Options: light, dark or high contrast, each applied to the signup screen on the branch.
+  - Proposal: dark, the closest to the brand colors.
   - Pick (developer): The dark theme.
 - [action] (planning): Create the email provider's sandbox account.
   - Done (developer): Created; its key is set in the CI secrets as `MAIL_API_KEY`.
@@ -861,6 +867,7 @@ code and the fixed task file; it doesn't start over.
   that defines it, such as a contract.
 - The judgment calls and actions it expects, if any, are in its Questions section.
 - The tasks it depends on are named.
+- A Developer task's role fields are set.
 - No blocking question is open.
 - It fits one pull request a person can review in one sitting; see [Shaping tasks](#shaping-tasks).
 

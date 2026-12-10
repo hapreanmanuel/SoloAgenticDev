@@ -81,8 +81,9 @@ the existing pull request instead of opening a new one.
   names the test and the criterion and says why.
 - A blocking question comes up.
 - The work reaches a judgment call the task names. Prepare the pick: the options, and something to
-  see or try, such as variants, sample output or a small tool, committed on the branch. Any judgment
-  call the task doesn't name gets a stated default.
+  see or try, such as variants, sample output or a small tool, committed on the branch. Write a
+  judgment call the task doesn't name as a `[judgment]` entry with your stated default instead, and
+  continue.
 - The work needs an action only the developer can take, such as creating an account.
 - The change grows past twice the plan estimate.
 

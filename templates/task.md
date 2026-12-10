@@ -36,11 +36,13 @@
                 wrong implementation
      - C1 (test-writer | implementer): question
        - Default (implementer): ...
-     - [judgment] C1 (planning | test-writer | implementer): the pick, in one line
+     - [judgment] C1 (planning | implementer): the pick, in one line
        - Context: what rests on it
        - Options: what each one changes, and where to see or try it
        - Proposal: the option you would choose
        - Pick (developer): ...
+       or, for a judgment call the task doesn't name:
+       - Default (implementer): ...
      - [action] (planning | test-writer | implementer): what the developer must do
        - Done (developer): ... -->
 
