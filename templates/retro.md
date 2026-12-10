@@ -17,6 +17,7 @@
 | Misses (by cause) | |
 | Blocking questions (test writer / implementer) | |
 | Question causes | |
+| Judgment calls and actions (expected / unforeseen) | |
 
 ## What worked
 
