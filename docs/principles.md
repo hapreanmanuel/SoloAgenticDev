@@ -40,7 +40,7 @@ instead of starting on a task that is not clear.
 
 An agent stops only where the task needs the developer, and keeps going on the rest without guessing
 in silence: every choice it makes is written down where the developer can overrule it. Both terms
-are defined in the [README](../README.md#terms).
+are defined in [Terms](../guide/terms.md).
 
 ## Checks decide Done
 
