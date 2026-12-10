@@ -102,7 +102,18 @@ check to the developer. Prose keeps only what no check can cover.
 ## Other work
 
 When work turns toward another project, ask whether it belongs in its own session before acting.
-Feedback on the workflow itself becomes a finding, and nothing else changes in this session.
+
+Feedback on the workflow itself becomes a finding, and nothing else changes in this session:
+
+1. Write it so it stands alone: what the workflow said or lacked, what happened, and what was
+   needed. Name no project, product, domain or person.
+2. Take the workflow's repository from the `repository` field of
+   `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. Search its open issues labeled `finding` for
+   the same point, with `gh issue list --repo <repository> --label finding --search "<words>"`.
+3. Show the developer the draft, and the matching issue if one exists. Post only on their yes: a
+   comment on the match, or a new issue with
+   `gh issue create --repo <repository> --label finding,triage`. Write its body under the issue
+   form's headings: `### Area`, `### What happened`, `### What was needed`, `### Evidence`.
 
 ## Cycles
 

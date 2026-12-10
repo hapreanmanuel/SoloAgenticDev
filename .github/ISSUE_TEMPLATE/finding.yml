@@ -1,0 +1,48 @@
+name: Finding
+description: Feedback on the workflow from using it in a project.
+labels: ["finding", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A finding says what the workflow did, or failed to do, in real use. Write it so it stands
+        alone: name no project, product, domain or person, only what the workflow said or lacked.
+        Search the open findings first, and add to a matching one instead of opening a new one.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: The part of the workflow the finding concerns.
+      options:
+        - Discovery
+        - Decision records
+        - Tasks
+        - Build
+        - Cycles
+        - Hub
+        - Project files
+        - Writing
+        - Templates and checks
+        - Plugin and install
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What the workflow said or lacked, and what happened because of it.
+    validations:
+      required: true
+  - type: textarea
+    id: what-was-needed
+    attributes:
+      label: What was needed
+      description: What would have helped instead. A proposal is welcome but not required.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links or short excerpts that show it, with nothing that names the project.

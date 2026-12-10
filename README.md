@@ -30,7 +30,9 @@ task names the stops it expects.
 ## Status
 
 Experimental. One developer has built and used the workflow on a few projects since November
-2026. Feedback is welcome as issues.
+2026. Feedback is welcome as a
+[finding](https://github.com/hapreanmanuel/SoloAgenticDev/issues/new?template=finding.yml).
+Pull requests from others aren't accepted yet.
 
 ## Limitations
 
