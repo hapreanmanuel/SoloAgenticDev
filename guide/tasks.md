@@ -1,0 +1,173 @@
+# Tasks
+
+Each task is one file in `tasks/`, archived to `tasks/done/` once Done (see [Files](project-files.md#files)). The
+number in its name is its identity, never its place in the order. Template:
+[templates/task.md](../templates/task.md).
+
+`tasks/order.md` holds the order: every numbered task not yet Done, one file name per line, in the
+order the developer wants them built. The current cycle's section comes first, with its goal, then
+the tasks not in a cycle:
+
+```text
+## Cycle 3
+
+- **Goal:** One player can launch and spin the first game on staging.
+
+012-launch.md
+013-game-state.md
+
+## Not in a cycle
+
+014-spin.md
+015-game-client.md
+```
+
+Planning changes the order of the tasks not in a cycle; a cycle start or a task added during the
+cycle changes the cycle's section. The next task is the first one in the cycle's section whose
+dependencies are Done. The pull request that makes a task Done removes it from the list.
+
+A task file reads as a page on GitHub. It starts with its title, then its fields as a list, such
+as `- **Status:** Ready`, then its goal. It has no front matter, which GitHub shows as one wide
+table. Links start with `/`, so they resolve from the repository root and survive the move to
+`tasks/done/`. Criteria link the decisions they cite, Depends on links the task files, and Feature
+links its part of the project documents. One search over `tasks/done/` for `- **Feature:**` lists
+what has been built, by feature.
+
+## Shaping tasks
+
+These are guidelines for planning. The project adapts them, and none is checked.
+
+- **End to end.** A task delivers one behavior through one boundary, end to end, such as an
+  endpoint, a command or a screen. A horizontal task, such as "the repository layer", has no
+  boundary a test writer can use.
+- **Foundation tasks** are the exception, for setup that several tasks need, such as the project
+  skeleton or a first migration. Each still names a boundary that can be checked, such as "the
+  build runs". Most of its criteria are shown by evidence, and the task says which.
+- **Setup names its places.** A setup task names what every later task builds on: module folders,
+  packages, project or group IDs and paths. Left open, they stop the test writer.
+- **Managed versions checked.** When the build framework manages library versions, planning
+  compares them with the versions the technology decisions name. The decision records the version
+  the build actually uses.
+- **Contract tasks** fix an interface between two parts before either side is built, such as a
+  change to an OpenAPI document. Both sides can then be built in parallel.
+- **A walking skeleton first.** A new project starts with the thinnest end-to-end task that touches
+  every part in the architecture overview.
+- **Real dependencies only.** A task depends on another when its tests need the other's boundary.
+  Being in the same area is no dependency. Fewer dependencies leave more tasks ready at once.
+- **A dependency diagram.** The planning pull request may show the planned tasks as a small graph,
+  so the developer reviews the plan's shape, not only a list.
+- **A size one person can review in one sitting.** The default is about 400 changed lines of
+  production code, plus its tests; the project sets its own limit in `AGENTS.md`. More than about
+  five acceptance criteria, more than one boundary, or a goal that needs "and" suggest a split.
+
+## Statuses
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft: captured
+    Draft --> Ready: agreed in planning
+    Ready --> In_progress: claimed
+    In_progress: In progress
+    note right of In_progress
+        Test writer, Implementer,
+        or Developer
+    end note
+    In_progress --> Waiting: stop, or outgrew plan estimate
+    Waiting --> In_progress: developer replied, or resized
+    In_progress --> Tested: tests committed
+    Tested --> In_progress: implementer starts
+    In_progress --> Review: PR opened
+    Review --> In_progress: miss
+    Review --> Done: PR merged
+    In_progress --> Done: evidence recorded (Developer task)
+    Done --> [*]
+```
+
+- **Draft:** Captured, not yet clear.
+  - Enters when: created in discovery or found during work.
+  - Leaves when: it meets the Definition of Ready and the developer agrees, in planning, which gives
+    it its number.
+- **Ready:** Clear enough to start.
+  - Enters when: agreed in planning.
+  - Leaves when: a test writer starts it, or the developer for a Developer task, once every task it
+    depends on is Done and it is in the current cycle.
+- **In progress:** Being worked on: tests first, then code.
+  - Enters when: a test writer starts it from Ready, an implementer starts it from Tested, or a miss
+    sends it back from Review.
+  - Leaves when: the tests are committed (Tested), the pull request is opened (Review), or it needs
+    the developer (Waiting).
+- **Tested:** Acceptance tests committed, waiting for an implementer.
+  - Enters when: the test writer commits the tests with no blocking question open.
+  - Leaves when: an implementer starts it.
+- **Waiting:** Stopped on the developer.
+  - Enters when: the task needs the developer (an answer, a pick or an action), or the change
+    outgrows its plan estimate.
+  - Leaves when: the developer replies or resizes; the task goes back to In progress.
+- **Review:** Finished, waiting for acceptance.
+  - Enters when: the pull request is opened.
+  - Leaves when: the developer merges it (Done), or it misses (In progress).
+- **Done:** Accepted.
+  - Enters when: the pull request that set this status is merged, or a Developer task's evidence is
+    recorded.
+  - Leaves when: never; the file stays in the archive.
+
+The pull request sets the status to Done and moves the task file to `tasks/done/`. The task
+becomes Done and archived exactly when the developer merges it. Waiting and Review are the tasks
+that wait on the developer. A Developer task skips Tested, and can end without a pull request; see
+[Developer tasks](#developer-tasks).
+
+## Developer tasks
+
+A Developer task has no agents: its Test writer field is `none` and its Implementer field is
+`developer`. The developer starts it and does the work, and the navigator helps where asked. It has
+no acceptance tests: evidence shows each criterion. Once the navigator or the developer records that
+evidence in the task file, the task is Done. If the task changed files, its pull request sets Done
+and archives it, as for any task. Otherwise the next pull request moves its file to `tasks/done/`.
+The Definition of Done items about acceptance tests, test approval and stated defaults don't apply.
+
+## Definition of Ready
+
+- The goal is one clear sentence.
+- Each acceptance criterion describes behavior seen at the task's boundary (an API, a command, a
+  screen, a file). The test writer can then write a test before the code exists. Where no test can
+  exist, evidence shows it.
+- Each acceptance criterion has its criterion ID.
+- Its boundary is named: a signature, endpoint, command, screen or file, or a link to the document
+  that defines it, such as a contract.
+- The judgment calls and actions it expects, if any, are in its Questions section.
+- The tasks it depends on are named.
+- A Developer task's role fields are set.
+- No blocking question is open.
+- It fits one pull request a person can review in one sitting; see [Shaping tasks](#shaping-tasks).
+
+## Definition of Done
+
+- Each acceptance criterion has a passing check, or evidence where no check can exist.
+- The acceptance tests were committed before the code. After that, only test writer commits,
+  named `Acceptance tests for task NNN`, changed them. The acceptance test check in CI enforces
+  this naming.
+- The implementer approved the acceptance tests before writing code, recorded in Evidence.
+- All project checks pass.
+- Stated defaults are listed in the pull request.
+- Project documents are updated where the task changed what they say.
+- Follow-up work is captured as Draft tasks.
+- No secret appears in the code, the pull request, the logs or the evidence.
+- The developer has checked what no check covers: the acceptance criteria prove the goal, the
+  tests test the criteria, the stated defaults are acceptable, the documents are still true.
+- The developer has merged the pull request.
+
+## Chores
+
+A chore is a change that adds no behavior at a boundary. Examples are a typo, a dependency bump, a
+refactor, or a bug fix where the documents or existing checks already say what is right. A chore
+has no task file and no build roles:
+
+1. The navigator makes the change on its own branch.
+2. A bug fix adds a regression test that fails before the fix.
+3. All project checks pass.
+4. The pull request says that the change is a chore, and why.
+
+The navigator decides that a change is a chore. The developer can overrule that at PR review, and
+the change then becomes a task. A change that touches a contract, the data model, or anything
+irreversible is never a chore. If a chore turns out to touch one, the navigator stops and captures
+it as a Draft task.

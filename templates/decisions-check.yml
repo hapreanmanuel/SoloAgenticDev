@@ -1,8 +1,8 @@
-# Fails a pull request when docs/decisions.md breaks the decision rules in the README: IDs made of a
-# defined area and a number, unique and in order within the area, one decision per entry, no
-# release timing in titles, a question title only while Open, citations only of current entries,
-# every option cell filled, an anchor above each entry so links to it survive a title change, and
-# an index row under the right area matching each entry.
+# Fails a pull request when docs/decisions.md breaks the decision rules in SoloAgenticDev's
+# guide/decision-records.md: IDs made of a defined area and a number, unique and in order within the
+# area, one decision per entry, no release timing in titles, a question title only while Open,
+# citations only of current entries, every option cell filled, an anchor above each entry so links
+# to it survive a title change, and an index row under the right area matching each entry.
 name: Decisions follow the rules
 
 on:

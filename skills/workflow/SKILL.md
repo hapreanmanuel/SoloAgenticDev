@@ -8,39 +8,43 @@ when_to_use: New feature or release ideas, discussing objectives or decisions, w
 
 This project follows SoloAgenticDev. Read these before acting, and follow them:
 
-- `${CLAUDE_PLUGIN_ROOT}/README.md`: pillars, loop, hub, terms, project documents, files, task
-  statuses, Definitions of Ready and Done, misses.
+- `${CLAUDE_PLUGIN_ROOT}/README.md`: purpose, pillars and the loop.
 - `${CLAUDE_PLUGIN_ROOT}/docs/principles.md`: the ground rules.
+- `${CLAUDE_PLUGIN_ROOT}/guide/terms.md`: the glossary.
+- `${CLAUDE_PLUGIN_ROOT}/guide/writing.md`: the writing rules, and how to read long documents.
+
+Read the other files in `${CLAUDE_PLUGIN_ROOT}/guide/` only when the current step needs them, as
+the table below says. A file read once in a session needs no second read.
 
 The files the loop needs are in `${CLAUDE_PLUGIN_ROOT}/templates/`. New files of those kinds start
 from them and keep their headings. The project chooses the headings of its other documents.
 
 ## Finding the current step
 
-Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the README's Writing
+Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the guide's Writing
 rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
 document.
 Read the first lines of each task file in `tasks/`. In a project, also list its open issues
 labeled `handoff` or `question`, with `gh issue list`. Then:
 
-| State | Step |
-|---|---|
-| A hub: its `AGENTS.md` (or `CLAUDE.md`) says so | Framing |
-| An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue |
-| No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery |
-| The developer asks for a change that adds no behavior at a boundary | Chore, per the README's Chores section |
-| Draft tasks, or decided work not yet split into tasks | Planning |
-| The `## Cycle N` section in `tasks/order.md` lists no task, or the developer closes the cycle | Retro |
-| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` |
-| Ready tasks and no current cycle | Cycle start |
-| Tasks in Waiting or Review | Tell the developer what waits on them |
+| State | Step | Read in `guide/` |
+|---|---|---|
+| A hub: its `AGENTS.md` (or `CLAUDE.md`) says so | Framing | `hub.md`, `discovery.md`, `decision-records.md` |
+| An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue | `discovery.md`, `decision-records.md`, `hub.md` |
+| No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery | `discovery.md`, `decision-records.md`, `project-files.md` |
+| The developer asks for a change that adds no behavior at a boundary | Chore, per the guide's Chores section | `tasks.md` |
+| Draft tasks, or decided work not yet split into tasks | Planning | `tasks.md`, `decision-records.md` |
+| The `## Cycle N` section in `tasks/order.md` lists no task, or the developer closes the cycle | Retro | `cycles.md` |
+| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` | `build.md`, `tasks.md`; `decision-records.md` at a blocking question or judgment call |
+| Ready tasks and no current cycle | Cycle start | `cycles.md` |
+| Tasks in Waiting or Review | Tell the developer what waits on them | `build.md`; `decision-records.md` at a blocking question or judgment call |
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
 step, name the gap and propose the missing step instead of skipping it silently.
 
 ## Hub
 
-Follow the README's Hub section, and keep to the reads and writes its Between hub and projects
+Follow the guide's Hub section, and keep to the reads and writes its Between hub and projects
 table allows each side.
 
 In a hub, work in Framing. Keep every topic at the level of what is needed and which project owns
@@ -57,14 +61,14 @@ handoff it concerns, or else a new issue labeled `question`. Then continue with 
 discovery absorbs a handoff or an answer, the pull request that updates the documents closes the
 issue with `Closes #N`.
 
-When project discovery questions the project's own scope or existence, follow the README's product
+When project discovery questions the project's own scope or existence, follow the guide's product
 question path: stop that topic and write the developer a note for the hub. Never put it in a
 `question` issue. Do the same when project work turns up material for one of the hub's buckets.
 
 ## Decisions
 
-Take the developer through each decision with the README's decision flow. Write each decision from
-the template and the README's rules in Loop and Files. Before you commit `docs/decisions.md`, check
+Take the developer through each decision with the guide's decision flow. Write each decision from
+the template and the guide's Decision records. Before you commit `docs/decisions.md`, check
 what the decisions check can't:
 
 - The developer said yes to the agreed points, and the entry still says each of them, also after
@@ -102,7 +106,7 @@ Feedback on the workflow itself becomes a finding, and nothing else changes in t
 
 ## Cycles
 
-Follow the README's Cycles section.
+Follow the guide's Cycles section.
 
 At Cycle start, propose the tasks and a goal from the order and the dependencies, and let the
 developer pick. Write the `## Cycle N` section in its own pull request.
@@ -117,7 +121,7 @@ says.
 ## Build
 
 For a Developer task, whose Test writer field is `none` and Implementer field is `developer`, follow
-the README's Developer tasks section. For each other task, run the role its status calls for: the
+the guide's Developer tasks section. For each other task, run the role its status calls for: the
 test writer for a Ready task, the implementer for a Tested one. Ignore an `Autonomy` field in older
 task files; it no longer applies.
 
@@ -143,16 +147,16 @@ For each role, read the task's Test writer or Implementer field:
 
 Read what each role reports on the pull request: a stop, or the pull request ready for review. Check
 that the task's status matches: Tested, Waiting or Review. Take the developer through a blocking
-question or a judgment call with the README's decision flow.
+question or a judgment call with the guide's decision flow.
 
 Fetch before you read task states or bring questions to the developer: another tool may have pushed
 since. A task with an open pull request is claimed: read its status from the task file on that
 branch, not on the main branch, and its questions and answers from the pull request. When a question
 reaches the developer without the context to answer it, rebuild that context before asking. Never
-write a branch a role holds, as the README's Build roles section says. When the developer replies at
+write a branch a role holds, as the guide's Build roles section says. When the developer replies at
 a stop, make sure the reply is a comment on the task's pull request, posting it in the developer's
 words if they gave it in chat. Then resume the role that asked, which records it, from the fix the
-README's Questions section gives for that cause.
+guide's Questions section gives for that cause.
 
 When the developer sends a pull request back at PR review, it is a miss. Fix the source with the
 developer first. Post the miss, its cause and any fix to the task file as a comment on the pull
