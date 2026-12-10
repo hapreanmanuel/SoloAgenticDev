@@ -101,6 +101,17 @@ put src/signup.py; mkdir -p tasks/done; git mv tasks/001-signup.md tasks/done/00
 commit "Implement signup"
 expect pass "task moved to tasks/done, code only"
 
+new_repo shared-helper; start_pr
+task tasks/001-signup.md "$(link src/test/helper.py)"; task tasks/002-login.md "$(link src/test/helper.py)"
+put src/test/helper.py; commit "Acceptance tests for task 001"
+put src/test/helper.py; commit "Acceptance tests for task 002"
+expect pass "helper listed by two tasks, changed by either task's test writer"
+
+new_repo subject-suffix; start_pr
+task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 1: fix the fixture"
+expect pass "test writer commit with suffix and unpadded number"
+
 # --- Failing cases
 
 new_repo edits-test; start_pr
@@ -152,5 +163,15 @@ task tasks/001-signup.md '[src/test/my signup test.py](/src/test/my%20signup%20t
 put "src/test/my signup test.py"; commit "Acceptance tests for task 001"
 put "src/test/my signup test.py"; commit "Implement signup"
 expect fail "path with spaces, percent-encoded link" "changes acceptance test src/test/my signup test.py"
+
+new_repo draft-task; start_pr
+task tasks/signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 001"
+expect fail "draft task without a number exempts no commit" "changes acceptance test src/test/signup_test.py. Stop"
+
+new_repo number-prefix; start_pr
+task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 0012"
+expect fail "test writer commit whose number only starts like the task's" "Only a commit named \"Acceptance tests for task 001\""
 
 summary

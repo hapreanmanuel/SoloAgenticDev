@@ -1,0 +1,20 @@
+# Runs the tests of the CI check templates in templates/ on the runner the templates target.
+name: Template tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Show tool versions
+        run: |
+          bash --version | head -1
+          git --version
+          readlink -f "$(command -v awk)"
+      - name: Run template tests
+        run: bash tests/run.sh

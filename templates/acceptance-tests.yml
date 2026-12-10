@@ -1,6 +1,8 @@
-# Fails a pull request when a commit other than an "Acceptance tests for task NNN" commit changes
-# a file listed in the Acceptance tests section of a task file the pull request touches. It also
-# reads the `acceptance tests:` front matter field of task files written before that section.
+# Fails a pull request when a commit changes a file listed in the Acceptance tests section of a
+# task file the pull request touches, unless the commit is named "Acceptance tests for task NNN"
+# and NNN is the number of a task that lists the file. A file counts as listed if any version of
+# the task file lists it: on the base branch or at any commit of the pull request. It also reads the
+# `acceptance tests:` front matter field of task files written before that section.
 name: Acceptance tests unchanged
 
 on:
@@ -10,7 +12,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Check acceptance test files
@@ -18,39 +20,66 @@ jobs:
           BASE_REF: ${{ github.base_ref }}
         run: |
           base=$(git merge-base "origin/$BASE_REF" HEAD)
-          paths=""
-          for task in $(git diff --name-only "$base" HEAD -- 'tasks/*.md' 'tasks/done/*.md'); do
-            [ -f "$task" ] || continue
-            paths="$paths $(awk '
-              { sub(/\r$/, "") }
-              /^## / { s = ($0 ~ /^## Acceptance tests[ \t]*$/); next }
-              s && /^- / {
-                p = substr($0, 3)
-                if (match(p, /\]\([^)]*\)/)) p = substr(p, RSTART + 2, RLENGTH - 3)
-                gsub(/`/, "", p); sub(/^\//, "", p); sub(/[ \t]+$/, "", p)
-                print p; next
-              }
-              /^acceptance tests:/ { f = 1; next }
-              f && /^  - / { sub(/^  - /, ""); print; next }
-              f { f = 0 }
-            ' "$task")"
-          done
-          if [ -z "${paths// /}" ]; then
+          commits=$(git rev-list "$base"..HEAD)
+          # Every task file a commit of the pull request touches, under its old and new name.
+          tasks=$(git -c core.quotePath=false log --no-renames --format= --name-only "$base"..HEAD -- 'tasks/*.md' | sort -u)
+          # Each file listed by any version of those task files, as "task number<TAB>path".
+          listed=$(
+            printf '%s\n' "$tasks" | while IFS= read -r task; do
+              [ -n "$task" ] || continue
+              num=$(basename "$task" | sed -n 's/^\([0-9][0-9]*\)-.*/\1/p')
+              for rev in $base $commits; do
+                git cat-file -e "$rev:$task" 2>/dev/null || continue
+                git cat-file -p "$rev:$task" | awk -v num="$num" '
+                  function unescape(p,   out, h, c) {
+                    out = ""
+                    while (match(p, /%[0-7][0-9A-Fa-f]/)) {
+                      h = toupper(substr(p, RSTART + 1, 2))
+                      c = (index("0123456789ABCDEF", substr(h, 1, 1)) - 1) * 16 + index("0123456789ABCDEF", substr(h, 2, 1)) - 1
+                      out = out substr(p, 1, RSTART - 1) sprintf("%c", c)
+                      p = substr(p, RSTART + 3)
+                    }
+                    return out p
+                  }
+                  function emit(p) { sub(/[ \t]+$/, "", p); if (p != "") print num "\t" p }
+                  { sub(/\r$/, "") }
+                  /^## / { s = ($0 ~ /^## Acceptance tests[ \t]*$/); next }
+                  s && /^- / {
+                    p = substr($0, 3)
+                    if (match(p, /\]\([^)]*\)/)) {
+                      p = substr(p, RSTART + 2, RLENGTH - 3)
+                      sub(/^</, "", p); sub(/>$/, "", p); p = unescape(p)
+                    }
+                    gsub(/`/, "", p); sub(/^\//, "", p)
+                    emit(p); next
+                  }
+                  /^acceptance tests:/ { f = 1; next }
+                  f && /^  - / { sub(/^  - /, ""); emit($0); next }
+                  f { f = 0 }
+                '
+              done
+            done | sort -u
+          )
+          if [ -z "$listed" ]; then
             echo "No acceptance tests listed."
             exit 0
           fi
           fail=0
-          for commit in $(git rev-list "$base"..HEAD); do
+          for commit in $commits; do
             subject=$(git log -1 --format=%s "$commit")
-            case "$subject" in
-              "Acceptance tests for task "*) continue ;;
-            esac
-            changed=$(git diff-tree --no-commit-id --name-only -r "$commit")
-            for path in $paths; do
-              if printf '%s\n' "$changed" | grep -qxF "$path"; then
-                echo "::error::Commit $commit ($subject) changes acceptance test $path. Stop and ask the developer instead."
-                fail=1
+            # The task number of a test writer commit, or empty.
+            own=$(printf '%s\n' "$subject" | sed -n 's/^Acceptance tests for task \([0-9][0-9]*\)\([^0-9].*\)\{0,1\}$/\1/p')
+            changed=$(git -c core.quotePath=false diff-tree --no-commit-id --name-only -r "$commit")
+            while IFS= read -r path; do
+              printf '%s\n' "$changed" | grep -qxF -- "$path" || continue
+              owners=$(printf '%s\n' "$listed" | awk -F '\t' -v p="$path" '$2 == p && $1 != "" { printf "%s%s", sep, $1; sep = " " }')
+              if [ -n "$own" ] && printf '%s\n' "$listed" | awk -F '\t' -v p="$path" -v o="$own" '$2 == p && $1 != "" && $1 + 0 == o + 0 { m = 1 } END { exit !m }'; then
+                continue
               fi
-            done
+              hint=""
+              [ -z "$owners" ] || hint=" of task $owners. Only a commit named \"Acceptance tests for task ${owners%% *}\" may change it"
+              echo "::error::Commit $commit ($subject) changes acceptance test $path$hint. Stop and ask the developer instead."
+              fail=1
+            done < <(printf '%s\n' "$listed" | cut -f 2- | sort -u)
           done
           exit $fail
