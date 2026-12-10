@@ -48,7 +48,7 @@ that updates the documents closes it. The issues stay as the record of what the 
 1. **What, not why.** A handoff passes on a requirement, never the hub's reason for it. The
    project's decisions then rest on its own requirements, not on concerns it can't see.
 2. **Stands alone.** A project names no hub concern and no sibling project, only roles such as
-   "a game studio".
+   "a clinic".
 3. **Who and what, never how.** The hub decides which project owns a need and what it must do. The
    project's discovery decides how. When a topic is agreed for one project, or needs detail inside
    one project, the navigator says so and proposes a handoff.
