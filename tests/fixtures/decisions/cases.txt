@@ -1,0 +1,30 @@
+# One case per line: name | expected | sed expression applied to base.md.
+# expected is "pass", or text the check's error output must contain.
+base                 | pass | b
+empty-index          | pass | /^## Index$/q
+no-anchor            | Decision ARCH-004 has no anchor | /^<a id="arch-004"><\/a>$/d
+anchor-wrong-case    | Decision ARCH-004 has no anchor | s/^<a id="arch-004">/<a id="ARCH-004">/
+anchor-not-adjacent  | Decision ARCH-004 has no anchor | s/^<a id="arch-004"><\/a>$/&\nStray text./
+duplicate-id         | Decision ARCH-001 appears twice | s/^## ARCH-002\. /## ARCH-001. /
+id-out-of-order      | Decision ARCH-003 comes after a higher number in ARCH | s/^## ARCH-002\. /## ARCH-005. /;s/^<a id="arch-002">/<a id="arch-005">/
+area-out-of-order    | Decision UX-001 is out of place | s/^### ARCH: Architecture$/### UX@/;s/^### UX: User experience$/### ARCH: Architecture/;s/^### UX@$/### UX: User experience/
+undefined-area       | which has no heading in the Index | s/^### UX: User experience$/### UI: User interface/
+index-heading-no-code | has no area code | s/^### UX: User experience$/### User experience/
+index-duplicate-area | has two headings in the Index | s/^### UX: User experience$/### ARCH: Architecture again/
+and-in-title         | title holds "and" | s/One service per bounded context/One service and one database per context/
+when-in-title        | title says when | s/Dark mode follows the system/Dark mode for the MVP/
+release-in-title     | title says when | s/Dark mode follows the system/Dark mode in the first release/
+question-while-agreed | title is still a question | s/^\(| \[ARCH-002\].*\)Open |/\1Agreed |/;s/^- \*\*Status:\*\* Open$/- **Status:** Agreed/
+no-date              | Decision UX-001 has no Date | s/^- \*\*Date:\*\* 2026-11-05$/- **Date:**/
+bad-status           | has status "Done" | s/Inferred/Done/
+no-summary           | Decision UX-002 has no Summary | s/^- \*\*Summary:\*\* No longer needed\.$/- **Summary:**/
+empty-option-cell    | empty cell in Considered Options | s/^| SQS | ? | Low |$/| SQS |  | Low |/
+cites-missing        | cites ARCH-009, which does not exist | s/Builds on ARCH-004/Builds on ARCH-009/
+cites-replaced       | cites ARCH-003, which is Replaced by ARCH-004 | s/Builds on ARCH-004/Builds on ARCH-003/
+cites-dropped        | cites UX-002, which is Dropped | s/Builds on ARCH-004/Builds on UX-002/
+replaced-by-missing  | replaced by ARCH-008, which must be another current entry | s/Replaced by ARCH-004/Replaced by ARCH-008/
+replaced-by-stub     | replaced by UX-002, which must be another current entry | s/Replaced by ARCH-004/Replaced by UX-002/
+index-missing-row    | Decision UX-001 has no row in the Index | /^| \[UX-001\]/d
+index-row-differs    | Index row ARCH-004 differs from its entry | s/^\(| \[ARCH-004\].*\)Agreed |/\1Inferred |/
+index-row-no-entry   | Index row UX-003 has no entry | s/^| \[UX-002\].*$/&\n| [UX-003](#ux-003) | Ghost | Agreed | Nothing. |/
+index-row-wrong-area | Index row UX-001 sits under area ARCH | /^| \[UX-001\]/d;s/^| \[ARCH-001\].*$/&\n| [UX-001](#ux-001) | Dark mode follows the system | Inferred | Common practice; a user study would confirm it. |/

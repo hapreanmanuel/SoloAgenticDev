@@ -32,15 +32,6 @@ task() {
     printf '\n## Evidence\n'; } > "$file"
 }
 
-# legacy_task FILE PATH...: writes a task file with the old `acceptance tests:` front matter.
-legacy_task() {
-  local file=$1; shift
-  mkdir -p "$(dirname "$file")"
-  { printf -- '---\nstatus: Tested\nacceptance tests:\n'
-    for p in "$@"; do printf '  - %s\n' "$p"; done
-    printf -- '---\n# Task\n'; } > "$file"
-}
-
 # put FILE [TEXT]: writes TEXT (default: a changing line) to FILE.
 put() { mkdir -p "$(dirname "$1")"; printf '%s\n' "${2:-$RANDOM$RANDOM}" > "$1"; }
 
@@ -82,18 +73,6 @@ commit "Acceptance tests for task 001"
 put src/test/signup_test.py; commit "Acceptance tests for task 001"
 expect pass "matching test writer commit fixes its own test"
 
-new_repo legacy-pass; start_pr
-legacy_task tasks/001-signup.md src/test/signup_test.py; put src/test/signup_test.py
-commit "Acceptance tests for task 001"
-put src/signup.py; commit "Implement signup"
-expect pass "legacy front matter, code only"
-
-new_repo spaces-pass; start_pr
-task "tasks/001-signup.md" "$(link 'src/test/my signup test.py')"; put "src/test/my signup test.py"
-commit "Acceptance tests for task 001"
-put "src/my signup.py"; commit "Implement signup"
-expect pass "path with spaces, code only"
-
 new_repo moved-to-done; start_pr
 task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
 commit "Acceptance tests for task 001"
@@ -112,6 +91,15 @@ task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_
 commit "Acceptance tests for task 1: fix the fixture"
 expect pass "test writer commit with suffix and unpadded number"
 
+new_repo plain-merge
+task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 001"
+git checkout -qb feature; put src/signup.py; echo "Passes." >> tasks/001-signup.md; commit "Implement signup"
+git checkout -q main; put src/test/signup_test.py; commit "Acceptance tests for task 001"
+git checkout -q feature; git merge -q --no-edit main
+git update-ref refs/remotes/origin/main main
+expect pass "plain merge brings a test change from main"
+
 # --- Failing cases
 
 new_repo edits-test; start_pr
@@ -125,12 +113,6 @@ task tasks/001-signup.md '`src/test/signup_test.py`'; put src/test/signup_test.p
 commit "Acceptance tests for task 001"
 put src/test/signup_test.py; commit "Implement signup"
 expect fail "listed as a code span" "changes acceptance test src/test/signup_test.py"
-
-new_repo legacy-fail; start_pr
-legacy_task tasks/001-signup.md src/test/signup_test.py; put src/test/signup_test.py
-commit "Acceptance tests for task 001"
-put src/test/signup_test.py; commit "Implement signup"
-expect fail "legacy front matter, implementer edits test" "changes acceptance test src/test/signup_test.py"
 
 new_repo unlist-in-range; start_pr
 task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
@@ -152,18 +134,6 @@ commit "Acceptance tests for task 001"
 put src/test/signup_test.py; commit "Acceptance tests for task 002"
 expect fail "test writer commit for another task" "changes acceptance test src/test/signup_test.py"
 
-new_repo spaces-fail; start_pr
-task tasks/001-signup.md "$(link 'src/test/my signup test.py')"; put "src/test/my signup test.py"
-commit "Acceptance tests for task 001"
-put "src/test/my signup test.py"; commit "Implement signup"
-expect fail "path with spaces" "changes acceptance test src/test/my signup test.py"
-
-new_repo spaces-encoded; start_pr
-task tasks/001-signup.md '[src/test/my signup test.py](/src/test/my%20signup%20test.py)'
-put "src/test/my signup test.py"; commit "Acceptance tests for task 001"
-put "src/test/my signup test.py"; commit "Implement signup"
-expect fail "path with spaces, percent-encoded link" "changes acceptance test src/test/my signup test.py"
-
 new_repo draft-task; start_pr
 task tasks/signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
 commit "Acceptance tests for task 001"
@@ -173,5 +143,31 @@ new_repo number-prefix; start_pr
 task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
 commit "Acceptance tests for task 0012"
 expect fail "test writer commit whose number only starts like the task's" "Only a commit named \"Acceptance tests for task 001\""
+
+new_repo evil-merge
+task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 001"
+git checkout -qb feature; put src/signup.py; echo "Passes." >> tasks/001-signup.md; commit "Implement signup"
+git checkout -q main; put src/other.py; commit "Other work"
+git checkout -q feature; git merge -q --no-commit main >/dev/null 2>&1; put src/test/signup_test.py; commit "Merge main"
+git update-ref refs/remotes/origin/main main
+expect fail "merge commit edits a listed test" "(Merge main) changes acceptance test src/test/signup_test.py"
+
+unsupported="holds a space or an encoded character"
+
+new_repo raw-space; start_pr
+task tasks/001-signup.md "$(link 'src/test/my test.py')"; put "src/test/my test.py"
+commit "Acceptance tests for task 001"
+expect fail "path with a raw space" "path \"src/test/my test.py\" $unsupported"
+
+new_repo encoded-space; start_pr
+task tasks/001-signup.md '[src/test/my test.py](/src/test/my%20test.py)'; put "src/test/my test.py"
+commit "Acceptance tests for task 001"
+expect fail "path with an encoded space" "path \"src/test/my%20test.py\" $unsupported"
+
+new_repo encoded-non-ascii; start_pr
+task tasks/001-signup.md '[café.py](/caf%C3%A9.py)'; put "café.py"
+commit "Acceptance tests for task 001"
+expect fail "path with an encoded non-ASCII character" "path \"caf%C3%A9.py\" $unsupported"
 
 summary
