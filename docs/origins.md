@@ -30,7 +30,7 @@ platform called Nex.
 | Acceptance by standing grants and rules | The developer merges | Merging is already a human act |
 | One event, one task, one cloud VM | One task, one focused agent | Same goal, local tools |
 | Milestone loops starting child tickets | Features split into tasks | Same structure without the automation |
-| Engineers owning product verticals | Autonomy per task: Agent, Guided or Developer | One person owns everything |
+| Engineers owning product verticals | Each task names where it needs the developer | One person owns everything |
 | Upkeep loops on a schedule | Periodic audit of rules | Fewer rules, less churn |
 | Live environment per pull request | Evidence from tests and local runs | Infrastructure cost |
 
@@ -38,9 +38,8 @@ platform called Nex.
 
 | Idea | Why |
 |---|---|
-| Autonomy label per task | Shows which work needs the developer and which an agent can take alone |
 | Ready as a gate checked by an agent | Holds the developer's part to the same standard |
-| Blocking questions and stated defaults | An agent keeps working without guessing on what matters |
+| Stops and stated defaults | An agent keeps working without guessing on what matters |
 | Fix at the source, sorted by cause | Turns each miss into a better task, rule or doc |
 | A separate test writer before the implementer | The code's author never writes the tests that judge it |
 | Discovery in a fixed order, with a skeptical reviewer | Matches how a solo project starts, and tests each decision before it is written |

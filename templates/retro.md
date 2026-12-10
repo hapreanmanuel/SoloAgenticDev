@@ -17,6 +17,7 @@
 | Misses (by cause) | |
 | Blocking questions (test writer / implementer) | |
 | Question causes | |
+| Stops (expected / unforeseen) | |
 
 ## What worked
 

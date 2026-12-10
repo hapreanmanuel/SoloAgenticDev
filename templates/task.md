@@ -2,18 +2,16 @@
 
 <!-- Fields, one per line, as a list so GitHub renders them as text:
      Status: Draft | Ready | In progress | Tested | Waiting | Review | Done
-     Autonomy: Agent | Guided | Developer
      Feature: a link to the feature's part of the project documents
      Depends on: links to the task files, or none
      Test writer: the tool that wrote the tests, by its own name (claude, codex), or developer;
-       may name a model, such as claude/opus
+       may name a model, such as claude/opus; none for a Developer task
      Implementer: who wrote the code; the same tool as the test writer only in a separate session
      Misses: raised each time PR review sends the task back
      Links start with / so they resolve from the repository root, also after the move to
      tasks/done/. -->
 
 - **Status:** Draft
-- **Autonomy:**
 - **Feature:**
 - **Depends on:** none
 - **Test writer:**
@@ -37,7 +35,14 @@
        - Cause: unclear task | missing decision | external dependency | wrong test |
                 wrong implementation
      - C1 (test-writer | implementer): question
-       - Default (implementer): ... -->
+       - Default (implementer): ...
+     - [judgment] C1 (planning | test-writer | implementer): the pick, in one line
+       - Context: what rests on it
+       - Options: what each one changes, and where to see or try it
+       - Proposal: the option you would choose
+       - Pick (developer): ...
+     - [action] (planning | test-writer | implementer): what the developer must do
+       - Done (developer): ... -->
 
 ## Acceptance criteria
 

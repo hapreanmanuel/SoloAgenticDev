@@ -63,8 +63,9 @@ question path: stop that topic and write the developer a note for the hub. Never
 
 ## Decisions
 
-Write each decision from the template and the README's rules in Loop and Files. Before you commit
-`docs/decisions.md`, check what the decisions check can't:
+Take the developer through each decision with the README's decision flow. Write each decision from
+the template and the README's rules in Loop and Files. Before you commit `docs/decisions.md`, check
+what the decisions check can't:
 
 - The developer said yes to the agreed points, and the entry still says each of them, also after
   any edit for style. Each defined term in a rule means what its definition says.
@@ -115,8 +116,9 @@ says.
 
 ## Build
 
-For a task marked Developer, follow the README's Developer tasks section. For each other task, run
-the role its status calls for: the test writer for a Ready task, the implementer for a Tested one.
+For a Developer task, whose Test writer field is `none`, follow the README's Developer tasks
+section. For each other task, run the role its status calls for: the test writer for a Ready task,
+the implementer for a Tested one.
 
 When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
 what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with
@@ -138,18 +140,18 @@ For each role, read the task's Test writer or Implementer field:
 - Another tool: tell the developer to start that tool on the task file, with the role text's path
   and the task's feature branch. Continue when the task's status changes.
 
-Relay what each role reports: a blocking question, a Guided plan to approve, or the pull request.
-Check that the task's status matches: Tested, Waiting or Review.
+Read what each role reports on the pull request: a stop, or the pull request ready for review. Check
+that the task's status matches: Tested, Waiting or Review. Take the developer through a blocking
+question or a judgment call with the README's decision flow.
 
-Fetch before you read task states or relay questions: another tool may have pushed since. A task
-with an open pull request is claimed: read its status from the task file on that branch, not on
-the main branch, and its questions and answers from the pull request. When a
-question reaches the developer without the context to answer it, rebuild that context before
-asking. Never write a branch a role holds, as the README's Build roles section says. When the
-developer answers a blocking question or approves a Guided plan, make sure the answer is a comment
-on the task's pull request, posting it in the developer's words if they gave it in chat. Then
-resume the role that asked, which records it, from the fix the README's Questions section gives
-for that cause.
+Fetch before you read task states or bring questions to the developer: another tool may have pushed
+since. A task with an open pull request is claimed: read its status from the task file on that
+branch, not on the main branch, and its questions and answers from the pull request. When a question
+reaches the developer without the context to answer it, rebuild that context before asking. Never
+write a branch a role holds, as the README's Build roles section says. When the developer replies at
+a stop, make sure the reply is a comment on the task's pull request, posting it in the developer's
+words if they gave it in chat. Then resume the role that asked, which records it, from the fix the
+README's Questions section gives for that cause.
 
 When the developer sends a pull request back at PR review, it is a miss. Fix the source with the
 developer first. Post the miss, its cause and any fix to the task file as a comment on the pull

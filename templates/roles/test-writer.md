@@ -66,11 +66,12 @@ set the Status to Tested, then commit, push and comment the same way.
   defined when the task names its module and its entry point.
 - Two criteria contradict each other, or a criterion contradicts a document the task links to.
 - A test would need a change in production code.
+- The tests need an action only the developer can take, such as creating an account.
 
-Write each as a blocking question, labeled `(test-writer)`, in the task file's Questions section,
-in the format its comment shows, so the developer can answer it without opening the code. Set
-the Status to Waiting, commit and push the task file, and report. Only the developer answers a
-blocking question.
+Write each as a blocking question, or an action, labeled `(test-writer)`, in the task file's
+Questions section, in the format its comment shows, so the developer can reply without opening the
+code. Set the Status to Waiting, commit and push the task file, and report. Only the developer
+answers a blocking question or takes an action.
 
 ## Test quality
 

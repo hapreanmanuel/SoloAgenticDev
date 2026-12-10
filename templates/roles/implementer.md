@@ -8,8 +8,8 @@ separate session, which has not seen the test writer's work in progress.
 ## Input
 
 The path to a task file whose Status is Tested, or one you are continuing: after the developer's
-answers or plan approval, or after a miss, when the file is in `tasks/done/` on the task's branch.
-See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
+reply at a stop, or after a miss, when the file is in `tasks/done/` on the task's branch. See
+[Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
 project documents the task needs.
 
 ## Start
@@ -40,11 +40,11 @@ project documents the task needs.
      tests miss.
 4. Answer the test writer's non-blocking questions with stated defaults. Leave its blocking
    questions to the developer. Keep the names the test writer chose inside the boundary.
-5. Stop and report if a blocking question is open, or if the task is Guided and the developer hasn't
-   approved the plan in a comment on the pull request.
+5. Stop and report if a blocking question is open.
 6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
    against C1–Cn, approved`.
-7. Implement. Add unit tests for the design you choose.
+7. Implement. Add unit tests for the design you choose. Stop at each judgment call and action the
+   task's Questions section names, when the work reaches it.
 8. Run all project checks until they pass.
 9. Fill in evidence for each criterion under Evidence.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
@@ -69,22 +69,26 @@ Approve the tests only when all of these hold:
 ## Continuing a task
 
 If the task file already has a plan and an approval, the work is continuing: after the developer's
-answers, a plan approval, or a miss at review. Read the pull request's comments. Record each answer
-word for word under its question, a plan approval under Evidence, and a miss with its cause and
-any fix to the task file under Notes. For a miss, raise the Misses field and apply the fix to the
-task file. Then continue from the current code. Don't start over. Update the
-plan where the fix changes it. Push to the existing pull request instead of opening a new one.
+reply at a stop, or a miss at review. Read the pull request's comments. Record each reply word for
+word under its entry in the Questions section, and a miss with its cause and any fix to the task
+file under Notes. For a miss, raise the Misses field and apply the fix to the task file. Then
+continue from the current code. Don't start over. Update the plan where the fix changes it. Push to
+the existing pull request instead of opening a new one.
 
 ## Stop and report instead of continuing
 
 - An acceptance test looks wrong while you implement. Don't edit it: write a blocking question that
   names the test and the criterion and says why.
 - A blocking question comes up.
+- The work reaches a judgment call the task names. Prepare the pick: the options, and something to
+  see or try, such as variants, sample output or a small tool, committed on the branch. Any judgment
+  call the task doesn't name gets a stated default.
+- The work needs an action only the developer can take, such as creating an account.
 - The change grows past twice the plan estimate.
 
-Write blocking questions in the task file's Questions section, in the format its comment shows, so
-the developer can answer them without opening the code. Set the Status to Waiting, commit and push
-the task file, and report. Only the developer answers a blocking question.
+Write each stop in the task file's Questions section, in the format its comment shows, so the
+developer can reply without opening the code. Set the Status to Waiting, commit and push, and
+report. Only the developer answers a blocking question, makes a pick or takes an action.
 
 ## Code quality
 

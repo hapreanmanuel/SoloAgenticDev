@@ -38,11 +38,10 @@ one session remembers. New sessions spend their start rebuilding the same unders
 sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
 it may produce something that looks right and hides a flaw.
 
-SoloAgenticDev makes working with coding agents more productive. It borrows from Scrum and adapts
-it to agentic development. Not every task suits an agent equally: some can be handled alone with
-high confidence, others need the developer. Each task carries a label for how much autonomy it can
-take. Work that needs a person gets one; work that doesn't runs on an agent alone, judged by
-checks.
+SoloAgenticDev makes working with coding agents more productive. It borrows from Scrum and adapts it
+to agentic development. An agent takes a task alone, judged by checks, and stops only where the task
+needs something the developer alone can give: an answer, a pick or an action. Each task names the
+stops it expects.
 
 ## Out of scope
 
@@ -64,7 +63,7 @@ README's Objectives and Out of scope, `docs/decisions.md`, and the documents the
 a hub, Framing applies the same pillar to the whole product and produces handoffs.
 
 **Breakdown: work split into small, uniformly described tasks.** Each task has a goal, acceptance
-criteria and an autonomy label. It is clear enough that an agent can do it from the task file and
+criteria and the stops it expects. It is clear enough that an agent can do it from the task file and
 the documents alone. Tasks that don't depend on each other can run in parallel. Produces: task
 files.
 
@@ -127,7 +126,7 @@ flowchart BT
 - **Planning**
   - Pillar: Breakdown.
   - Who: the developer and the Project Navigator together.
-  - Resolves: Definition of Ready, autonomy, order, which tasks run in parallel.
+  - Resolves: Definition of Ready, expected stops, order, which tasks run in parallel.
   - Ends when: the agreed tasks are Ready.
 - **Cycle start**
   - Pillar: Breakdown.
@@ -180,10 +179,7 @@ the pull request of each round of discovery updates it. The developer reviews th
 the decisions it cites, as a solution architect would. This adds to the reviewer pass after each
 topic.
 
-For each decision, the navigator states the question first, then the options and their drawbacks.
-The navigator gives its own preference after the options, not as a single recommended option ready
-to accept. When the developer's pick differs from the navigator's view, the navigator says so and
-they talk it through.
+Each decision runs through the [decision flow](#decision-flow).
 
 The navigator checks each objective, each out-of-scope item and each decision for more than one
 reading, and asks which one is meant. A common split is "not in the product" against "not the
@@ -225,8 +221,8 @@ The decisions check in CI enforces the rules a script can check; see [Files](#fi
 
 Besides discovery, planning and cycles in order, the loop has five paths:
 
-- A **blocking question** during build goes to the developer. The answer often becomes a new
-  decision.
+- A **stop** during build goes to the developer: an answer, a pick or an action. An answer often
+  becomes a new decision. See [Stops](#stops).
 - A **miss** at PR review sends the task back with a clearer task file, and the work continues on
   the same pull request.
 - A task that is **Done** updates the project documents and moves to the archive. Later discovery
@@ -283,6 +279,7 @@ these rows, named as written, so every project's retros can be compared:
 - Misses (by cause)
 - Blocking questions (test writer / implementer)
 - Question causes
+- Stops (expected / unforeseen)
 
 A project may add rows, never rename or remove these.
 
@@ -294,6 +291,20 @@ through the developer. No retro file stays in the project and the hub keeps no c
 pull request is the record.
 
 The cycle-closing pull request only closes the cycle. The next cycle starts on its own.
+
+## Decision flow
+
+Whenever the developer decides, in discovery, in planning or at a stop, the navigator runs the same
+flow:
+
+1. The context and framing: what the decision is about and why it comes up now.
+2. The question, then the options and their drawbacks. Where it helps, the options are something
+   to see or try: variants, sample output, a small tool.
+3. The navigator's own preference, last, not as a single recommended option ready to accept.
+4. When the developer's pick differs from the navigator's view, the navigator says so and they talk
+   it through.
+
+A preference seen first biases the pick; arguing the options out shows what each one costs.
 
 ## Hub
 
@@ -393,8 +404,8 @@ way.
   issues, and never reads a project's files.
 - **Project Navigator:** One per project repository, so a product can have several. Runs
   discovery, planning and chores, and asks the hub through `question` issues or a note for the
-  developer. It starts the build roles and relays what they report (blocking questions, Guided
-  plans, pull requests); it takes no build role itself.
+  developer. It starts the build roles and reads what they report on the pull request (stops and
+  the pull request itself); it takes no build role itself.
 - **Product:** What the developer builds and offers, made of one or more projects.
 - **Hub:** The developer's home for a product: everything outside its projects' scope. See
   [Hub](#hub).
@@ -419,19 +430,20 @@ way.
   screen or a file. The task names it before any test is written.
 - **Acceptance criteria:** Checkable statements that prove a task works. Each has a fixed ID within
   its task, `C1`, `C2` and so on, which tests and questions name.
-- **Autonomy:** How far an agent can take a task on its own.
-  - **Agent:** Checks cover every acceptance criterion; the agent works alone and the developer does
-    the PR review.
-  - **Guided:** Part of the result can't be checked (look and feel, judgment, external systems); the
-    developer approves the plan before code and does a close PR review.
-  - **Developer:** Needs a person (accounts, real-world testing, decisions); an agent helps at most.
 - **Plan estimate:** The number of lines the plan expects to change. If the change grows past twice
   the estimate, work stops and the task goes to Waiting, so the developer can split it or accept the
   new size.
-- **Blocking question:** An open point about something irreversible, a contract, the data model,
-  scope, money, security or privacy. It stops the task until the developer answers.
-- **Stated default:** An agent's choice on any other open point, written in the task with its
-  reason. The developer can overrule it at PR review.
+- **Stop:** A point where a task needs something only the developer can give: an answer, a pick or
+  an action. The task waits until it gets it. See [Stops](#stops).
+- **Blocking question:** An open point where a wrong guess would be costly or hard to undo, such as
+  something irreversible, a contract, the data model, scope, spending, security or privacy. It stops
+  the task until the developer answers.
+- **Judgment call:** An open point that rests on the developer's judgment rather than a check, such
+  as look and feel, tuning or a choice between valid options, and that can't be settled until part
+  of the task is built. A foreseeable one is settled in planning instead.
+- **Stated default:** An agent's choice on an open point that needs no stop, written in the task
+  with its reason. A judgment call the task doesn't name gets one. The developer can overrule it at
+  PR review.
 - **Test approval:** The implementer's check of the acceptance tests against its plan and the
   criteria, before it writes code. See [Build roles](#build-roles).
 - **PR review:** The developer's check of a pull request before merging it: what no check covers.
@@ -653,8 +665,8 @@ stateDiagram-v2
         Test writer, Implementer,
         or Developer
     end note
-    In_progress --> Waiting: blocking question, plan approval, or outgrew plan estimate
-    Waiting --> In_progress: answered, approved, or resized
+    In_progress --> Waiting: stop, or outgrew plan estimate
+    Waiting --> In_progress: developer replied, or resized
     In_progress --> Tested: tests committed
     Tested --> In_progress: implementer starts
     In_progress --> Review: PR opened
@@ -681,9 +693,9 @@ stateDiagram-v2
   - Enters when: the test writer commits the tests with no blocking question open.
   - Leaves when: an implementer starts it.
 - **Waiting:** Stopped on the developer.
-  - Enters when: a blocking question is asked, a Guided task's plan needs approval, or the change
+  - Enters when: the task needs the developer (an answer, a pick or an action), or the change
     outgrows its plan estimate.
-  - Leaves when: the developer answers, approves or resizes; the task goes back to In progress.
+  - Leaves when: the developer replies or resizes; the task goes back to In progress.
 - **Review:** Finished, waiting for acceptance.
   - Enters when: the pull request is opened.
   - Leaves when: the developer merges it (Done), or it misses (In progress).
@@ -712,8 +724,9 @@ writes the code never writes the tests that judge it.
     pull request.
 
 The implementer writes its plan, then checks the acceptance tests against the plan and the
-criteria: that is test approval. It stops on a blocking question or a Guided task. Otherwise it
-records the approval in Evidence and implements, with the acceptance tests untouched.
+criteria: that is test approval. It stops on a blocking question. Otherwise it records the approval
+in Evidence and implements, with the acceptance tests untouched, and stops at each judgment call
+and action the task names when the work reaches it.
 
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
@@ -742,11 +755,10 @@ shows who started.
 
 One writer per branch: only the role that holds a task writes the task's branch. The developer and
 the navigator may create branches and pull requests of their own, but never write a branch another
-agent holds. They act on a task through comments on its pull request: an answer to a blocking
-question, the approval of a Guided plan, a miss and its cause, and a fix to the task file after a
-miss. The role that takes the task next records each one word for word in the task file, and sets
-the status. A second writer on a branch risks a rejected push or a silently stale copy, and blurs
-who wrote what.
+agent holds. They act on a task through comments on its pull request: the developer's reply at a
+stop, a miss and its cause, and a fix to the task file after a miss. The role that takes the task
+next records each one word for word in the task file, and sets the status. A second writer on a
+branch risks a rejected push or a silently stale copy, and blurs who wrote what.
 
 The role texts also carry guidelines for readable tests and code. The tests matter most: a reader
 opens them first to understand the code. The project's conventions in `AGENTS.md` come before
@@ -754,16 +766,42 @@ the guidelines.
 
 ### Developer tasks
 
-A Developer task has no agents. The developer starts it and does the work, and the navigator helps
-where asked. It has no acceptance tests: evidence shows each criterion. Once the navigator or the
-developer records that evidence in the task file, the task is Done. If the task changed files, its
-pull request sets Done and archives it, as for any task. Otherwise the next pull request moves its
-file to `tasks/done/`. The Definition of Done items about acceptance tests, test approval and
-stated defaults don't apply.
+A Developer task has no agents: its Test writer field is `none` and its Implementer field is
+`developer`. The developer starts it and does the work, and the navigator helps where asked. It has
+no acceptance tests: evidence shows each criterion. Once the navigator or the developer records that
+evidence in the task file, the task is Done. If the task changed files, its pull request sets Done
+and archives it, as for any task. Otherwise the next pull request moves its file to `tasks/done/`.
+The Definition of Done items about acceptance tests, test approval and stated defaults don't apply.
+
+### Stops
+
+A task pauses when it needs something only the developer can give, and resumes once it has it:
+
+- **An answer**, when a wrong guess would be costly or hard to undo: a blocking question.
+- **A pick**, when the result rests on the developer's judgment rather than a check: a judgment
+  call.
+- **An action**, when a step needs the developer's own identity, authority or presence: something
+  an agent can't or mustn't do in their place.
+
+Planning writes the judgment calls and actions it expects in the task's Questions section. Blocking
+questions are settled before the task is Ready. An agent stops at every blocking question and
+action, expected or not, and at each judgment call the task names. Any other judgment call gets a
+stated default.
+
+Every stop runs the same way. The role writes what it needs in the task file, with what makes the
+reply possible: for a pick, the options and something to see or try, such as variants, sample output
+or a small tool on the branch. It sets the Status to Waiting, commits, pushes and reports. The
+developer replies in a comment on the pull request, with a navigator session where it helps; the
+navigator takes the developer through a question or a pick with the [decision flow](#decision-flow).
+The role records the reply word for word and continues.
+
+The retro compares the stops a cycle had with those planning expected. Stops nobody expected show
+where planning can see further next time.
 
 ### Questions
 
-Questions live in the task file's Questions section, each naming its criterion and who wrote it:
+Questions live in the task file's Questions section, each naming its criterion, where it has one,
+and who wrote it:
 
 ```text
 - [blocking] C2 (test-writer): Is a blank name the same as a missing one?
@@ -776,11 +814,17 @@ Questions live in the task file's Questions section, each naming its criterion a
   - Cause: unclear task
 - C3 (implementer): The sort order isn't stated.
   - Default (implementer): Newest first.
+- [judgment] C4 (planning): Which color theme ships?
+  - Options: three themes, each applied to the signup screen on the branch.
+  - Pick (developer): The dark theme.
+- [action] (planning): Create the email provider's sandbox account.
+  - Done (developer): Created; its key is set in the CI secrets as `MAIL_API_KEY`.
 ```
 
-- Either role may write a question. Only the developer answers a blocking question, in a comment
-  on the task's pull request. The role that asked records the answer and its cause under the
-  question, word for word, then continues.
+- Either role may write a question, and planning writes the judgment calls and actions it expects.
+  Only the developer answers a blocking question, makes a pick or takes an action, and replies in a
+  comment on the task's pull request. The role that stopped records the reply, and for a blocking
+  question its cause, under the entry, word for word, then continues.
 - A blocking question stands on its own, so the developer can answer it without opening the code.
   Its context works through the inputs and the rule in plain words, with no names only the code
   defines. Its stakes say how much rides on the answer, from a test example to a published name or
@@ -815,7 +859,7 @@ code and the fixed task file; it doesn't start over.
 - Each acceptance criterion has its criterion ID.
 - Its boundary is named: a signature, endpoint, command, screen or file, or a link to the document
   that defines it, such as a contract.
-- Its autonomy is set.
+- The judgment calls and actions it expects, if any, are in its Questions section.
 - The tasks it depends on are named.
 - No blocking question is open.
 - It fits one pull request a person can review in one sitting; see [Shaping tasks](#shaping-tasks).
@@ -845,8 +889,8 @@ comment too; a decision goes in a pull request of its own. The role that takes t
 records the miss, its cause and the fix under Notes, raises the Misses field and sets the task to
 In progress. The [Questions](#questions) table gives the fix for the cause.
 
-After a miss, planning reviews the task's autonomy and size: it may lower the label, split the
-task, or make it a Developer task.
+After a miss, planning reviews the task's expected stops and size: it may name a judgment call or
+an action the task missed, split the task, or make it a Developer task.
 
 When the same kind of miss happens again, planning considers a fix beyond the task: a principle, a
 check, better tooling, or simpler tasks. It doesn't wait for the retro, which sees the misses again
@@ -860,8 +904,7 @@ looks into it and sets the cause: an unclear task, a wrong test or a wrong imple
 A wrong test found only while implementing also shows that test approval missed it.
 
 A problem found after a task is Done gets a new task. The archived task stays a record of what was
-accepted. It gains a note pointing to the new task and, if its autonomy proved too high, the
-corrected label.
+accepted. It gains a note pointing to the new task.
 
 ## Chores
 

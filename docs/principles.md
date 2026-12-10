@@ -36,9 +36,9 @@ sources it relied on.
 Work starts only on a task that meets the Definition of Ready. An agent names what is missing
 instead of starting on a task that is not clear.
 
-## Blocking questions and stated defaults
+## Stops and stated defaults
 
-An agent stops only on what the developer must decide, and keeps going on the rest without guessing
+An agent stops only where the task needs the developer, and keeps going on the rest without guessing
 in silence: every choice it makes is written down where the developer can overrule it. Both terms
 are defined in the [README](../README.md#terms).
 
