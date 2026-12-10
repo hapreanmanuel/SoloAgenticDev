@@ -7,10 +7,32 @@ Provides a structure to follow and standardized artifacts to manage the lifecycl
 ## Status
 
 Experimental. One developer has built and used the workflow on a few projects since November
-2026. It changes often, with no versions, changelog or migration notes yet. Parts of it, such as
-cycles and retros, haven't run through real use. Feedback is welcome as issues.
+2026. It isn't mature yet. Feedback is welcome as issues.
+
+## Limitations
+
+- **Changes without notice.** A project that uses the workflow may get unannounced updates, even
+  drastic changes to the process. The workflow can still change direction, as it already has
+  several times. It has no versions, changelog or migration notes, and an update takes the latest
+  commit.
+- **Optimized for one developer.** The workflow is shaped around one developer's way of working,
+  not only tested by one. Teams are out of scope, though many of its concepts apply to them.
+- **Claude Code first.** It started as a Claude Code plugin and was later broadened so that any
+  coding agent can take a task's build roles, a major change to the workflow. Shaping, planning
+  and review still run in Claude Code.
+- **Not tested across a whole lifecycle.** No project has run through every stage yet. Parts of
+  the workflow, such as cycles and retros, haven't run through real use.
+- **Little support for bugs.** Reporting, triaging and working on bugs has weak to almost no
+  support. A bug fix runs as a [chore](#chores).
+- **Broad scope.** It is ambitious: it tries to solve many problems at once and to replace tools
+  such as a task board, which may be more than a solo developer needs.
+- **Weak onboarding of existing projects.** Most of its structure comes from work on new projects,
+  and it gives little guidance for adopting a project that already has code and documents.
 
 ## Install
+
+Try the workflow on a new side project first. Using it in a project adds files there, such as task
+files, decision records and CI checks.
 
 In Claude Code, add the marketplace and install the plugin:
 
