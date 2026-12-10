@@ -2,32 +2,52 @@
 
 A workflow for one developer building software with coding agents, packaged as a Claude Code
 plugin with build roles any agent tool can take via `AGENTS.md`.
-Provides a structure to follow and standardized artifacts to manage the lifecycle of each project.
+It gives each project a structure to follow and standard files for every stage of its life.
+
+## Purpose
+
+A solo developer working with coding agents plays every role at once: product owner, analyst,
+architect and QA. Without structure, what was agreed lives in the developer's head and in whatever
+one session remembers. New sessions spend their start rebuilding the same understanding, and long
+sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
+it may produce something that looks right and hides a flaw.
+
+SoloAgenticDev aims to make working with coding agents more productive. It borrows from Scrum and
+adapts it to agentic development. An agent takes a task alone, judged by checks, and stops only
+where the task needs something the developer alone can give: an answer, a pick or an action. Each
+task names the stops it expects.
+
+## Out of scope
+
+- Teams. The workflow assumes one developer who holds every role.
+- Project management. It has no time boxes, points, velocity or reports.
+- Throwaways and prototypes. The workflow is for products with an ecosystem around the code, and
+  a developer applies it to them by choice.
+- A fixed structure above the project. A product proposes a hub, even with one project, and adapts
+  its layout.
+- A replacement for CI. It adds checks to a project's CI, it doesn't provide one.
 
 ## Status
 
 Experimental. One developer has built and used the workflow on a few projects since November
-2026. It isn't mature yet. Feedback is welcome as issues.
+2026. Feedback is welcome as issues.
 
 ## Limitations
 
 - **Changes without notice.** A project that uses the workflow may get unannounced updates, even
-  drastic changes to the process. The workflow can still change direction, as it already has
-  several times. It has no versions, changelog or migration notes, and an update takes the latest
-  commit.
-- **Optimized for one developer.** The workflow is shaped around one developer's way of working,
-  not only tested by one. Teams are out of scope, though many of its concepts apply to them.
-- **Claude Code first.** It started as a Claude Code plugin and was later broadened so that any
-  coding agent can take a task's build roles, a major change to the workflow. Shaping, planning
-  and review still run in Claude Code.
+  drastic changes to the process. There are no versions, changelog or migration notes.
+- **Shaped by one developer.** The workflow fits one developer's way of working, which may not
+  match another's.
+- **Claude Code first.** Any coding agent can take a task's build roles, but shaping, planning and
+  review run only in Claude Code.
 - **Not tested across a whole lifecycle.** No project has run through every stage yet. Parts of
   the workflow, such as cycles and retros, haven't run through real use.
-- **Little support for bugs.** Reporting, triaging and working on bugs has weak to almost no
-  support. A bug fix runs as a [chore](#chores).
-- **Broad scope.** It is ambitious: it tries to solve many problems at once and to replace tools
-  such as a task board, which may be more than a solo developer needs.
-- **Weak onboarding of existing projects.** Most of its structure comes from work on new projects,
-  and it gives little guidance for adopting a project that already has code and documents.
+- **Little support for bugs.** The workflow says little about reporting and triaging bugs. A bug
+  fix runs as a [chore](#chores).
+- **Broad scope.** The workflow tries to solve many problems at once and replaces tools such as a
+  task board. That may be more than a solo developer needs.
+- **Weak onboarding of existing projects.** Most of its structure comes from work on new projects.
+  It gives little guidance for adopting a project that already has code and documents.
 
 ## Install
 
@@ -45,35 +65,12 @@ From a shell, the same is `claude plugin marketplace add hapreanmanuel/SoloAgent
 `claude plugin install soloagenticdev@soloagenticdev`. To update, run
 `claude plugin update soloagenticdev@soloagenticdev`, or choose Update now in `/plugin`. The plugin
 has no version number, so an update takes the latest commit. See Claude Code's
-[plugin docs](https://code.claude.com/docs/en/plugins/install.md).
+[plugin docs](https://code.claude.com/docs/en/discover-plugins).
 
 Other agent tools take the build roles without the plugin. Copy
 [templates/agents.md](templates/agents.md) to the project's `AGENTS.md` and
 [templates/roles/](templates/roles/) to its `docs/roles/`, then start the tool on a task file with
 its role text.
-
-## Purpose
-
-A solo developer working with coding agents plays every role at once: product owner, analyst,
-architect and QA. Without structure, what was agreed lives in the developer's head and in whatever
-one session remembers. New sessions spend their start rebuilding the same understanding, and long
-sessions grow costly. When a task is vague, an agent working alone is more likely to fail. Worse,
-it may produce something that looks right and hides a flaw.
-
-SoloAgenticDev makes working with coding agents more productive. It borrows from Scrum and adapts it
-to agentic development. An agent takes a task alone, judged by checks, and stops only where the task
-needs something the developer alone can give: an answer, a pick or an action. Each task names the
-stops it expects.
-
-## Out of scope
-
-- Teams. The workflow assumes one developer who holds every role.
-- Project management. It has no time boxes, points, velocity or reports.
-- Throwaways and prototypes. The workflow is for products with an ecosystem around the code, and
-  a developer applies it to them by choice.
-- A fixed structure above the project. A product proposes a hub, even with one project, and adapts
-  its layout.
-- A replacement for CI. It adds checks to a project's CI, it doesn't provide one.
 
 ## Pillars
 
