@@ -11,15 +11,15 @@ the tasks not in a cycle:
 ```text
 ## Cycle 3
 
-- **Goal:** One player can launch and spin the first game on staging.
+- **Goal:** One patient can book a first appointment on staging.
 
-012-launch.md
-013-game-state.md
+012-clinic-calendar.md
+013-open-slots.md
 
 ## Not in a cycle
 
-014-spin.md
-015-game-client.md
+014-book-appointment.md
+015-booking-confirmation.md
 ```
 
 Planning changes the order of the tasks not in a cycle; a cycle start or a task added during the

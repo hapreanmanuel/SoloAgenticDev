@@ -83,9 +83,9 @@ what the decisions check can't:
 - The index row matches the entry.
 
 Before you cite a decision, read its current entry, never what you remember of it: search
-`docs/decisions.md` for its heading, such as `## PAY-004.`, and read up to the next `## `
-heading. In chat, state the rule in words with its ID as a tag: "bets are never retried
-(PAY-004)". When a decision moves to another area, search the documents, tasks and code for its
+`docs/decisions.md` for its heading, such as `## BOOK-004.`, and read up to the next `## `
+heading. In chat, state the rule in words with its ID as a tag: "a slot is never booked twice
+(BOOK-004)". When a decision moves to another area, search the documents, tasks and code for its
 old ID and update every citation in the same change. When work contradicts a decision, quote the
 decision's current text and the conflicting point side by side, say which one you would change and
 why, and ask once. Then edit both sides in the same change.

@@ -24,7 +24,7 @@ merge stays Open and names what it waits on.
 Discovery need not settle everything up front. For each topic, the navigator asks whether the
 first build would go wrong if it stays undecided. A decision best taken when the work reaches it
 stays Open, and names where it is expected to be taken, such as "when the first build reaches
-payouts". A value that needs data nobody has measured yet is Inferred, and names the measurement
+cancellations". A value that needs data nobody has measured yet is Inferred, and names the measurement
 that confirms or replaces it.
 
 Where the project keeps an architecture overview (see
