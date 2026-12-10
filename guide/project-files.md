@@ -10,9 +10,9 @@ Every project has:
   the other documents. Reader: agents of every tool, first.
 - `CLAUDE.md`: An import of `AGENTS.md`, then only what is specific to Claude. Reader: Claude.
 - `docs/decisions.md`: An index of the decisions grouped by area, one summary line each, then one
-  entry per decision from [templates/decision.md](../templates/decision.md): status, context, decision
-  drivers, options weighed against them, the chosen option and why, its consequences and the cost of
-  reversing it, and its sources. Reader: both.
+  entry per decision from [templates/decision.md](../templates/decision.md): status, context,
+  decision drivers, options weighed against them, the chosen option and why, its consequences and
+  the cost of reversing it, and its sources. Reader: both.
 
 A hub has the same documents. Its README starts with the product idea in one line, and proposes
 the sections Ambitions, Goals, Non-goals, Projects with their repositories, and Documents, from

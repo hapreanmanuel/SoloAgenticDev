@@ -22,22 +22,19 @@ each release must offer, and its handoffs pass that on to the projects.
 ## Framing
 
 Framing is the hub's only step: the Alignment pillar applied to the whole product. It decides
-which projects the product needs, what each one covers, and which project owns new work. A project
-is one codebase that would be run by a separate team or organization in the industry, and that
-makes sense on its own. Framing for a new product ends when each project has its first handoff.
+which [projects](terms.md#project) the product needs, what each one covers, and which project owns
+new work. Framing for a new product ends when each project has its first handoff.
 Framing for new work ends when each project the work touches has its handoff.
 
-Framing questions the developer the way discovery does: one topic at a time, each objective
-and out-of-scope item checked for more than one reading, one decision per entry in the hub's
-`docs/decisions.md`. Before a project's first handoff, Framing asks whether an existing product or
-service could cover that project instead: build or buy.
+Framing questions the developer the way [discovery](discovery.md) does, and records its decisions in
+the hub's `docs/decisions.md`. Before a project's first handoff, Framing asks whether an existing
+product or service could cover that project instead: build or buy.
 
 ## Handoffs
 
-A handoff passes work from the hub to a project. It is an issue on the project's repository,
-labeled `handoff`, with its body written from [templates/handoff.md](../templates/handoff.md). The
-developer creates the project's repository, and the first handoff is its first issue. A later
-handoff carries a feature or rule agreed in the hub.
+A [handoff](terms.md#handoff) is labeled `handoff`, and its body is written from
+[templates/handoff.md](../templates/handoff.md). The developer creates the project's repository, and
+the first handoff is its first issue. A later handoff carries a feature or rule agreed in the hub.
 
 Nobody edits a handoff's body after it is opened. Questions about it are comments on the issue,
 and the hub answers there. An answer that changes what the hub asks for is a new handoff.
@@ -55,8 +52,8 @@ that updates the documents closes it. The issues stay as the record of what the 
 3. **Who and what, never how.** The hub decides which project owns a need and what it must do. The
    project's discovery decides how. When a topic is agreed for one project, or needs detail inside
    one project, the navigator says so and proposes a handoff.
-4. **Spikes are throwaway.** The hub can write a spike. It stays in the hub until it has given its
-   value. The navigator then records the lesson and proposes deleting it.
+4. **Spikes stay in the hub.** The hub can write a [spike](terms.md#spike). Once it has given its
+   value, the navigator records the lesson and proposes deleting it.
 
 ## Between hub and projects
 

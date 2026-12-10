@@ -14,10 +14,10 @@ writes the code never writes the tests that judge it.
   - Produces: a plan, the approval of the tests, code that passes them, its own unit tests, and the
     pull request.
 
-The implementer writes its plan, then checks the acceptance tests against the plan and the
-criteria: that is test approval. It stops on a blocking question. Otherwise it records the approval
-in Evidence and implements, with the acceptance tests untouched, and stops at each judgment call
-and action the task names when the work reaches it.
+The implementer writes its plan, then makes its [test approval](terms.md#test-approval). It stops on
+a blocking question. Otherwise it records the approval in Evidence and implements, with the
+acceptance tests untouched, and stops at each judgment call and action the task names when the work
+reaches it.
 
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
@@ -57,26 +57,32 @@ the guidelines.
 
 ## Stops
 
-A task pauses when it needs something only the developer can give, and resumes once it has it:
+A task pauses at a [stop](terms.md#stop) and resumes once it has what it needs:
 
-- **An answer**, when a wrong guess would be costly or hard to undo: a blocking question.
-- **A pick**, when the result rests on the developer's judgment rather than a check: a judgment
-  call.
+- **An answer**, when a wrong guess would be costly or hard to undo: a
+  [blocking question](terms.md#blocking-question).
+- **A pick**, when the result rests on the developer's judgment rather than a check: a
+  [judgment call](terms.md#judgment-call).
 - **An action**, when a step needs the developer's own identity, authority or presence: something
   an agent can't or mustn't do in their place.
 
-Planning writes the judgment calls and actions it expects in the task's Questions section. Blocking
-questions are settled before the task is Ready. An agent stops at every blocking question and
-action, expected or not, and at each judgment call the task names. The implementer writes any other
-judgment call it meets as a `[judgment]` entry with a stated default, so the developer sees it at PR
-review and the retro counts it.
+A task also stops when the change grows past twice its [plan estimate](terms.md#plan-estimate). It
+goes to Waiting, so the developer can split it or accept the new size.
+
+Planning settles a judgment call that can be decided before the build as a criterion. It writes the
+judgment calls and actions it still expects in the task's Questions section. Blocking questions are
+settled before the task is Ready. An agent stops at every blocking question and action, expected or
+not, and at each judgment call the task names. The implementer writes any other judgment call it
+meets as a `[judgment]` entry with a [stated default](terms.md#stated-default), so the developer
+sees it at PR review and the retro counts it.
 
 Every stop runs the same way. The role writes what it needs in the task file, with what makes the
 reply possible: for a pick, the options and something to see or try, such as variants, sample output
 or a small tool on the branch. It sets the Status to Waiting, commits, pushes and reports. The
 developer replies in a comment on the pull request, with a navigator session where it helps; the
-navigator takes the developer through a question or a pick with the [decision flow](decision-records.md#decision-flow).
-The role records the reply word for word and continues.
+navigator takes the developer through a question or a pick with the
+[decision flow](decision-records.md#decision-flow). The role records the reply word for word and
+continues.
 
 An entry planning wrote is expected; an entry a role wrote is unforeseen. The retro counts judgment
 calls and actions both ways, and blocking questions in their own row. Unforeseen entries show where

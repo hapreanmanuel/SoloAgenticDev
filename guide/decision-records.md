@@ -48,7 +48,8 @@ never reached, such as a build tool or a test stack. It is recorded in the pull 
 that found it, with the same entry rules and the agreed points confirmed first. Discovery stays the
 step for topics that need exploring.
 
-The decisions check in CI enforces the rules a script can check; see [Files](project-files.md#files).
+The decisions check in CI enforces the rules a script can check; see
+[IDs and anchors](#ids-and-anchors).
 
 ## IDs and anchors
 
@@ -67,5 +68,6 @@ The decisions check in CI enforces the rules a script can check; see [Files](pro
 - A decision folded into another becomes a stub: its title, Date, `Replaced by` the other's ID, and
   a Summary saying what moved. A decision that no longer applies becomes a stub with the status
   Dropped and a Summary saying why.
-- The decisions check, from [templates/decisions-check.yml](../templates/decisions-check.yml), fails a
-  pull request that breaks these ID rules or the decision rules in [Writing a decision](#writing-a-decision).
+- The decisions check, from [templates/decisions-check.yml](../templates/decisions-check.yml), fails
+  a pull request that breaks these ID rules or the decision rules in
+  [Writing a decision](#writing-a-decision).

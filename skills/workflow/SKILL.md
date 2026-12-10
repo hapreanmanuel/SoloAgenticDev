@@ -122,8 +122,7 @@ says.
 
 For a Developer task, whose Test writer field is `none` and Implementer field is `developer`, follow
 the guide's Developer tasks section. For each other task, run the role its status calls for: the
-test writer for a Ready task, the implementer for a Tested one. Ignore an `Autonomy` field in older
-task files; it no longer applies.
+test writer for a Ready task, the implementer for a Tested one.
 
 When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
 what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with

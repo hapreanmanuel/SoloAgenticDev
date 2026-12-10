@@ -27,10 +27,10 @@ stays Open, and names where it is expected to be taken, such as "when the first 
 payouts". A value that needs data nobody has measured yet is Inferred, and names the measurement
 that confirms or replaces it.
 
-Where the project keeps an architecture overview (see [Project documents](project-files.md#project-documents)),
-the pull request of each round of discovery updates it. The developer reviews the overview and
-the decisions it cites, as a solution architect would. This adds to the reviewer pass after each
-topic.
+Where the project keeps an architecture overview (see
+[Project documents](project-files.md#project-documents)), the pull request of each round of
+discovery updates it. The developer reviews the overview and the decisions it cites, as a solution
+architect would. This adds to the reviewer pass after each topic.
 
 Each decision runs through the [decision flow](decision-records.md#decision-flow).
 
