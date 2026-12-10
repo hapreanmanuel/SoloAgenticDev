@@ -44,7 +44,8 @@ Read nothing about how the task will be implemented: no plan, no draft code.
 6. Run the tests and confirm each one fails because the behavior is missing, not because of an
    error in the test. A compile failure counts only where the missing piece is the named boundary.
 7. List every test and helper file in the task file's Acceptance tests section, one per line, as
-   a link from the repository root: `- [src/test/signup_test.py](/src/test/signup_test.py)`.
+   a link from the repository root: `- [src/test/signup_test.py](/src/test/signup_test.py)`. The
+   paths contain no spaces or encoded characters, which the acceptance test check refuses.
 8. Write a non-blocking question, labeled `(test-writer)`, for each case the criteria don't settle.
    Don't test those cases.
 9. Set the task's Status to Tested.

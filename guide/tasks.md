@@ -1,8 +1,8 @@
 # Tasks
 
-Each task is one file in `tasks/`, archived to `tasks/done/` once Done (see [Files](project-files.md#files)). The
-number in its name is its identity, never its place in the order. Template:
-[templates/task.md](../templates/task.md).
+Each task is one file in `tasks/`, archived to `tasks/done/` once Done (see
+[Files](project-files.md#files)). The number in its name is its identity, never its place in the
+order. Template: [templates/task.md](../templates/task.md).
 
 `tasks/order.md` holds the order: every numbered task not yet Done, one file name per line, in the
 order the developer wants them built. The current cycle's section comes first, with its goal, then
@@ -26,12 +26,11 @@ Planning changes the order of the tasks not in a cycle; a cycle start or a task 
 cycle changes the cycle's section. The next task is the first one in the cycle's section whose
 dependencies are Done. The pull request that makes a task Done removes it from the list.
 
-A task file reads as a page on GitHub. It starts with its title, then its fields as a list, such
-as `- **Status:** Ready`, then its goal. It has no front matter, which GitHub shows as one wide
-table. Links start with `/`, so they resolve from the repository root and survive the move to
-`tasks/done/`. Criteria link the decisions they cite, Depends on links the task files, and Feature
-links its part of the project documents. One search over `tasks/done/` for `- **Feature:**` lists
-what has been built, by feature.
+A task file follows the [Writing](writing.md) rules for a document people read. It starts with its
+title, then its fields as a list, such as `- **Status:** Ready`, then its goal. Links start with
+`/`, so they resolve from the repository root and survive the move to `tasks/done/`. Criteria link
+the decisions they cite, Depends on links the task files, and Feature links its part of the project
+documents. One search over `tasks/done/` for `- **Feature:**` lists what has been built, by feature.
 
 ## Shaping tasks
 
@@ -158,9 +157,8 @@ The Definition of Done items about acceptance tests, test approval and stated de
 
 ## Chores
 
-A chore is a change that adds no behavior at a boundary. Examples are a typo, a dependency bump, a
-refactor, or a bug fix where the documents or existing checks already say what is right. A chore
-has no task file and no build roles:
+Examples of a [chore](terms.md#chore) are a typo, a dependency bump, a refactor, or a bug fix
+where the documents or existing checks already say what is right. A chore skips the build roles:
 
 1. The navigator makes the change on its own branch.
 2. A bug fix adds a regression test that fails before the fix.

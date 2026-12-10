@@ -1,9 +1,9 @@
 # Cycles
 
-A cycle is a group of Ready tasks that should go in together, built toward one goal and ended by a
-retro. The retro brings hindsight while the work is fresh, and lessons reach the next cycle instead
-of piling up. Planning can therefore think far ahead: it writes the tasks, and each cycle takes the
-ones that go in next. A cycle can take every Ready task.
+A [cycle](terms.md#cycle) groups the Ready tasks that should go in together. The retro brings
+hindsight while the work is fresh, and lessons reach the next cycle instead of piling up. Planning
+can therefore think far ahead: it writes the tasks, and each cycle takes the ones that go in next. A
+cycle can take every Ready task.
 
 ## Cycle start
 
@@ -12,8 +12,8 @@ sentence saying what is true once the cycle's tasks are Done. It is free text: c
 are independent, and the go-live plan alone says what a release holds.
 
 The pick is a `## Cycle N` section at the top of `tasks/order.md`, with N counted from 1 in each
-project. See [Tasks](tasks.md). One cycle runs at a time. Agents start a build role only on a task in
-the current cycle. A task that arrives during a cycle joins it or waits for a later cycle; the
+project. See [Tasks](tasks.md). One cycle runs at a time. Agents start a build role only on a task
+in the current cycle. A task that arrives during a cycle joins it or waits for a later cycle; the
 developer chooses. A task that joins gets a line under Notes, `Added during cycle N`.
 
 ## Cycle end
