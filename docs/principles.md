@@ -84,6 +84,7 @@ Feedback on the workflow itself is the exception: see the next principle.
 The workflow exists to make development easier. The core holds only its essence and leaves room to
 extend it. Every rule is a hypothesis until use proves it. Projects that use the workflow report
 what helped, what got in the way and what was missing. An agent names such a finding when it sees
-one and records it where the developer collects them. The session that records a finding changes
-nothing else. The developer works on findings later, in a session on the workflow. A rule that
-hinders more than it helps changes or goes, except one guarding an action that can't be undone.
+one and, once the developer agrees, posts it as an issue on the workflow's repository. The session
+that posts a finding changes nothing else. The developer works on findings later, in a session on
+the workflow. A rule that hinders more than it helps changes or goes, except one guarding an action
+that can't be undone.

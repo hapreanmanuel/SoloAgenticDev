@@ -34,7 +34,8 @@
 ## Actions
 
 <!-- Every action names its home: a change in this pull request (AGENTS.md, a check, a decision,
-     a task), or a note for the hub or for the workflow through the developer. -->
+     a task), a note for the hub through the developer, or a finding on the workflow's
+     repository. -->
 
 | Action | Home |
 |---|---|
