@@ -35,9 +35,9 @@ labeled `handoff` or `question`, with `gh issue list`. Then:
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the guide's Chores section | `tasks.md` |
 | Draft tasks, or decided work not yet split into tasks | Planning | `tasks.md`, `decision-records.md` |
 | The `## Cycle N` section in `tasks/order.md` lists no task, or the developer closes the cycle | Retro | `cycles.md` |
-| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` | `build.md`, `tasks.md` |
+| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` | `build.md`, `tasks.md`; `decision-records.md` at a blocking question or judgment call |
 | Ready tasks and no current cycle | Cycle start | `cycles.md` |
-| Tasks in Waiting or Review | Tell the developer what waits on them | `build.md` |
+| Tasks in Waiting or Review | Tell the developer what waits on them | `build.md`; `decision-records.md` at a blocking question or judgment call |
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
 step, name the gap and propose the missing step instead of skipping it silently.
