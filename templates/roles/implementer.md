@@ -16,7 +16,9 @@ project documents the task needs.
 ## Start
 
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
-   worktree or clone of your own.
+   worktree or clone of your own. If you continue a task and your checkout is gone, make a new one
+   from the task's branch. Name the checkout's path in every report: whoever started you removes
+   it once you have pushed.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
    the main branch lists the task in the current cycle's section. If it doesn't, stop and report.
    Read it on the main branch: the task's own branch removes the task from it once the pull

@@ -173,7 +173,9 @@ In the standard mode, for each role, read the task's Test writer or Implementer 
   and the task's feature branch. Continue when the task's status changes.
 
 Read what each role reports on the pull request: a stop, or the pull request ready for review. Check
-that the task's status matches: Tested, Waiting or Review. Take the developer through a blocking
+that the task's status matches: Tested, Waiting or Review. Then remove the role's worktree, as the
+guide's Build roles section says: check with `git -C <path> status` and `git -C <path> log @{u}..`
+that it holds nothing unpushed, then `git worktree remove <path>`, never with `--force`. Take the developer through a blocking
 question or a judgment call with the guide's decision flow.
 
 Fetch before you read task states or bring questions to the developer: another tool may have pushed
