@@ -47,6 +47,15 @@ branch and pull request until it is Done: the implementer continues on it and ma
 review. The claim is the assignment: the role that claims a task writes its name on the task's
 branch.
 
+Where the tool supports subagents, the navigator starts each role as a subagent named for the
+task, the role and the tool: `NNN-test-writer-<tool>`, `NNN-implementer-<tool>`, or
+`NNN-builder-<tool>` for one agent in the lightweight mode, such as `015-test-writer-codex`. The
+role's claim comment gives the name. When a task comes back to a role, with the developer's reply
+at a stop, a test found wrong or a miss, the navigator sends it to the agent that did the work, while
+that agent is still there: it knows why it made its choices, and saves a start. Otherwise a fresh
+agent takes the role under the same name. Each role leaves the task file and the branch so that a
+fresh agent can continue from them alone.
+
 One writer per branch: only the role that holds a task writes the task's branch. The developer and
 the navigator may create branches and pull requests of their own, but never write a branch another
 agent holds. They act on a task through comments on its pull request: the developer's reply at a

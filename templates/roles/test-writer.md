@@ -25,10 +25,12 @@ Read nothing about how the task will be implemented: no plan, no draft code.
    field to In progress and write your tool's name in the Test writer field, such as `claude` or
    `codex`, from the names `AGENTS.md` lists. Commit, push the branch and open a draft pull
    request titled with the task number and title. A rejected push means another agent claimed it
-   first: stop and report.
+   first: stop and report. Comment on the pull request that you take the test writer role, with
+   the name you were started under, if any.
 4. If the task already has a pull request, work on its branch. Comment on the pull request that
-   you take the test writer role, then read its comments again. If a newer comment takes the same
-   role, another session holds it: stop and report.
+   you take the test writer role, with the name you were started under, if any, then read its
+   comments again. If a newer comment takes the same role, another session holds it: stop and
+   report.
 
 ## Steps
 
