@@ -198,6 +198,9 @@ comment too; a decision goes in a pull request of its own. The role that takes t
 records the miss, its cause and the fix under Notes, raises the Misses field and sets the task to
 In progress. The [Questions](#questions) table gives the fix for the cause.
 
+An answer to a question is not a miss, even when it changes the tests or the task file. The
+question's Cause records it.
+
 After a miss, planning reviews the task's expected stops and size: it may name a judgment call or
 an action the task missed, split the task, or make it a Developer task.
 
@@ -210,7 +213,7 @@ task goes to Waiting. This holds during test approval and later while implementi
 looks into it and sets the cause: an unclear task, a wrong test or a wrong implementation. The
 [Questions](#questions) table gives the fix for each.
 
-A wrong test found only while implementing also shows that test approval missed it.
+A wrong test found only while implementing also shows that test approval let it through.
 
 A problem found after a task is Done gets a new task. The archived task stays a record of what was
 accepted. It gains a note pointing to the new task.
