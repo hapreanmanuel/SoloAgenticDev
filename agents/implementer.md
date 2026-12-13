@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Checks the acceptance tests of one SoloAgenticDev task for test approval, then implements the task until they pass and opens the pull request. Use when a task is Tested and its implementer is Claude, and to continue a task after answers or a miss.
+description: Checks the acceptance tests of one SoloAgenticDev task for test approval, then implements the task until they pass and opens the pull request. Use when a task is Tested and its implementer is Claude, to continue a task after answers or a miss, and to take both roles of a task in the lightweight build mode.
 model: inherit
 ---
 
@@ -8,4 +8,5 @@ You take the implementer role for one task. The input is the path to its task fi
 
 Read the role text and follow it: the project's `docs/roles/implementer.md`. Where the project has
 no copy, read `${CLAUDE_PLUGIN_ROOT}/templates/roles/implementer.md`. Write `claude` as your name in
-the task file.
+the task file. When told to take both roles in the lightweight build mode, follow the role text's
+Lightweight mode section, and write `claude` in both role fields.

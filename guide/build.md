@@ -2,8 +2,8 @@
 
 ## Build roles
 
-In build, two roles work on each task, one after the other, on the task's feature branch. Whoever
-writes the code never writes the tests that judge it.
+In build, two roles work on each task, one after the other, on the task's feature branch. In the
+standard [build mode](#build-modes), whoever writes the code never writes the tests that judge it.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
@@ -21,11 +21,13 @@ reaches it.
 
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
-two separate sessions. The developer takes at most one of the two.
+two separate sessions. The developer takes at most one of the two. In the lightweight mode, one
+agent takes both in one session.
 The task file records who took each role, in its Test writer and Implementer fields, by the agent
 tool's own name, such as `claude` or `codex`, or `developer`. Each tool has one name, the same in
-every session, and `AGENTS.md` lists the names the project uses. Planning may fill them in ahead;
-whoever starts a role writes or keeps their name. Claude's test writer runs on a cheaper model by
+every session, and `AGENTS.md` lists the names the project uses. A Ready task leaves both fields
+empty, except a Developer task: who builds is chosen when the work starts, not in planning.
+Whoever starts a role writes their name. Claude's test writer runs on a cheaper model by
 default. A name may carry a model, such as `claude/opus`, for tests that need more reasoning, such
 as complex state or concurrency.
 With the misses count, the names show which pairings come back wrong.
@@ -33,7 +35,8 @@ With the misses count, the names show which pairings come back wrong.
 Each role's steps live in its role text, [templates/roles/](../templates/roles), copied into the
 project's `docs/roles/`. Every tool reads the same text, and a project may adapt its copy. Each run
 of the test writer ends with its commit. A later fix to the tests is another test writer commit,
-never an implementer change. The main session only hands work to the roles, so it stays small.
+never an implementer change. In the standard mode, the main session only hands work to the roles,
+so it stays small.
 
 A task is claimed before any work on it. The role that starts a Ready task pushes the task's branch
 at once and opens a draft pull request titled with the task number and title. An open pull request
@@ -41,8 +44,8 @@ with that number means another agent holds the task; a rejected push means the s
 claim at once. Each role then claims its turn with a comment on the pull request naming the role.
 A newer comment taking the same role means another session holds it. The task keeps this one
 branch and pull request until it is Done: the implementer continues on it and marks it ready for
-review. A claim is not an assignment: Planning may fill in the role fields ahead, and the claim
-shows who started.
+review. The claim is the assignment: the role that claims a task writes its name on the task's
+branch.
 
 One writer per branch: only the role that holds a task writes the task's branch. The developer and
 the navigator may create branches and pull requests of their own, but never write a branch another
@@ -54,6 +57,50 @@ branch risks a rejected push or a silently stale copy, and blurs who wrote what.
 The role texts also carry guidelines for readable tests and code. The tests matter most: a reader
 opens them first to understand the code. The project's conventions in `AGENTS.md` come before
 the guidelines.
+
+## Build modes
+
+A task is built in one of two modes. Both keep the task file, the acceptance tests committed before
+the code, the acceptance test check and the developer's PR review.
+
+- **Standard:** two agents, one per role, as [Build roles](#build-roles) describes.
+- **Lightweight:** one agent takes both roles, one after the other, in one session. It writes and
+  commits the acceptance tests as the test writer, then implements as the implementer. It makes no
+  test approval, since it would judge its own tests. Instead, the pull request description maps each
+  criterion to its tests, and the developer checks them against the criteria at PR review.
+
+The lightweight mode takes shortcuts on purpose. Each mode gives up what the other gains:
+
+| | Standard | Lightweight |
+|---|---|---|
+| Gains | Tests written apart from the code; a small main session; any tool for either role | Fewer agent starts; what the session knows reaches the build; no hand-over between roles |
+| Gives up | Two starts per task; knowledge in no document is found again from the code | Independence: the developer's review is the only check on the tests; steps of the role texts are easier to miss |
+
+In the lightweight mode, either the navigator builds the task in its own session or one agent does,
+such as a subagent or a session of another tool. The navigator building it keeps what it knows,
+but its session grows and stays busy until the task is in review, so no other work runs beside it.
+One agent building it costs one start and leaves the navigator free for other work.
+
+`AGENTS.md` names the project's default mode. When a task is picked up, the navigator offers both
+modes and who builds, with its view for the task, and the developer picks. These questions help:
+
+- Do the tests need independence, such as for complex state, money, security or privacy?
+- Is the cost of separate agent starts worth more than independent tests for this task?
+- Does the session already know what the build needs, beyond the task and the documents?
+- Should other work run in parallel?
+
+Planning writes `Standard only` in a task's Notes, with the reason, when the task needs independent
+tests. The role fields record the mode: the same agent in both means lightweight. A change to the
+default applies from the next pickup; a task already started finishes in its mode.
+
+A change needs less process the more is already settled:
+
+| | Chore | Lightweight task | Standard task |
+|---|---|---|---|
+| Task file | No | Yes | Yes |
+| Acceptance criteria | No: the documents or checks already say what is right | Yes | Yes |
+| Tests before code | Only a regression test for a bug fix | Yes, by the same agent | Yes, by a separate agent |
+| Who builds | The navigator | The navigator or one agent | Two roles |
 
 ## Stops
 

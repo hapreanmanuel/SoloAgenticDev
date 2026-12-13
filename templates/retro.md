@@ -18,6 +18,7 @@
 | Blocking questions (test writer / implementer) | |
 | Question causes | |
 | Judgment calls and actions (expected / unforeseen) | |
+| Tasks by build mode (standard / lightweight) | |
 
 ## What worked
 
@@ -29,7 +30,9 @@
 
 ## Lessons
 
-<!-- What to do differently, each stated so it applies beyond this cycle. -->
+<!-- What to do differently, each stated so it applies beyond this cycle. Include whether the
+     tasks were split right: tasks that could have been one, and a task that should have been
+     several. -->
 
 ## Actions
 

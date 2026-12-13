@@ -42,6 +42,7 @@ these rows, named as written, so every project's retros can be compared:
 - Blocking questions (test writer / implementer)
 - Question causes
 - Judgment calls and actions (expected / unforeseen)
+- Tasks by build mode (standard / lightweight)
 
 A project may add rows, never rename or remove these.
 

@@ -8,7 +8,8 @@
 - <a id="project-navigator"></a>**Project Navigator:** One per project repository, so a product can
   have several. Runs discovery, planning and chores, and asks the hub through `question` issues or a
   note for the developer. It starts the build roles and reads what they report on the pull request
-  (stops and the pull request itself); it takes no build role itself.
+  (stops and the pull request itself). It takes both build roles itself only in the lightweight
+  [build mode](#build-mode).
 - <a id="product"></a>**Product:** What the developer builds and offers, made of one or more
   projects.
 - <a id="hub"></a>**Hub:** The developer's home for a product: everything outside its projects'
@@ -34,6 +35,9 @@
   file. See [Chores](tasks.md#chores).
 - <a id="cycle"></a>**Cycle:** A group of Ready tasks built together toward one goal, ended by a
   retro. See [Cycles](cycles.md).
+- <a id="build-mode"></a>**Build mode:** How a task's build roles are taken. Standard: a separate
+  agent for each role. Lightweight: one agent takes both, tests first. See
+  [Build modes](build.md#build-modes).
 - <a id="boundary"></a>**Boundary:** Where a task's behavior is seen from outside: a signature, an
   endpoint, a command, a screen or a file. The task names it before any test is written.
 - <a id="acceptance-criteria"></a>**Acceptance criteria:** Checkable statements that prove a task

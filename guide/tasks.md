@@ -58,6 +58,8 @@ These are guidelines for planning. The project adapts them, and none is checked.
 - **A size one person can review in one sitting.** The default is about 400 changed lines of
   production code, plus its tests; the project sets its own limit in `AGENTS.md`. More than about
   five acceptance criteria, more than one boundary, or a goal that needs "and" suggest a split.
+  Planning may keep a task that crosses boundaries as one when it still fits one review, and says
+  why in the task's Notes. The retro asks whether each split was right.
 
 ## Statuses
 
@@ -145,7 +147,9 @@ The Definition of Done items about acceptance tests, test approval and stated de
 - The acceptance tests were committed before the code. After that, only test writer commits,
   named `Acceptance tests for task NNN`, changed them. The acceptance test check in CI enforces
   this naming.
-- The implementer approved the acceptance tests before writing code, recorded in Evidence.
+- The implementer approved the acceptance tests before writing code, recorded in Evidence. In the
+  lightweight [build mode](build.md#build-modes), the pull request maps each criterion to its tests
+  instead.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.

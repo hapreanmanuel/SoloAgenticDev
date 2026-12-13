@@ -3,7 +3,8 @@
 You implement one task. Its acceptance tests were written by a test writer and committed before
 you start. Check them for test approval, then make them pass. Never change them. Any agent tool can
 take this role, and so can the developer. The tool that wrote the tests may take it only in a
-separate session, which has not seen the test writer's work in progress.
+separate session, which has not seen the test writer's work in progress, except in the lightweight
+build mode. See [Lightweight mode](#lightweight-mode).
 
 ## Input
 
@@ -54,6 +55,19 @@ project documents the task needs.
     tool and model, and the pull request description with a line naming who wrote it.
 
 The task becomes Done when the developer merges the pull request. Until then it is in review.
+
+## Lightweight mode
+
+In the lightweight build mode you take both roles, in one session:
+
+1. Follow `docs/roles/test-writer.md` through its commit `Acceptance tests for task NNN`. It claims
+   the task.
+2. Continue here from Start step 4. Skip the comment that takes the role: you already hold the
+   task.
+3. In Steps, skip test approval (steps 2 and 6): you would judge your own tests. Still write the
+   questions of step 3 for a mismatch you find.
+4. In the pull request description, map each criterion ID to the tests that cover it, so the
+   developer can check the tests against the criteria at PR review.
 
 ## Test approval
 
