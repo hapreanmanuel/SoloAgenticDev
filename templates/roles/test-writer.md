@@ -7,8 +7,8 @@ makes them pass without changing them. Any agent tool can take this role, and so
 
 ## Input
 
-The path to a task file: in `tasks/`, or in `tasks/done/` on the task's branch when a miss sent
-the task back. Read the task file, the project's `AGENTS.md` and the documents the task links to.
+The path to a task file: in `tasks/` for a new task or after the developer answered questions about
+the tests, or in `tasks/done/` on the task's branch when a miss sent the task back. Read the task file, the project's `AGENTS.md` and the documents the task links to.
 Read nothing about how the task will be implemented: no plan, no draft code.
 
 ## Start
@@ -55,11 +55,17 @@ Read nothing about how the task will be implemented: no plan, no draft code.
     its tool and model. Push the branch, and comment on the pull request that the task is
     Tested.
 
-If the task already has acceptance tests, a test or criterion was found wrong. Read the developer's
-answer, or the miss with its cause and any fix to the task file, in the pull request's comments.
-Record each word for word in the task file: an answer under its question, a miss under Notes. For
-a miss, raise the Misses field and apply the fix to the task file. Change only what they require,
-set the Status to Tested, then commit, push and comment the same way.
+If the task already has acceptance tests, a test or criterion was found wrong. Read the pull
+request's comments. You come back for one of two reasons:
+
+- An answer to a question about the tests. Record it word for word under its question in the task
+  file.
+- A miss: the developer sent the pull request back at PR review. Record the miss, its cause and
+  any fix to the task file word for word under Notes, raise the Misses field and apply the fix to
+  the task file.
+
+An answer never raises the Misses field, even when it changes the tests. Change only what the
+answer or the miss requires, set the Status to Tested, then commit, push and comment the same way.
 
 ## Stop and report instead of guessing
 

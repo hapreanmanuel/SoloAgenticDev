@@ -82,11 +82,17 @@ Approve the tests only when all of these hold:
 
 ## Continuing a task
 
-If the task file already has a plan and an approval, the work is continuing: after the developer's
-reply at a stop, or a miss at review. Read the pull request's comments. Record each reply word for
-word under its entry in the Questions section, and a miss with its cause and any fix to the task
-file under Notes. For a miss, raise the Misses field and apply the fix to the task file. Then
-continue from the current code. Don't start over. Update the plan where the fix changes it. Push to
+If the task file already has a plan and an approval, the work is continuing. Read the pull
+request's comments. You come back for one of two reasons:
+
+- The developer's reply at a stop. Record each reply word for word under its entry in the
+  Questions section.
+- A miss: the developer sent the pull request back at PR review. Record the miss, its cause and
+  any fix to the task file word for word under Notes, raise the Misses field and apply the fix to
+  the task file.
+
+A reply at a stop never raises the Misses field, even when it changes the tests. Then continue from
+the current code. Don't start over. Update the plan where the fix changes it. Push to
 the existing pull request instead of opening a new one.
 
 ## Stop and report instead of continuing
