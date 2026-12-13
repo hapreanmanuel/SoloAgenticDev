@@ -133,7 +133,7 @@ flowchart BT
 
     hub == "handoff issue" ==> project
     project -. "question, on the<br/>project's tracker" .-> hub
-    project -. "product question,<br/>through the developer" .-> hub
+    project -. "intake issue, on the<br/>hub's tracker" .-> hub
 ```
 
 - **Framing**
@@ -182,7 +182,7 @@ Besides discovery, planning and cycles in order, the loop has five paths:
   alone. The project asks it on its own issue tracker, and the hub answers there. See
   [Between hub and projects](guide/hub.md#between-hub-and-projects).
 - A **product question** challenges the project's scope or its existence, such as whether an
-  existing product could replace it. It is hub work, and it reaches the hub through the developer.
+  existing product could replace it. It is hub work, and it reaches the hub as an intake issue.
   See [Between hub and projects](guide/hub.md#between-hub-and-projects).
 
 The project documents hold what is true; archived tasks hold what was done.
@@ -194,7 +194,7 @@ The project documents hold what is true; archived tasks hold what was done.
 - [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores.
 - [Build](guide/build.md): build roles, claiming, stops, questions and misses.
 - [Cycles](guide/cycles.md): cycle start, cycle end and the retro.
-- [Hub](guide/hub.md): the hub, Framing and handoffs.
+- [Hub](guide/hub.md): the hub, Framing, handoffs and intake.
 - [Project files](guide/project-files.md): the documents every project has, and the file rules.
 - [Writing](guide/writing.md): the writing rules for task files and project documents.
 - [Terms](guide/terms.md): the glossary.

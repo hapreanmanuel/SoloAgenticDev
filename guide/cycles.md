@@ -49,8 +49,8 @@ A project may add rows, never rename or remove these.
 Every action names its home. An action for the project is a change in the same pull request, such
 as a rule in `AGENTS.md`, a check, a fixed decision or a task. The pull request also removes the
 `## Cycle N` section from `tasks/order.md`. A carried-over task moves to the top of the tasks not in
-a cycle, and the next cycle includes it. An action for the hub leaves as a note through the
-developer. An action for the workflow becomes a finding on the workflow's repository, posted once
+a cycle, and the next cycle includes it. An action for the hub becomes an intake issue on the
+hub's repository. An action for the workflow becomes a finding on the workflow's repository, posted once
 the developer agrees. No retro file stays in the project and the hub keeps no copy: the merged
 pull request is the record.
 
