@@ -57,6 +57,10 @@ be another tool, or the same tool in a separate session on a cheaper model, so t
 costs little. The implementer approves the tests before it writes code and never changes them; a
 test it disagrees with goes to the developer.
 
+The lightweight build mode is the one exception: one agent writes the tests, then the code, to save
+agent starts. The tests still come first, and the developer's PR review is the only check that they
+test what was asked. See [Build modes](../guide/build.md#build-modes).
+
 ## Fix the source, then continue
 
 When work comes back wrong, the fix goes where the cause is: the task, the documents, or a new

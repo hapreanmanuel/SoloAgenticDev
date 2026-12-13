@@ -158,8 +158,8 @@ flowchart BT
   - Ends when: the developer merges the pull request that adds the cycle to `tasks/order.md`.
 - **Build**
   - Pillar: Verification.
-  - Who: per task, a test writer agent then an implementer agent; the developer does the PR review
-    and merges.
+  - Who: per task, a test writer agent then an implementer agent, or one agent in both roles in the
+    lightweight build mode; the developer does the PR review and merges.
   - Resolves: Definition of Done.
   - Ends when: every task in the cycle is Done, or carried over to the next cycle.
 - **Retro**

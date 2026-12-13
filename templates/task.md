@@ -5,8 +5,9 @@
      Feature: a link to the feature's part of the project documents
      Depends on: links to the task files, or none
      Test writer: the tool that wrote the tests, by its own name (claude, codex), or developer;
-       may name a model, such as claude/opus; none for a Developer task
-     Implementer: who wrote the code; the same tool as the test writer only in a separate session
+       may name a model, such as claude/opus; none for a Developer task; empty until picked up
+     Implementer: who wrote the code; the same tool as the test writer only in a separate session,
+       or in the same session in the lightweight build mode; empty until picked up
      Misses: raised each time PR review sends the task back
      Links start with / so they resolve from the repository root, also after the move to
      tasks/done/. -->

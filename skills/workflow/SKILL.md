@@ -145,7 +145,15 @@ When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/role
 copy differs from its template, show the developer the difference and ask whether to update it: the
 project may have adapted it on purpose.
 
-For each role, read the task's Test writer or Implementer field:
+When a Ready task is picked up, offer the developer both build modes and who builds, with your
+view for this task, as the guide's Build modes section says. Respect `Standard only` in the task's
+Notes. The project's default in `AGENTS.md` is the option you offer first.
+
+In the lightweight mode, either build the task yourself in this session, following the
+implementer's role text and its Lightweight mode section, or run that role in one separate subagent
+or session with the task file path and the instruction to take both roles.
+
+In the standard mode, for each role, read the task's Test writer or Implementer field:
 
 - Empty or the active tool's own name (such as `claude`, `codex`, or `antigravity`): run the
   test-writer or implementer role with the task file path in a separate subagent or fresh session
@@ -173,4 +181,4 @@ developer first. Post the miss, its cause and any fix to the task file as a comm
 request; a missing decision goes in a pull request of its own. Then resume the role the Questions
 section names for that cause, on the same branch and pull request. That role records the miss.
 
-Do the task's work only through the roles, so the main session stays small.
+In the standard mode, do the task's work only through the roles, so the main session stays small.
