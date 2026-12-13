@@ -157,14 +157,17 @@ Notes. The project's default in `AGENTS.md` is the option you offer first.
 
 In the lightweight mode, either build the task yourself in this session, following the
 implementer's role text and its Lightweight mode section, or run that role in one separate subagent
-or session with the task file path and the instruction to take both roles.
+or session with the task file path, the instruction to take both roles and the name
+`NNN-builder-<tool>`.
 
 In the standard mode, for each role, read the task's Test writer or Implementer field:
 
 - Empty or the active tool's own name (such as `claude`, `codex`, or `antigravity`): run the
   test-writer or implementer role with the task file path in a separate subagent or fresh session
   (in Claude Code, start `soloagenticdev:test-writer` or `soloagenticdev:implementer`; if the name
-  carries a model, such as `claude/opus`, pass it).
+  carries a model, such as `claude/opus`, pass it). Give the role its name, such as
+  `015-test-writer-claude`, as the guide's Build roles section says, and keep the agent's ID with
+  the name: in Claude Code you send a task back to the agent with SendMessage to that ID.
 - `developer`: tell the developer the role is theirs, with the role text's path.
 - Another tool: tell the developer to start that tool on the task file, with the role text's path
   and the task's feature branch. Continue when the task's status changes.
@@ -186,5 +189,8 @@ When the developer sends a pull request back at PR review, it is a miss. Fix the
 developer first. Post the miss, its cause and any fix to the task file as a comment on the pull
 request; a missing decision goes in a pull request of its own. Then resume the role the Questions
 section names for that cause, on the same branch and pull request. That role records the miss.
+
+To resume a role, send the task to the agent that did the work while it is still there; otherwise
+start a fresh one under the same name, as the guide's Build roles section says.
 
 In the standard mode, do the task's work only through the roles, so the main session stays small.

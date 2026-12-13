@@ -22,8 +22,9 @@ project documents the task needs.
    Read it on the main branch: the task's own branch removes the task from it once the pull
    request is ready for review. Work on the task's branch and pull request, where the acceptance
    tests are committed.
-3. Comment on the pull request that you take the implementer role, then read its comments again.
-   If a newer comment takes the same role, another session holds it: stop and report.
+3. Comment on the pull request that you take the implementer role, with the name you were started
+   under, if any, then read its comments again. If a newer comment takes the same role, another
+   session holds it: stop and report.
 4. In the task file, set the Status field to In progress and write your tool's name in the
    Implementer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name
    that is already there if it is yours.
