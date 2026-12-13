@@ -57,12 +57,14 @@ that updates the documents closes it. The issues stay as the record of what the 
 
 ## Between hub and projects
 
-The project's issue tracker is the only place where hub and project meet:
+Hub and project meet only on issue trackers. Handoffs and questions live on the project's
+repository, and intake issues on the hub's. The hub has a repository of its own, which may be
+private, and each project's `AGENTS.md` names it.
 
 | Side | Reads | Writes |
 |---|---|---|
-| Project | Its own folder and its own issues | Its own folder; questions on its own issues |
-| Hub | Its own folder; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues |
+| Project | Its own folder and its own issues; the intake issues it opened | Its own folder; questions on its own issues; intake issues on the hub's repository |
+| Hub | Its own folder and its own issues; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues; answers on intake issues |
 
 Neither side reads or commits to the other's files. Each folder's git-ignored
 `.claude/settings.local.json` denies `Read` and `Edit` on the others' folders, by absolute path.
@@ -77,10 +79,33 @@ concerns, or else a new issue labeled `question`. The navigator writes the quest
 alone. The Open decision names the issue, and becomes Agreed once the hub's answer is absorbed.
 
 A product question doesn't fit a `question` issue: the project would ask whether it should exist,
-and it can't name the alternative. The navigator stops that topic, says it is hub work, and gives
-the developer a note that stands alone. The developer takes it to a hub session. The project keeps
-working on its handoffs until the hub decides; a new handoff carries the decision.
+and it can't name the alternative. The navigator stops that topic, says it is hub work, and opens
+an [intake](#intake) issue. The project keeps working on its handoffs until the hub decides; a new
+handoff carries the decision.
 
 Project work can also turn up material that belongs in one of the hub's buckets, such as a pricing
-idea or a cost concern. The navigator names it and gives the developer a note for the hub, the same
-way.
+idea or a cost concern. The navigator names it and opens an intake issue, the same way.
+
+## Intake
+
+An intake issue sends the hub what a project doesn't own: a product question, material for one of
+the hub's buckets, or work that turned out to belong elsewhere. It is labeled `intake` on the hub's
+repository, and its body is written from [templates/intake.md](../templates/intake.md). The
+project's navigator opens it without waiting for the developer, and names it to the developer in
+the session. Like a question, it stands alone.
+
+The hub's navigator lists the open intake issues at the start of each hub session, and takes each
+to Framing or asks the developer about it. Framing closes the issue with what it became:
+
+- **Hub material:** the hub writes it into its own documents, in its own words. The pull request
+  closes the issue.
+- **A need for a project:** a handoff, to an existing project or a new one.
+- **Declined:** a comment with the reason.
+
+Work that leaves a project doesn't cross through the hub. Framing decides who owns the work and
+what it must do, and a description is enough for that: what the work does, who uses it, its size,
+and where it is in the project, by path and commit. The hub asks in a comment when it needs more.
+When the work goes to another project, moving its code is an action for the developer in the
+receiving project's first task, since only the developer works in both repositories. The handoff
+says that existing code comes with it, without naming where from. Once the move is merged, the
+source project removes the work in a chore that links the intake issue.

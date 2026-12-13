@@ -4,10 +4,10 @@
   session; it runs in the main session. The developer decides the direction; the navigator asks,
   proposes and records.
 - <a id="hub-navigator"></a>**Hub Navigator:** One per hub. Runs framing, proposes handoffs, answers
-  the projects' `question` issues, and never reads a project's files.
+  the projects' `question` issues, triages intake, and never reads a project's files.
 - <a id="project-navigator"></a>**Project Navigator:** One per project repository, so a product can
-  have several. Runs discovery, planning and chores, and asks the hub through `question` issues or a
-  note for the developer. It starts the build roles and reads what they report on the pull request
+  have several. Runs discovery, planning and chores, and asks the hub through `question` issues or
+  intake issues. It starts the build roles and reads what they report on the pull request
   (stops and the pull request itself). It takes both build roles itself only in the lightweight
   [build mode](#build-mode).
 - <a id="product"></a>**Product:** What the developer builds and offers, made of one or more
@@ -27,6 +27,8 @@
   with no hub reason.
 - <a id="handoff"></a>**Handoff:** An issue the hub opens on a project's repository to pass it work.
   See [Handoffs](hub.md#handoffs).
+- <a id="intake"></a>**Intake:** An issue a project opens on the hub's repository to send it what the
+  project doesn't own. See [Intake](hub.md#intake).
 - <a id="feature"></a>**Feature:** A capability the project gains, described in the project
   documents and split into tasks.
 - <a id="task"></a>**Task:** One piece of a feature that can be built and checked on its own,

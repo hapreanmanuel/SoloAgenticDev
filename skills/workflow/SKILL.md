@@ -25,11 +25,12 @@ Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with th
 rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
 document.
 Read the first lines of each task file in `tasks/`. In a project, also list its open issues
-labeled `handoff` or `question`, with `gh issue list`. Then:
+labeled `handoff` or `question`, with `gh issue list`, and the intake issues it opened on the hub's
+repository that changed since. In a hub, list its open issues labeled `intake`. Then:
 
 | State | Step | Read in `guide/` |
 |---|---|---|
-| A hub: its `AGENTS.md` (or `CLAUDE.md`) says so | Framing | `hub.md`, `discovery.md`, `decision-records.md` |
+| A hub: its `AGENTS.md` (or `CLAUDE.md`) says so | Framing, starting with open `intake` issues | `hub.md`, `discovery.md`, `decision-records.md` |
 | An open `handoff` issue, or a hub answer on an issue an Open decision waits on | Discovery, starting from that issue | `discovery.md`, `decision-records.md`, `hub.md` |
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery | `discovery.md`, `decision-records.md`, `project-files.md` |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the guide's Chores section | `tasks.md` |
@@ -53,7 +54,9 @@ a handoff. Before you open a handoff, check it against the rules: no reason from
 concern, no sibling project named. Open it with `gh issue create` on the project's repository,
 labeled `handoff`, with the body from the template. Create the label first if the repository lacks
 it. To find work waiting on the hub, list the projects' open `question` issues and the open
-`handoff` issues with new comments. Answer on the issue. Never read a project's files.
+`handoff` issues with new comments. Answer on the issue. Take each open `intake` issue through
+Framing, or ask the developer about it, and close it with what it became, as the guide's Intake
+section says. Never read a project's files.
 
 In a project, when the handoffs don't settle something, record an Inferred decision. Where no fair
 assumption exists, record an Open decision and ask on the project's own tracker: a comment on the
@@ -62,8 +65,11 @@ discovery absorbs a handoff or an answer, the pull request that updates the docu
 issue with `Closes #N`.
 
 When project discovery questions the project's own scope or existence, follow the guide's product
-question path: stop that topic and write the developer a note for the hub. Never put it in a
-`question` issue. Do the same when project work turns up material for one of the hub's buckets.
+question path: stop that topic and open an intake issue on the hub's repository, named in
+`AGENTS.md`, labeled `intake`, with the body from `${CLAUDE_PLUGIN_ROOT}/templates/intake.md`.
+Create the label first if the repository lacks it. Tell the developer you opened it. Never put it in
+a `question` issue. Do the same when project work turns up material for one of the hub's buckets or
+work the project doesn't own.
 
 ## Decisions
 

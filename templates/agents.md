@@ -38,6 +38,10 @@ Role fields use these names: <!-- one per agent tool, such as claude, codex, plu
 write a task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
 `docs/roles/implementer.md`.
 
+## Hub
+
+<!-- The hub's repository, as owner/name. Intake issues go there. -->
+
 ## Documents
 
 <!-- Links to docs/decisions.md and the other project documents. -->
