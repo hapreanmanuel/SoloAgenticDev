@@ -4,10 +4,10 @@
      Status: Draft | Ready | In progress | Tested | Waiting | Review | Done
      Feature: a link to the feature's part of the project documents
      Depends on: links to the task files, or none
-     Test writer: the tool that wrote the tests, by its own name (claude, codex), or developer;
-       may name a model, such as claude/opus; none for a Developer task; empty until picked up
-     Implementer: who wrote the code; the same tool as the test writer only in a separate session,
-       or in the same session in the lightweight build mode; empty until picked up
+     Test writer: the tool that wrote the tests, by its own name, and its model with the version,
+       such as claude/opus-5.5 or codex/gpt-6.2-astra; or developer; none for a Developer task; empty until picked up
+     Implementer: who wrote the code, written the same way; a different model from the test writer,
+       except in the lightweight build mode, where one agent takes both; empty until picked up
      Misses: raised each time PR review sends the task back
      Links start with / so they resolve from the repository root, also after the move to
      tasks/done/. -->

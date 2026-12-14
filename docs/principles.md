@@ -53,7 +53,7 @@ commits. The developer's PR review covers what no check can.
 
 An agent that writes both the code and its tests tests what it built, not what was asked. The
 tests come from a separate agent that sees only the task, before any code exists. That agent may
-be another tool, or the same tool in a separate session on a cheaper model, so the independence
+be another tool, or the same tool in a separate session on a different model, so the independence
 costs little. The implementer approves the tests before it writes code and never changes them; a
 test it disagrees with goes to the developer.
 

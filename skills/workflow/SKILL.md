@@ -151,9 +151,12 @@ When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/role
 copy differs from its template, show the developer the difference and ask whether to update it: the
 project may have adapted it on purpose.
 
-When a Ready task is picked up, offer the developer both build modes and who builds, with your
-view for this task, as the guide's Build modes section says. Respect `Standard only` in the task's
-Notes. The project's default in `AGENTS.md` is the option you offer first.
+When a Ready task is picked up, propose the build mode, who builds, and each role's model and
+effort level in one line, with your view for this task, as the guide's Build modes section says.
+Respect `Standard only` in the task's Notes. The project's default in `AGENTS.md` is the mode you
+propose first. Take the models and effort levels from the options your tool offers now for
+starting a subagent, and ask the developer which models another tool has. Ask how much usage the
+developer has left once per session, before the first proposal.
 
 In the lightweight mode, either build the task yourself in this session, following the
 implementer's role text and its Lightweight mode section, or run that role in one separate subagent
@@ -162,18 +165,22 @@ or session with the task file path, the instruction to take both roles and the n
 
 In the standard mode, for each role, read the task's Test writer or Implementer field:
 
-- Empty or the active tool's own name (such as `claude`, `codex`, or `antigravity`): run the
+- Empty or naming the active tool (such as `claude`, `codex`, or `antigravity`): run the
   test-writer or implementer role with the task file path in a separate subagent or fresh session
-  (in Claude Code, start `soloagenticdev:test-writer` or `soloagenticdev:implementer`; if the name
-  carries a model, such as `claude/opus`, pass it). Give the role its name, such as
-  `015-test-writer-claude`, as the guide's Build roles section says, and keep the agent's ID with
-  the name: in Claude Code you send a task back to the agent with SendMessage to that ID.
+  (in Claude Code, start `soloagenticdev:test-writer` or `soloagenticdev:implementer`, and always
+  pass the model and effort level agreed at pickup, so the agent's own defaults never decide). Give
+  the role its name, such as `015-test-writer-claude`, as the guide's Build roles section says, and
+  keep the agent's ID with the name: in Claude Code you send a task back to the agent with
+  SendMessage to that ID.
 - `developer`: tell the developer the role is theirs, with the role text's path.
 - Another tool: tell the developer to start that tool on the task file, with the role text's path
   and the task's feature branch. Continue when the task's status changes.
 
 Read what each role reports on the pull request: a stop, or the pull request ready for review. Check
-that the task's status matches: Tested, Waiting or Review. Then remove the role's worktree, as the
+that the task's status matches: Tested, Waiting or Review. When the implementer reports in the
+standard mode, compare the Test writer and Implementer fields and the claim comments with what was
+agreed at pickup. Tell the developer before PR review when both roles name the same model, or a role
+ran on another model or effort level than agreed. Then remove the role's worktree, as the
 guide's Build roles section says: check with `git -C <path> status` and `git -C <path> log @{u}..`
 that it holds nothing unpushed, then `git worktree remove <path>`, never with `--force`. Take the developer through a blocking
 question or a judgment call with the guide's decision flow.

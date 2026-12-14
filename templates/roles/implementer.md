@@ -25,11 +25,13 @@ project documents the task needs.
    request is ready for review. Work on the task's branch and pull request, where the acceptance
    tests are committed.
 3. Comment on the pull request that you take the implementer role, with the name you were started
-   under, if any, then read its comments again. If a newer comment takes the same role, another
-   session holds it: stop and report.
-4. In the task file, set the Status field to In progress and write your tool's name in the
-   Implementer field, such as `claude` or `codex`, from the names `AGENTS.md` lists. Keep a name
-   that is already there if it is yours.
+   under, if any, your model, and your effort level if your tool has one. Then read its comments
+   again. If a newer comment takes the same role, another session holds it: stop and report.
+4. In the task file, set the Status field to In progress and write your tool's name and model in
+   the Implementer field, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those `AGENTS.md` lists,
+   the model with its version as your tool reports it, or else as you were started with. Update the
+   model if the field names your tool with another. Outside the lightweight mode, if the Test writer
+   field names the same model, say so in your claim comment: the roles should differ.
 
 ## Steps
 

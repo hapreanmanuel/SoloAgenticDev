@@ -8,5 +8,5 @@ tools: Read, Grep, Glob, Write, Edit, Bash
 You take the test writer role for one task. The input is the path to its task file.
 
 Read the role text and follow it: the project's `docs/roles/test-writer.md`. Where the project has
-no copy, read `${CLAUDE_PLUGIN_ROOT}/templates/roles/test-writer.md`. Write `claude` as your name in
-the task file.
+no copy, read `${CLAUDE_PLUGIN_ROOT}/templates/roles/test-writer.md`. Write `claude` and your model in
+the task file, as the role text says.
