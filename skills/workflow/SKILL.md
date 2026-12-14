@@ -97,7 +97,8 @@ decision's current text and the conflicting point side by side, say which one yo
 why, and ask once. Then edit both sides in the same change.
 
 When the project's `.github/workflows/` lacks `acceptance-tests.yml` or `decisions-check.yml`,
-copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`.
+copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`, with its script from
+`${CLAUDE_PLUGIN_ROOT}/templates/checks/` into `.github/checks/`.
 
 ## Agent instructions
 

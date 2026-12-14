@@ -46,8 +46,9 @@ are defined in [Terms](../guide/terms.md).
 
 A rule that matters is checked at the end of the work by a test, the build or CI, not left to
 instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
-check says what to do instead. A rule no script can check is one each agent checks before it
-commits. The developer's PR review covers what no check can.
+check says what to do instead. Each CI check also runs locally, so an agent finds a failure before
+it pushes. A rule no script can check is one each agent checks before it commits. The developer's
+PR review covers what no check can.
 
 ## The writer doesn't grade its own work
 
@@ -71,7 +72,8 @@ decision and other work is fixed when it is found, because each one left in plac
 ## No secret leaks
 
 Secrets never reach a commit, a pull request, a log or evidence. This rule is checked from the
-start.
+start, before each commit as well as in CI: a pushed secret stays reachable after the history is
+rewritten, so a leaked secret is replaced, not only removed from the history.
 
 ## One home per fact
 

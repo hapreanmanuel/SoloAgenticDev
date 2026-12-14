@@ -53,6 +53,9 @@ docs/
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
   decisions-check.yml     the decisions check
+.github/checks/
+  acceptance-tests.sh     the acceptance test check's script, which also runs locally
+  decisions-check.sh      the decisions check's script
 tasks/
   order.md                the current cycle and the build order of open tasks
   import-users.md         a Draft, not yet numbered

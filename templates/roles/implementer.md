@@ -51,7 +51,7 @@ project documents the task needs.
    against C1–Cn, approved`.
 7. Implement. Add unit tests for the design you choose. Stop at each judgment call and action the
    task's Questions section names, when the work reaches it.
-8. Run all project checks until they pass.
+8. Run all project checks, with the commands in `AGENTS.md`, until they pass.
 9. Fill in evidence for each criterion under Evidence.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
     `tasks/order.md`, where that isn't done yet. Update the links to it in other task files.
