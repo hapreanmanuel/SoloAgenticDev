@@ -23,14 +23,14 @@ Any agent tool can take either role, and so can the developer. The two roles can
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
 two separate sessions. The developer takes at most one of the two. In the lightweight mode, one
 agent takes both in one session.
-The task file records who took each role, in its Test writer and Implementer fields, by the agent
-tool's own name, such as `claude` or `codex`, or `developer`. Each tool has one name, the same in
-every session, and `AGENTS.md` lists the names the project uses. A Ready task leaves both fields
-empty, except a Developer task: who builds is chosen when the work starts, not in planning.
-Whoever starts a role writes their name. Claude's test writer runs on a cheaper model by
-default. A name may carry a model, such as `claude/opus`, for tests that need more reasoning, such
-as complex state or concurrency.
-With the misses count, the names show which pairings come back wrong.
+The task file records who took each role, in its Test writer and Implementer fields: the agent
+tool's own name and the model it ran on, such as `claude/opus-5.5`, or `developer`. Each tool has
+one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
+carries its version, as the tool reports it, because a short name such as `opus` points to a newer
+model after each release. A Ready task leaves both fields empty, except a Developer task: who builds
+is chosen when the work starts, not in planning. Whoever starts a role writes their name. Each run of
+a role states its tool, model and effort level in its claim comment, where the tool has effort
+levels. With the misses count, these records show which pairings come back wrong.
 
 Each role's steps live in its role text, [templates/roles/](../templates/roles), copied into the
 project's `docs/roles/`. Every tool reads the same text, and a project may adapt its copy. Each run
@@ -97,17 +97,31 @@ such as a subagent or a session of another tool. The navigator building it keeps
 but its session grows and stays busy until the task is in review, so no other work runs beside it.
 One agent building it costs one start and leaves the navigator free for other work.
 
-`AGENTS.md` names the project's default mode. When a task is picked up, the navigator offers both
-modes and who builds, with its view for the task, and the developer picks. These questions help:
+`AGENTS.md` names the project's default mode. When a task is picked up, the navigator proposes the
+mode, who builds, and the model and effort level for each role, in one line with its view for the
+task. The developer accepts it or changes a part. These questions help:
 
 - Do the tests need independence, such as for complex state, money, security or privacy?
 - Is the cost of separate agent starts worth more than independent tests for this task?
 - Does the session already know what the build needs, beyond the task and the documents?
 - Should other work run in parallel?
+- Does the task need a stronger model or a higher effort level, such as for complex state or
+  concurrency, or will a cheaper one do, such as for mechanical work?
+- How much usage does the developer have left? The navigator asks once per session.
 
 Planning writes `Standard only` in a task's Notes, with the reason, when the task needs independent
 tests. The role fields record the mode: the same agent in both means lightweight. A change to the
 default applies from the next pickup; a task already started finishes in its mode.
+
+### Models
+
+In the standard mode, the two roles of a task run on different models, so the test approval is never
+one model checking its own blind spots. A task marked `Standard only` is better served by two
+tools, at the cost of the developer starting the other one. The navigator offers the models and
+effort levels its tools offer at the time, and asks the developer about other tools, so no list of
+models goes out of date. When the implementer reports, the navigator compares the two role fields.
+The same model in both means a setting was lost on the way, and the navigator tells the developer
+before PR review.
 
 A change needs less process the more is already settled:
 

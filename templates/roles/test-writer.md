@@ -24,14 +24,16 @@ Read nothing about how the task will be implemented: no plan, no draft code.
 3. If the task has no pull request yet, claim it before any other work. Look for an open pull
    request with the task number in its title; if one exists, another agent holds the task: stop
    and report. Create the task's branch from the main branch. In the task file, set the Status
-   field to In progress and write your tool's name in the Test writer field, such as `claude` or
-   `codex`, from the names `AGENTS.md` lists. Commit, push the branch and open a draft pull
-   request titled with the task number and title. A rejected push means another agent claimed it
-   first: stop and report. Comment on the pull request that you take the test writer role, with
-   the name you were started under, if any.
+   field to In progress and write your tool's name and model in the Test writer field, such as
+   `claude/opus-5.5`: the tool's name from those `AGENTS.md` lists, the model with its version as
+   your tool reports it, or else as you were started with. Commit, push the branch and open a draft
+   pull request titled with the task number and title. A rejected push means another agent claimed
+   it first: stop and report. Comment on the pull request that you take the test writer role, with
+   the name you were started under, if any, your model, and your effort level if your tool has one.
 4. If the task already has a pull request, work on its branch. Comment on the pull request that
-   you take the test writer role, with the name you were started under, if any, then read its
-   comments again. If a newer comment takes the same role, another session holds it: stop and
+   you take the test writer role, with the name you were started under, if any, your model, and your
+   effort level if your tool has one. Update the model in the Test writer field if this run's
+   differs. Then read the pull request's comments again. If a newer comment takes the same role, another session holds it: stop and
    report.
 
 ## Steps
