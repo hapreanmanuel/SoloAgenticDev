@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
-# Runs templates/acceptance-tests.yml against throwaway git repos. Each case builds a main branch,
-# points origin/main at it, adds the pull request's commits on a feature branch and runs the step
-# with BASE_REF=main, as GitHub does for a pull request.
+# Runs templates/checks/acceptance-tests.sh against throwaway git repos. Each case builds a main
+# branch, points origin/main at it, adds the pull request's commits on a feature branch and runs the
+# check with BASE_REF=main, as GitHub does for a pull request.
 set -u
 source "$(dirname "$0")/lib.sh"
 
-template="$repo_root/templates/acceptance-tests.yml"
-step="Check acceptance test files"
+check="$repo_root/templates/checks/acceptance-tests.sh"
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 
@@ -43,7 +42,7 @@ start_pr() { git update-ref refs/remotes/origin/main main; git checkout -qb feat
 # expect pass|fail NAME [TEXT]: runs the check; a fail must print TEXT.
 expect() {
   local out rc
-  out=$(BASE_REF=main run_step "$template" "$step" "$repo" 2>&1); rc=$?
+  out=$(BASE_REF=main run_check "$check" "$repo" 2>&1); rc=$?
   if [ "$1" = pass ]; then
     if [ $rc -eq 0 ] && ! grep -q '::error' <<<"$out"; then pass "$2"; else fail "$2" "exit $rc"$'\n'"$out"; fi
   else
@@ -169,5 +168,17 @@ new_repo encoded-non-ascii; start_pr
 task tasks/001-signup.md '[café.py](/caf%C3%A9.py)'; put "café.py"
 commit "Acceptance tests for task 001"
 expect fail "path with an encoded non-ASCII character" "path \"caf%C3%A9.py\" $unsupported"
+
+# --- Run locally, with no BASE_REF set
+
+new_repo local-run; start_pr
+task tasks/001-signup.md "$(link src/test/signup_test.py)"; put src/test/signup_test.py
+commit "Acceptance tests for task 001"
+put src/test/signup_test.py; commit "Implement signup"
+out=$(env -u BASE_REF bash -c 'cd "$1" && bash "$2"' _ "$repo" "$check" 2>&1); rc=$?
+if [ $rc -ne 0 ] && grep -qF "changes acceptance test src/test/signup_test.py" <<<"$out"; then
+  pass "local run compares with origin/main by default"
+else fail "local run compares with origin/main by default" "exit $rc"$'\n'"$out"; fi
+cd "$work" || exit 1
 
 summary

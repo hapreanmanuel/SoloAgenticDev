@@ -6,7 +6,8 @@
 
 ## Build and test
 
-<!-- Commands to build the project and run its checks. -->
+<!-- Commands to build the project and run its checks, including every CI check that can run
+     locally, such as `bash .github/checks/decisions-check.sh`. -->
 
 ## Run
 
