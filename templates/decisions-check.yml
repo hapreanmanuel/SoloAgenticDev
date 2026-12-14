@@ -3,14 +3,21 @@
 # area, one decision per entry, no release timing in titles, a question title only while Open,
 # citations only of current entries, every option cell filled, an anchor above each entry so links
 # to it survive a title change, and an index row under the right area matching each entry.
+# It runs only when the pull request changes docs/decisions.md, and skips draft pull requests: it
+# runs when one is marked ready. A project that moves the file updates the paths filter with it.
 name: Decisions follow the rules
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - docs/decisions.md
 
 jobs:
   check:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
       - name: Check docs/decisions.md

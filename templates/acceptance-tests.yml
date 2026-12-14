@@ -2,15 +2,19 @@
 # task file the pull request touches, unless the commit is named "Acceptance tests for task NNN"
 # and NNN is the number of a task that lists the file. A file counts as listed if any version of
 # the task file lists it, on the base branch or in the pull request. A merge commit counts only for
-# what it changes itself. Listed paths may hold no spaces or encoded characters.
+# what it changes itself. Listed paths may hold no spaces or encoded characters. It skips draft
+# pull requests and runs when one is marked ready, reading every commit of the pull request.
 name: Acceptance tests unchanged
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   check:
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
