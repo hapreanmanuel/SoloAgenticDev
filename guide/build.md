@@ -24,7 +24,7 @@ to two: one tool writes the tests and another writes the code, or one tool takes
 two separate sessions. The developer takes at most one of the two. In the lightweight mode, one
 agent takes both in one session.
 The task file records who took each role, in its Test writer and Implementer fields: the agent
-tool's own name and the model it ran on, such as `claude/opus-5.5`, or `developer`. Each tool has
+tool's own name and the model it ran on, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or `developer`. Each tool has
 one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
 carries its version, as the tool reports it, because a short name such as `opus` points to a newer
 model after each release. A Ready task leaves both fields empty, except a Developer task: who builds

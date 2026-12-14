@@ -41,9 +41,9 @@ Pull requests from others aren't accepted yet.
 - **Shaped by one developer.** The workflow fits one developer's way of working, which may not
   match another's.
 - **Claude Code first.** Any coding agent can take a task's build roles. The navigator, which runs
-  shaping, planning and review, lives in a Claude Code skill that other tools don't load. A
-  navigator session in another tool doesn't follow the workflow
-  ([#26](https://github.com/hapreanmanuel/SoloAgenticDev/issues/26)).
+  shaping, planning and review, lives in a Claude Code skill that other tools don't load. The
+  project's `AGENTS.md` points another tool to that skill on GitHub, but no other tool has run as
+  the navigator from it yet ([#26](https://github.com/hapreanmanuel/SoloAgenticDev/issues/26)).
 - **Not tested across a whole lifecycle.** No project has run through every stage yet. Parts of
   the workflow, such as cycles and retros, haven't run through real use.
 - **Little support for bugs.** The workflow says little about reporting and triaging bugs. A bug

@@ -25,7 +25,7 @@ Read nothing about how the task will be implemented: no plan, no draft code.
    request with the task number in its title; if one exists, another agent holds the task: stop
    and report. Create the task's branch from the main branch. In the task file, set the Status
    field to In progress and write your tool's name and model in the Test writer field, such as
-   `claude/opus-5.5`: the tool's name from those `AGENTS.md` lists, the model with its version as
+   `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those `AGENTS.md` lists, the model with its version as
    your tool reports it, or else as you were started with. Commit, push the branch and open a draft
    pull request titled with the task number and title. A rejected push means another agent claimed
    it first: stop and report. Comment on the pull request that you take the test writer role, with
