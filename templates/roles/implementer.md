@@ -118,8 +118,8 @@ report. Only the developer answers a blocking question, makes a pick or takes an
 
 ## Code quality
 
-Write code the next reader understands and can change without studying the rest. These are
-guidelines; the conventions in `AGENTS.md` come first.
+Write code that the next reader can understand easily and change safely. These are guidelines; the
+conventions in `AGENTS.md` come first.
 
 - **Visible intention.** Names make sense where they are used, without opening the code or a task
   file. They use the project documents' terms, one per meaning.
