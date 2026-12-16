@@ -167,13 +167,22 @@ where the documents or existing checks already say what is right. A chore skips 
 1. The navigator makes the change on its own branch.
 2. A bug fix adds a regression test that fails before the fix.
 3. All project checks pass.
-4. Unless the change is trivial, such as a typo, the navigator proposes a separate reviewer. On the
-   developer's yes, a fresh agent reads the change and reports what it finds. It edits nothing.
-5. The navigator verifies each finding before it fixes anything.
-6. The pull request says that the change is a chore, and why. If a reviewer ran, it also says what
-   the reviewer found and what came of it.
+4. The navigator proposes a [separate review](#separate-review).
+5. The pull request says that the change is a chore, and why.
 
 The navigator decides that a change is a chore. The developer can overrule that at PR review, and
 the change then becomes a task. A change that touches a contract, the data model, or anything
 irreversible is never a chore. If a chore turns out to touch one, the navigator stops and captures
 it as a Draft task.
+
+## Separate review
+
+In a chore and in a lightweight task, one agent does the work and checks it. Unless the change is
+trivial, the navigator proposes a separate review at low effort before PR review:
+
+1. A fresh agent reads the change and reports what it finds. It edits nothing. For a lightweight
+   task, it also checks that the acceptance tests prove the criteria.
+2. The navigator verifies each finding. Whoever made the change fixes the confirmed ones.
+3. The pull request says what the review found and what came of it.
+
+A project that doesn't want the proposal says so in its `AGENTS.md`.
