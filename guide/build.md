@@ -83,14 +83,15 @@ the code, the acceptance test check and the developer's PR review.
 - **Lightweight:** one agent takes both roles, one after the other, in one session. It writes and
   commits the acceptance tests as the test writer, then implements as the implementer. It makes no
   test approval, since it would judge its own tests. Instead, the pull request description maps each
-  criterion to its tests, and the developer checks them against the criteria at PR review.
+  criterion to its tests, and the developer checks them against the criteria at PR review. The
+  navigator proposes a [separate review](tasks.md#separate-review) before that.
 
 The lightweight mode takes shortcuts on purpose. Each mode gives up what the other gains:
 
 | | Standard | Lightweight |
 |---|---|---|
 | Gains | Tests written apart from the code; a small main session; any tool for either role | Fewer agent starts; what the session knows reaches the build; no hand-over between roles |
-| Gives up | Two starts per task; knowledge in no document is found again from the code | Independence: the developer's review is the only check on the tests; steps of the role texts are easier to miss |
+| Gives up | Two starts per task; knowledge in no document is found again from the code | Independence: no separate agent approves the tests before the code; steps of the role texts are easier to miss |
 
 In the lightweight mode, either the navigator builds the task in its own session or one agent does,
 such as a subagent or a session of another tool. The navigator building it keeps what it knows,

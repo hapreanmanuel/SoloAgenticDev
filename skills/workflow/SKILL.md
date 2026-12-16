@@ -162,7 +162,8 @@ developer has left once per session, before the first proposal.
 In the lightweight mode, either build the task yourself in this session, following the
 implementer's role text and its Lightweight mode section, or run that role in one separate subagent
 or session with the task file path, the instruction to take both roles and the name
-`NNN-builder-<tool>`.
+`NNN-builder-<tool>`. When the build is finished, propose a separate review, as the guide's Separate
+review section says.
 
 In the standard mode, for each role, read the task's Test writer or Implementer field:
 

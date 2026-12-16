@@ -59,8 +59,9 @@ costs little. The implementer approves the tests before it writes code and never
 test it disagrees with goes to the developer.
 
 The lightweight build mode is the one exception: one agent writes the tests, then the code, to save
-agent starts. The tests still come first, and the developer's PR review is the only check that they
-test what was asked. See [Build modes](../guide/build.md#build-modes).
+agent starts. The tests still come first. The developer's PR review checks that they test what was
+asked, after a [separate review](../guide/tasks.md#separate-review) where the developer wants one.
+See [Build modes](../guide/build.md#build-modes).
 
 ## Fix the source, then continue
 

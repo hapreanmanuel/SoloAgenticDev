@@ -191,7 +191,8 @@ The project documents hold what is true; archived tasks hold what was done.
 
 - [Discovery](guide/discovery.md): how discovery questions the developer, topic by topic.
 - [Decision records](guide/decision-records.md): the decision flow and the rules for decisions.
-- [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores.
+- [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores, separate
+  review.
 - [Build](guide/build.md): build roles, claiming, stops, questions and misses.
 - [Cycles](guide/cycles.md): cycle start, cycle end and the retro.
 - [Hub](guide/hub.md): the hub, Framing, handoffs and intake.
