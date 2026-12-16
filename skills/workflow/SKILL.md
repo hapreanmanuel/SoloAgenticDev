@@ -114,9 +114,9 @@ When exploring or questions lead to a change that needs more than one pull reque
 starting it. Give its rough size and what it would delay, and ask whether to do it now, later or
 not at all.
 
-Propose closing the session when its goal is met or the work turns to another goal. Before closing,
-ask yourself what you know that isn't written down, and put each answer in the documents, a task or
-an issue.
+When the goal is met or the work turns to another goal, first write down what only this session
+knows: put each point in the documents, a task or an issue. Then tell the developer that the session
+can end. The developer decides when it does.
 
 ## Other work
 
