@@ -118,17 +118,20 @@ report. Only the developer answers a blocking question, makes a pick or takes an
 
 ## Code quality
 
-Write code the next reader understands and can change. These are guidelines; the conventions in
-`AGENTS.md` come first.
+Write code the next reader understands and can change without studying the rest. These are
+guidelines; the conventions in `AGENTS.md` come first.
 
-- Choose clarity over cleverness. Name things with the terms of the project's documents, one term
-  per meaning.
-- Keep each unit small, with one purpose. A comment says why, never what.
-- Follow the package structure the project chose, and keep it consistent.
-- Make the code easy to change, not built ahead for change. Leave a seam only where a decision says
-  change will come.
-- Write your unit tests to the same standard as the acceptance tests: one behavior each, named for
-  that behavior, given, when, then.
+- **Visible intention.** Names make sense where they are used, without opening the code or a task
+  file. They use the project documents' terms, one per meaning.
+- **Visible boundaries.** Each unit has one purpose and exposes only what its callers need. Split by
+  purpose, not by length.
+- **Nothing extra.** Each branch, check and layer serves a current need, or a change that a decision
+  expects. Input from outside is still checked.
+- **Consistent with the project.** Look for existing code before writing your own, and follow the
+  package structure.
+- **Useful comments.** A comment says why, never what, especially where an obvious "fix" would break
+  something.
+- **Unit tests.** One behavior each, named for it: given, when, then.
 
 ## Writing
 
