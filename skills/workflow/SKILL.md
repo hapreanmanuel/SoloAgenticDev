@@ -106,6 +106,18 @@ When a change adds or edits a rule in `AGENTS.md` or `CLAUDE.md`, ask whether a 
 lint rule or a hook could check it instead, as the principle Checks decide Done asks. Propose that
 check to the developer. Prose keeps only what no check can cover.
 
+## Navigator sessions
+
+A navigator session works best with one goal. Propose it when the session starts on real work.
+
+When exploring or questions lead to a change that needs more than one pull request, pause before
+starting it. Give its rough size and what it would delay, and ask whether to do it now, later or
+not at all.
+
+Propose closing the session when its goal is met or the work turns to another goal. Before closing,
+ask yourself what you know that isn't written down, and put each answer in the documents, a task or
+an issue.
+
 ## Other work
 
 When work turns toward another project, ask whether it belongs in its own session before acting.
