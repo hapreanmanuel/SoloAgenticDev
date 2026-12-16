@@ -57,6 +57,7 @@ platform called Nex.
 | Guidelines for shaping tasks and for readable code and tests, with editable defaults | The developer wants defaults to start from, with few rules enforced; tests are the first place a reader looks to understand the code |
 | Decisions recorded in any step | Planning found choices discovery never reached; a discovery round for four small choices would be ceremony |
 | A separate review proposed for chores and lightweight tasks | Reviews by a fresh agent found real gaps in chores that had passed every check; a lightweight task has the same gap |
+| One goal per navigator session, and a pause before exploring turns into a large change | Reading the code led to a refactor that cost more than expected, and what the session had learned lived only in the chat |
 
 ## Left out
 
