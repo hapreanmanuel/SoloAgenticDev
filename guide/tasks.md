@@ -167,7 +167,11 @@ where the documents or existing checks already say what is right. A chore skips 
 1. The navigator makes the change on its own branch.
 2. A bug fix adds a regression test that fails before the fix.
 3. All project checks pass.
-4. The pull request says that the change is a chore, and why.
+4. Unless the change is trivial, such as a typo, the navigator proposes a separate reviewer. On the
+   developer's yes, a fresh agent reads the change and reports what it finds. It edits nothing.
+5. The navigator verifies each finding before it fixes anything.
+6. The pull request says that the change is a chore, and why. If a reviewer ran, it also says what
+   the reviewer found and what came of it.
 
 The navigator decides that a change is a chore. The developer can overrule that at PR review, and
 the change then becomes a task. A change that touches a contract, the data model, or anything
