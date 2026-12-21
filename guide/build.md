@@ -62,8 +62,9 @@ next records each one word for word in the task file, and sets the status. A sec
 branch risks a rejected push or a silently stale copy, and blurs who wrote what.
 
 Each role works in a checkout of its own, such as a git worktree, and names it in its report. Every
-stop pushes the branch, so the checkout holds nothing the branch lacks. When a role reports, the
-navigator that started it removes its worktree, unless it holds uncommitted or unpushed changes.
+stop pushes the branch, so the checkout holds nothing the branch lacks. When an agent reports,
+also a reviewer or one that made a chore, the navigator that started it removes its worktree, unless
+it holds uncommitted or unpushed changes.
 Git lets only one worktree check out a branch, so a leftover worktree keeps the developer from
 checking out the task's branch for review, and old worktrees pile up. A role that continues the
 task makes a new checkout from the branch.

@@ -80,8 +80,8 @@ request's comments. You come back for one of three reasons:
   Questions section.
 - Findings from a separate review. Check each one: fix the confirmed ones, with a test where a
   behavior was wrong, and answer the others on the pull request with your reason. Add to the
-  description what the review found and what came of it. A finding that an acceptance test is wrong
-  is a blocking question.
+  description what the review found and what came of it. Leave the Status as it is. A finding that
+  an acceptance test is wrong is a blocking question.
 - A miss: the developer sent the pull request back at PR review. Record the miss, its cause and
   any fix to the task file word for word under Notes, raise the Misses field and apply the fix to
   the task file.

@@ -115,15 +115,18 @@ When the developer reviews a pull request, guide them: where to start, what matt
 answers to their questions. Looking for bugs in the change is the reviewer's job. When the developer
 wants that, propose a separate review.
 
-For a chore, write the brief the guide's Chores section describes, and start a separate subagent with
-it, in a checkout of its own, named `chore-<short-name>-<tool>`. Pass it that section's rules, and
-low effort unless you gave the developer a reason for more. If the brief is hard to write, the change
-is probably a task: say so.
+For a chore that changes code, write the brief the guide's Chores section describes, and start a
+separate subagent with it, in a checkout of its own, named `chore-<short-name>-<tool>`. Pass it that
+section's rules, and low effort unless you gave the developer a reason for more. If the brief is
+hard to write, the change is probably a task: say so.
 
 For a separate review the developer agreed to, start the reviewer with the pull request (in Claude
 Code, `soloagenticdev:reviewer`), and pass the agreed model and effort level. For another tool, give
 the developer the role text's path and the pull request. Then send the findings to the agent that
 made the change, and tell the developer in short what was found and what came of it.
+
+Keep the ID of each agent you start here, to send it findings or a fix to check. When it reports,
+remove its worktree as the Build section below says.
 
 ## Navigator sessions
 

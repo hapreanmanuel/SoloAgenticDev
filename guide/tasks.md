@@ -167,7 +167,8 @@ the build roles:
    as it is, and how to see that it is finished.
 2. A separate agent makes the change from the brief, on its own branch. It runs at low effort unless
    the navigator gives a reason for more. A chore that changes only documents needs no separate
-   agent: the navigator makes it, as it maintains the documents.
+   agent: the navigator makes it, as it maintains the documents. Tests, scripts, and build and CI
+   files count as code.
 3. A bug fix adds a regression test that fails before the fix.
 4. All project checks pass.
 5. The navigator proposes a [separate review](#separate-review), unless the change is trivial.
@@ -189,11 +190,12 @@ finished. The developer accepts it, gives it to another tool or skips it.
    It reports its findings in a comment on the pull request and edits nothing.
 2. Whoever made the change checks each finding, fixes the confirmed ones, and answers the others
    with a reason.
-3. The pull request says what the review found and what came of it. Where the two agents disagree,
-   the navigator brings the finding to the developer.
+3. The pull request says what the review found and what came of it. The navigator tells the
+   developer about each finding that was not fixed, and why.
 
 The reviewer runs at low effort by default, and on another model than the implementer where there is
 one. The navigator proposes a higher effort level, with its reason, where a missed bug would be
-costly, such as for money, security or concurrency. Fixing a finding is not a miss.
+costly, such as for money, security or concurrency. Fixing a finding is not a miss, and the task's
+status stays as it is meanwhile.
 
 A project that doesn't want the proposal says so in its `AGENTS.md`.
