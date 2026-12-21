@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Reviews one finished SoloAgenticDev task or chore from its pull request, with fresh eyes, and reports findings without editing anything. Use when the developer agreed to a separate review and its reviewer is Claude.
+description: Reviews one finished SoloAgenticDev task or chore from its pull request, with fresh eyes, and reports findings without editing anything.
 model: inherit
 effort: low
 tools: Read, Grep, Glob, Bash
