@@ -21,7 +21,7 @@ reaches it.
 
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
-two separate sessions. The developer takes at most one of the two.
+two separate sessions.
 The task file records who took each role, in its Test writer and Implementer fields: the agent
 tool's own name and the model it ran on, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or `developer`. Each tool has
 one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
