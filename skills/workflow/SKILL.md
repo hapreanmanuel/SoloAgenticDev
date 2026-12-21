@@ -106,6 +106,25 @@ When a change adds or edits a rule in `AGENTS.md` or `CLAUDE.md`, ask whether a 
 lint rule or a hook could check it instead, as the principle Checks decide Done asks. Propose that
 check to the developer. Prose keeps only what no check can cover.
 
+## Code
+
+Keep to the navigator's part, as the guide's Navigator term says. Hand every change to code to a
+separate agent, however small.
+
+When the developer reviews a pull request, guide them: where to start, what matters most, and
+answers to their questions. Looking for bugs in the change is the reviewer's job. When the developer
+wants that, propose a separate review.
+
+For a chore, write the brief the guide's Chores section describes, and start a separate subagent with
+it, in a checkout of its own, named `chore-<short-name>-<tool>`. Pass it that section's rules, and
+low effort unless you gave the developer a reason for more. If the brief is hard to write, the change
+is probably a task: say so.
+
+For a separate review the developer agreed to, start the reviewer with the pull request (in Claude
+Code, `soloagenticdev:reviewer`), and pass the agreed model and effort level. For another tool, give
+the developer the role text's path and the pull request. Then send the findings to the agent that
+made the change, and tell the developer in short what was found and what came of it.
+
 ## Navigator sessions
 
 A navigator session works best with one goal. Propose it when the session starts on real work.
@@ -160,24 +179,17 @@ what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` sta
 whether a check could enforce it, as the Agent instructions section says. Show the developer the
 move.
 
-When the project lacks `docs/roles/`, copy `${CLAUDE_PLUGIN_ROOT}/templates/roles/` there. When a
-copy differs from its template, show the developer the difference and ask whether to update it: the
-project may have adapted it on purpose.
+When the project lacks `docs/roles/` or one of its role texts, copy it from
+`${CLAUDE_PLUGIN_ROOT}/templates/roles/`. When a copy differs from its template, show the developer
+the difference and ask whether to update it: the project may have adapted it on purpose.
 
-When a Ready task is picked up, propose the build mode, who builds, and each role's model and
-effort level in one line, with your view for this task, as the guide's Build modes section says.
-Respect `Standard only` in the task's Notes. The project's default in `AGENTS.md` is the mode you
-propose first. Take the models and effort levels from the options your tool offers now for
-starting a subagent, and ask the developer which models another tool has. Ask how much usage the
+When a Ready task is picked up, propose in one line who takes each role, each role's model and
+effort level, and whether a separate review follows, with your view for this task, as the guide's
+Task pickup section says. Take the models and effort levels from the options your tool offers now
+for starting a subagent, and ask the developer which models another tool has. Ask how much usage the
 developer has left once per session, before the first proposal.
 
-In the lightweight mode, either build the task yourself in this session, following the
-implementer's role text and its Lightweight mode section, or run that role in one separate subagent
-or session with the task file path, the instruction to take both roles and the name
-`NNN-builder-<tool>`. When the build is finished, propose a separate review, as the guide's Separate
-review section says.
-
-In the standard mode, for each role, read the task's Test writer or Implementer field:
+For each role, read the task's Test writer or Implementer field:
 
 - Empty or naming the active tool (such as `claude`, `codex`, or `antigravity`): run the
   test-writer or implementer role with the task file path in a separate subagent or fresh session
@@ -191,13 +203,14 @@ In the standard mode, for each role, read the task's Test writer or Implementer 
   and the task's feature branch. Continue when the task's status changes.
 
 Read what each role reports on the pull request: a stop, or the pull request ready for review. Check
-that the task's status matches: Tested, Waiting or Review. When the implementer reports in the
-standard mode, compare the Test writer and Implementer fields and the claim comments with what was
-agreed at pickup. Tell the developer before PR review when both roles name the same model, or a role
-ran on another model or effort level than agreed. Then remove the role's worktree, as the
-guide's Build roles section says: check with `git -C <path> status` and `git -C <path> log @{u}..`
-that it holds nothing unpushed, then `git worktree remove <path>`, never with `--force`. Take the developer through a blocking
-question or a judgment call with the guide's decision flow.
+that the task's status matches: Tested, Waiting or Review. When the implementer reports, compare the
+Test writer and Implementer fields and the claim comments with what was agreed at pickup. Tell the
+developer before PR review when both roles name the same model, or a role ran on another model or
+effort level than agreed. Start the separate review, where one was agreed. Then remove the role's
+worktree, as the guide's Build roles section says: check with `git -C <path> status` and `git -C
+<path> log @{u}..` that it holds nothing unpushed, then `git worktree remove <path>`, never with
+`--force`. Take the developer through a blocking question or a judgment call with the guide's
+decision flow.
 
 Fetch before you read task states or bring questions to the developer: another tool may have pushed
 since. A task with an open pull request is claimed: read its status from the task file on that
@@ -215,5 +228,3 @@ section names for that cause, on the same branch and pull request. That role rec
 
 To resume a role, send the task to the agent that did the work while it is still there; otherwise
 start a fresh one under the same name, as the guide's Build roles section says.
-
-In the standard mode, do the task's work only through the roles, so the main session stays small.

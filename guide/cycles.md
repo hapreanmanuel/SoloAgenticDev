@@ -42,12 +42,13 @@ these rows, named as written, so every project's retros can be compared:
 - Blocking questions (test writer / implementer)
 - Question causes
 - Judgment calls and actions (expected / unforeseen)
-- Tasks by build mode (standard / lightweight)
+- Review findings fixed before merge
 
 A project may add rows, never rename or remove these.
 
 Every action names its home. An action for the project is a change in the same pull request, such
-as a rule in `AGENTS.md`, a check, a fixed decision or a task. The pull request also removes the
+as a rule in `AGENTS.md`, a fixed decision or a task. A check is code, so it becomes a chore or a
+task. The pull request also removes the
 `## Cycle N` section from `tasks/order.md`. A carried-over task moves to the top of the tasks not in
 a cycle, and the next cycle includes it. An action for the hub becomes an intake issue on the
 hub's repository. An action for the workflow becomes a finding on the workflow's repository, posted once

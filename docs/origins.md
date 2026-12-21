@@ -56,7 +56,8 @@ platform called Nex.
 | Build roles any agent tool can take, with a Tested status between them | The developer works with more than one agent tool and wants to hand either role, or a whole task, to either one |
 | Guidelines for shaping tasks and for readable code and tests, with editable defaults | The developer wants defaults to start from, with few rules enforced; tests are the first place a reader looks to understand the code |
 | Decisions recorded in any step | Planning found choices discovery never reached; a discovery round for four small choices would be ceremony |
-| A separate review proposed for chores and lightweight tasks | Reviews by a fresh agent found real gaps in chores that had passed every check; a lightweight task has the same gap |
+| A separate review proposed for tasks and chores, at low effort by default | Reviews by a fresh agent found real gaps in chores that had passed every check, and bugs in tasks whose approved tests all passed |
+| A navigator that hands code and its review to other agents | Its session filled with details of the code and lost the overview; a handed-over chore also has to be written down clearly |
 | One goal per navigator session, and a pause before exploring turns into a large change | Reading the code led to a refactor that cost more than expected, and what the session had learned lived only in the chat |
 
 ## Left out

@@ -2,14 +2,16 @@
 
 - <a id="navigator"></a>**Navigator:** The role that works with the developer. It is a role, not a
   session; it runs in the main session. The developer decides the direction; the navigator asks,
-  proposes and records.
+  proposes and records. The navigator keeps the overview of the project and maintains its documents,
+  architecture and tasks. It reads code to answer the developer's questions and to guide their
+  review, but separate agents write the code, make the [chores](tasks.md#chores) and do the
+  [reviews](tasks.md#separate-review).
 - <a id="hub-navigator"></a>**Hub Navigator:** One per hub. Runs framing, proposes handoffs, answers
   the projects' `question` issues, triages intake, and never reads a project's files.
 - <a id="project-navigator"></a>**Project Navigator:** One per project repository, so a product can
-  have several. Runs discovery, planning and chores, and asks the hub through `question` issues or
-  intake issues. It starts the build roles and reads what they report on the pull request
-  (stops and the pull request itself). It takes both build roles itself only in the lightweight
-  [build mode](#build-mode).
+  have several. Runs discovery and planning, and asks the hub through `question` issues or intake
+  issues. It starts the agents for build roles, chores and separate reviews, and reads what they
+  report on the pull request.
 - <a id="product"></a>**Product:** What the developer builds and offers, made of one or more
   projects.
 - <a id="hub"></a>**Hub:** The developer's home for a product: everything outside its projects'
@@ -37,9 +39,6 @@
   file. See [Chores](tasks.md#chores).
 - <a id="cycle"></a>**Cycle:** A group of Ready tasks built together toward one goal, ended by a
   retro. See [Cycles](cycles.md).
-- <a id="build-mode"></a>**Build mode:** How a task's build roles are taken. Standard: a separate
-  agent for each role. Lightweight: one agent takes both, tests first. See
-  [Build modes](build.md#build-modes).
 - <a id="boundary"></a>**Boundary:** Where a task's behavior is seen from outside: a signature, an
   endpoint, a command, a screen or a file. The task names it before any test is written.
 - <a id="acceptance-criteria"></a>**Acceptance criteria:** Checkable statements that prove a task
@@ -60,6 +59,8 @@
   stop, written in the task with its reason. The developer can overrule it at PR review.
 - <a id="test-approval"></a>**Test approval:** The implementer's check of the acceptance tests
   against its plan and the criteria, before it writes code. See [Build roles](build.md#build-roles).
+- <a id="separate-review"></a>**Separate review:** A review of a finished change by a fresh agent,
+  the reviewer, before the developer's PR review. See [Separate review](tasks.md#separate-review).
 - <a id="pr-review"></a>**PR review:** The developer's check of a pull request before merging it:
   what no check covers. See [Definition of Done](tasks.md#definition-of-done).
 - <a id="decision-status"></a>**Decision status:** One of five.

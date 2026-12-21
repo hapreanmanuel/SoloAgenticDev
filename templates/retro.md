@@ -18,7 +18,7 @@
 | Blocking questions (test writer / implementer) | |
 | Question causes | |
 | Judgment calls and actions (expected / unforeseen) | |
-| Tasks by build mode (standard / lightweight) | |
+| Review findings fixed before merge | |
 
 ## What worked
 
@@ -36,8 +36,8 @@
 
 ## Actions
 
-<!-- Every action names its home: a change in this pull request (AGENTS.md, a check, a decision,
-     a task), an intake issue on the hub's repository, or a finding on the workflow's
+<!-- Every action names its home: a change in this pull request (AGENTS.md, a decision, a task),
+     a chore for a check, an intake issue on the hub's repository, or a finding on the workflow's
      repository. -->
 
 | Action | Home |

@@ -6,8 +6,8 @@
      Depends on: links to the task files, or none
      Test writer: the tool that wrote the tests, by its own name, and its model with the version,
        such as claude/opus-5.5 or codex/gpt-6.2-astra; or developer; none for a Developer task; empty until picked up
-     Implementer: who wrote the code, written the same way; a different model from the test writer,
-       except in the lightweight build mode, where one agent takes both; empty until picked up
+     Implementer: who wrote the code, written the same way; a different model from the test writer;
+       empty until picked up
      Misses: raised each time PR review sends the task back
      Links start with / so they resolve from the repository root, also after the move to
      tasks/done/. -->

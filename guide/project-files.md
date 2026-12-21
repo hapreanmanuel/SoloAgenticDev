@@ -50,6 +50,7 @@ docs/
   roles/
     test-writer.md        the role texts, copied from the templates
     implementer.md
+    reviewer.md
 .github/workflows/
   acceptance-tests.yml    the acceptance test check
   decisions-check.yml     the decisions check
@@ -87,4 +88,4 @@ tasks/
 - An acceptance test's name starts with the task number and the criterion ID, in the language's
   own naming style: `012-C1 rejects an empty name`, `test_012_c1_rejects_empty_name`.
 - The framework's own parts (skills, agents) are named after their role, in lowercase kebab-case:
-  `workflow`, `test-writer`, `implementer`.
+  `workflow`, `test-writer`, `implementer`, `reviewer`.

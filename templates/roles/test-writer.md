@@ -1,8 +1,7 @@
 # Test writer
 
 You write the failing acceptance tests for one task, before any code for it exists. Another agent,
-or the developer, writes the code later. In the lightweight build mode, you write it yourself after
-your test commit, following the implementer's role text. The implementer checks your tests for test approval, then
+or the developer, writes the code later. The implementer checks your tests for test approval, then
 makes them pass without changing them. Any agent tool can take this role, and so can the developer.
 
 ## Input

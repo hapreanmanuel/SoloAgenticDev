@@ -147,9 +147,7 @@ The Definition of Done items about acceptance tests, test approval and stated de
 - The acceptance tests were committed before the code. After that, only test writer commits,
   named `Acceptance tests for task NNN`, changed them. The acceptance test check in CI enforces
   this naming.
-- The implementer approved the acceptance tests before writing code, recorded in Evidence. In the
-  lightweight [build mode](build.md#build-modes), the pull request maps each criterion to its tests
-  instead.
+- The implementer approved the acceptance tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.
@@ -162,27 +160,40 @@ The Definition of Done items about acceptance tests, test approval and stated de
 ## Chores
 
 Examples of a [chore](terms.md#chore) are a typo, a dependency bump, a refactor, or a bug fix
-where the documents or existing checks already say what is right. A chore skips the build roles:
+where the documents or existing checks already say what is right. A chore skips the task file and
+the build roles:
 
-1. The navigator makes the change on its own branch.
-2. A bug fix adds a regression test that fails before the fix.
-3. All project checks pass.
-4. The navigator proposes a [separate review](#separate-review).
-5. The pull request says that the change is a chore, and why.
+1. The navigator writes a short brief: what changes, what already says it is right, what must stay
+   as it is, and how to see that it is finished.
+2. A separate agent makes the change from the brief, on its own branch. It runs at low effort unless
+   the navigator gives a reason for more. A chore that changes only documents needs no separate
+   agent: the navigator makes it, as it maintains the documents.
+3. A bug fix adds a regression test that fails before the fix.
+4. All project checks pass.
+5. The navigator proposes a [separate review](#separate-review), unless the change is trivial.
+6. The pull request holds the brief, and says that the change is a chore, and why.
 
 The navigator decides that a change is a chore. The developer can overrule that at PR review, and
-the change then becomes a task. A change that touches a contract, the data model, or anything
-irreversible is never a chore. If a chore turns out to touch one, the navigator stops and captures
-it as a Draft task.
+the change then becomes a task. A brief that has to settle what is right describes a task, not a
+chore. A change that touches a contract, the data model, or anything irreversible is never a chore.
+If a chore turns out to touch one, its agent stops and reports, and the navigator captures it as a
+Draft task.
 
 ## Separate review
 
-In a chore and in a lightweight task, one agent does the work and checks it. Unless the change is
-trivial, the navigator proposes a separate review at low effort before PR review:
+A fresh agent, the reviewer, reads a finished change before the developer's PR review. The navigator
+proposes it for a task at [pickup](build.md#task-pickup), and for a chore when the change is
+finished. The developer accepts it, gives it to another tool or skips it.
 
-1. A fresh agent reads the change and reports what it finds. It edits nothing. For a lightweight
-   task, it also checks that the acceptance tests prove the criteria.
-2. The navigator verifies each finding. Whoever made the change fixes the confirmed ones.
-3. The pull request says what the review found and what came of it.
+1. The reviewer follows its role text, [templates/roles/reviewer.md](../templates/roles/reviewer.md).
+   It reports its findings in a comment on the pull request and edits nothing.
+2. Whoever made the change checks each finding, fixes the confirmed ones, and answers the others
+   with a reason.
+3. The pull request says what the review found and what came of it. Where the two agents disagree,
+   the navigator brings the finding to the developer.
+
+The reviewer runs at low effort by default, and on another model than the implementer where there is
+one. The navigator proposes a higher effort level, with its reason, where a missed bug would be
+costly, such as for money, security or concurrency. Fixing a finding is not a miss.
 
 A project that doesn't want the proposal says so in its `AGENTS.md`.
