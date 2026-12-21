@@ -40,10 +40,10 @@ Pull requests from others aren't accepted yet.
   drastic changes to the process. There are no versions, changelog or migration notes.
 - **Shaped by one developer.** The workflow fits one developer's way of working, which may not
   match another's.
-- **Claude Code first.** Any coding agent can take a task's build roles. The navigator, which runs
-  shaping, planning and review, lives in a Claude Code skill that other tools don't load. The
-  project's `AGENTS.md` points another tool to that skill on GitHub, but no other tool has run as
-  the navigator from it yet ([#26](https://github.com/hapreanmanuel/SoloAgenticDev/issues/26)).
+- **Claude Code first.** Any coding agent can take a task's build roles or review it. The navigator,
+  which runs shaping and planning and starts the other agents, lives in a Claude Code skill that
+  other tools don't load. The project's `AGENTS.md` points another tool to that skill on GitHub, but
+  no other tool has run as the navigator from it yet ([#26](https://github.com/hapreanmanuel/SoloAgenticDev/issues/26)).
 - **Not tested across a whole lifecycle.** No project has run through every stage yet. Parts of
   the workflow, such as cycles and retros, haven't run through real use.
 - **Little support for bugs.** The workflow says little about reporting and triaging bugs. A bug
@@ -158,8 +158,8 @@ flowchart BT
   - Ends when: the developer merges the pull request that adds the cycle to `tasks/order.md`.
 - **Build**
   - Pillar: Verification.
-  - Who: per task, a test writer agent then an implementer agent, or one agent in both roles in the
-    lightweight build mode; the developer does the PR review and merges.
+  - Who: per task, a test writer agent, then an implementer agent, then a reviewer agent where the
+    developer wants one; the developer does the PR review and merges.
   - Resolves: Definition of Done.
   - Ends when: every task in the cycle is Done, or carried over to the next cycle.
 - **Retro**
@@ -193,7 +193,7 @@ The project documents hold what is true; archived tasks hold what was done.
 - [Decision records](guide/decision-records.md): the decision flow and the rules for decisions.
 - [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores, separate
   review.
-- [Build](guide/build.md): build roles, claiming, stops, questions and misses.
+- [Build](guide/build.md): build roles, claiming, task pickup, stops, questions and misses.
 - [Cycles](guide/cycles.md): cycle start, cycle end and the retro.
 - [Hub](guide/hub.md): the hub, Framing, handoffs and intake.
 - [Project files](guide/project-files.md): the documents every project has, and the file rules.

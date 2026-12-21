@@ -2,8 +2,8 @@
 
 ## Build roles
 
-In build, two roles work on each task, one after the other, on the task's feature branch. In the
-standard [build mode](#build-modes), whoever writes the code never writes the tests that judge it.
+In build, two roles work on each task, one after the other, on the task's feature branch. Whoever
+writes the code never writes the tests that judge it.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
@@ -21,8 +21,7 @@ reaches it.
 
 Any agent tool can take either role, and so can the developer. The two roles can go to one tool or
 to two: one tool writes the tests and another writes the code, or one tool takes the whole task in
-two separate sessions. The developer takes at most one of the two. In the lightweight mode, one
-agent takes both in one session.
+two separate sessions.
 The task file records who took each role, in its Test writer and Implementer fields: the agent
 tool's own name and the model it ran on, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or `developer`. Each tool has
 one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
@@ -35,8 +34,7 @@ levels. With the misses count, these records show which pairings come back wrong
 Each role's steps live in its role text, [templates/roles/](../templates/roles), copied into the
 project's `docs/roles/`. Every tool reads the same text, and a project may adapt its copy. Each run
 of the test writer ends with its commit. A later fix to the tests is another test writer commit,
-never an implementer change. In the standard mode, the main session only hands work to the roles,
-so it stays small.
+never an implementer change. The navigator takes neither role, so its session stays small.
 
 A task is claimed before any work on it. The role that starts a Ready task pushes the task's branch
 at once and opens a draft pull request titled with the task number and title. An open pull request
@@ -48,10 +46,10 @@ review. The claim is the assignment: the role that claims a task writes its name
 branch.
 
 Where the tool supports subagents, the navigator starts each role as a subagent named for the
-task, the role and the tool: `NNN-test-writer-<tool>`, `NNN-implementer-<tool>`, or
-`NNN-builder-<tool>` for one agent in the lightweight mode, such as `015-test-writer-codex`. The
-role's claim comment gives the name. When a task comes back to a role, with the developer's reply
-at a stop, a test found wrong or a miss, the navigator sends it to the agent that did the work, while
+task, the role and the tool: `NNN-test-writer-<tool>`, `NNN-implementer-<tool>` or
+`NNN-reviewer-<tool>`, such as `015-test-writer-codex`. A build role's claim comment gives the name.
+When a task comes back to a role, with the developer's reply at a stop, a test found wrong, review
+findings or a miss, the navigator sends it to the agent that did the work, while
 that agent is still there: it knows why it made its choices, and saves a start. Otherwise a fresh
 agent takes the role under the same name. Each role leaves the task file and the branch so that a
 fresh agent can continue from them alone.
@@ -64,8 +62,9 @@ next records each one word for word in the task file, and sets the status. A sec
 branch risks a rejected push or a silently stale copy, and blurs who wrote what.
 
 Each role works in a checkout of its own, such as a git worktree, and names it in its report. Every
-stop pushes the branch, so the checkout holds nothing the branch lacks. When a role reports, the
-navigator that started it removes its worktree, unless it holds uncommitted or unpushed changes.
+stop pushes the branch, so the checkout holds nothing the branch lacks. When an agent reports,
+also a reviewer or one that made a chore, the navigator that started it removes its worktree, unless
+it holds uncommitted or unpushed changes.
 Git lets only one worktree check out a branch, so a leftover worktree keeps the developer from
 checking out the task's branch for review, and old worktrees pile up. A role that continues the
 task makes a new checkout from the branch.
@@ -74,64 +73,24 @@ The role texts also carry guidelines for readable tests and code. The tests matt
 opens them first to understand the code. The project's conventions in `AGENTS.md` come before
 the guidelines.
 
-## Build modes
+## Task pickup
 
-A task is built in one of two modes. Both keep the task file, the acceptance tests committed before
-the code, the acceptance test check and the developer's PR review.
+When a task is picked up, the navigator proposes in one line who takes each role, the model and
+effort level for each, and whether a [separate review](tasks.md#separate-review) follows, with its
+view for the task. The developer accepts it or changes a part. These questions help:
 
-- **Standard:** two agents, one per role, as [Build roles](#build-roles) describes.
-- **Lightweight:** one agent takes both roles, one after the other, in one session. It writes and
-  commits the acceptance tests as the test writer, then implements as the implementer. It makes no
-  test approval, since it would judge its own tests. Instead, the pull request description maps each
-  criterion to its tests, and the developer checks them against the criteria at PR review. The
-  navigator proposes a [separate review](tasks.md#separate-review) before that.
-
-The lightweight mode takes shortcuts on purpose. Each mode gives up what the other gains:
-
-| | Standard | Lightweight |
-|---|---|---|
-| Gains | Tests written apart from the code; a small main session; any tool for either role | Fewer agent starts; what the session knows reaches the build; no hand-over between roles |
-| Gives up | Two starts per task; knowledge in no document is found again from the code | Independence: no separate agent approves the tests before the code; steps of the role texts are easier to miss |
-
-In the lightweight mode, either the navigator builds the task in its own session or one agent does,
-such as a subagent or a session of another tool. The navigator building it keeps what it knows,
-but its session grows and stays busy until the task is in review, so no other work runs beside it.
-One agent building it costs one start and leaves the navigator free for other work.
-
-`AGENTS.md` names the project's default mode. When a task is picked up, the navigator proposes the
-mode, who builds, and the model and effort level for each role, in one line with its view for the
-task. The developer accepts it or changes a part. These questions help:
-
-- Do the tests need independence, such as for complex state, money, security or privacy?
-- Is the cost of separate agent starts worth more than independent tests for this task?
-- Does the session already know what the build needs, beyond the task and the documents?
-- Should other work run in parallel?
 - Does the task need a stronger model or a higher effort level, such as for complex state or
   concurrency, or will a cheaper one do, such as for mechanical work?
+- Would a wrong test be costly, such as for money, security or privacy? Two different tools then
+  serve the task better, at the cost of the developer starting the other one.
+- Should other work run in parallel?
 - How much usage does the developer have left? The navigator asks once per session.
 
-Planning writes `Standard only` in a task's Notes, with the reason, when the task needs independent
-tests. The role fields record the mode: the same agent in both means lightweight. A change to the
-default applies from the next pickup; a task already started finishes in its mode.
-
-### Models
-
-In the standard mode, the two roles of a task run on different models, so the test approval is never
-one model checking its own blind spots. A task marked `Standard only` is better served by two
-tools, at the cost of the developer starting the other one. The navigator offers the models and
-effort levels its tools offer at the time, and asks the developer about other tools, so no list of
-models goes out of date. When the implementer reports, the navigator compares the two role fields.
-The same model in both means a setting was lost on the way, and the navigator tells the developer
-before PR review.
-
-A change needs less process the more is already settled:
-
-| | Chore | Lightweight task | Standard task |
-|---|---|---|---|
-| Task file | No | Yes | Yes |
-| Acceptance criteria | No: the documents or checks already say what is right | Yes | Yes |
-| Tests before code | Only a regression test for a bug fix | Yes, by the same agent | Yes, by a separate agent |
-| Who builds | The navigator | The navigator or one agent | Two roles |
+The two build roles of a task run on different models, so the test approval is never one model
+checking its own blind spots. The navigator offers the models and effort levels its tools offer at
+the time, and asks the developer about other tools, so no list of models goes out of date. When the
+implementer reports, the navigator compares the two role fields. The same model in both means a
+setting was lost on the way, and the navigator tells the developer before PR review.
 
 ## Stops
 

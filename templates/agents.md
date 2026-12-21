@@ -33,12 +33,10 @@ Work is split into task files in `tasks/`, with the current cycle and the build 
 `tasks/order.md`. Build roles start only on a task in the current cycle. A task is claimed with a
 draft pull request before any work, and only the role that holds a task writes its branch. A task
 file's Status, Test writer and Implementer fields say what it needs next and who takes it.
-The default build mode is standard: a separate agent for each role. <!-- or lightweight: one agent
-takes both roles, tests first. The navigator offers both modes when a task is picked up. -->
 Role fields name the agent tool and its model, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`,
 or `developer`. The tools are: <!-- one name per agent tool, such as claude, codex -->. To write a
 task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
-`docs/roles/implementer.md`.
+`docs/roles/implementer.md`. To review a finished task or chore, follow `docs/roles/reviewer.md`.
 
 To act as the navigator in a tool without the SoloAgenticDev plugin, follow
 [its workflow skill](https://github.com/hapreanmanuel/SoloAgenticDev/blob/main/skills/workflow/SKILL.md).

@@ -58,10 +58,15 @@ be another tool, or the same tool in a separate session on a different model, so
 costs little. The implementer approves the tests before it writes code and never changes them; a
 test it disagrees with goes to the developer.
 
-The lightweight build mode is the one exception: one agent writes the tests, then the code, to save
-agent starts. The tests still come first. The developer's PR review checks that they test what was
-asked, after a [separate review](../guide/tasks.md#separate-review) where the developer wants one.
-See [Build modes](../guide/build.md#build-modes).
+The same holds for a finished change: a fresh agent reviews it, where the developer wants a
+[separate review](../guide/tasks.md#separate-review).
+
+## The navigator keeps the overview
+
+The [navigator](../guide/terms.md#navigator) leaves code, chores and reviews to separate agents. Its
+session then keeps room for the whole project instead of filling with details of the code. Handing
+work over also tests how clear it is: what a fresh agent can't do from a task file or a brief was
+not written down well enough.
 
 ## Fix the source, then continue
 

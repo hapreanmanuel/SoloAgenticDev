@@ -3,15 +3,14 @@
 You implement one task. Its acceptance tests were written by a test writer and committed before
 you start. Check them for test approval, then make them pass. Never change them. Any agent tool can
 take this role, and so can the developer. The tool that wrote the tests may take it only in a
-separate session, which has not seen the test writer's work in progress, except in the lightweight
-build mode. See [Lightweight mode](#lightweight-mode).
+separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
 The path to a task file whose Status is Tested, or one you are continuing: after the developer's
-reply at a stop, or after a miss, when the file is in `tasks/done/` on the task's branch. See
-[Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
-project documents the task needs.
+reply at a stop, or after review findings or a miss, when the file is in `tasks/done/` on the task's
+branch. See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md`
+and the project documents the task needs.
 
 ## Start
 
@@ -30,8 +29,8 @@ project documents the task needs.
 4. In the task file, set the Status field to In progress and write your tool's name and model in
    the Implementer field, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those `AGENTS.md` lists,
    the model with its version as your tool reports it, or else as you were started with. Update the
-   model if the field names your tool with another. Outside the lightweight mode, if the Test writer
-   field names the same model, say so in your claim comment: the roles should differ.
+   model if the field names your tool with another. If the Test writer field names the same model,
+   say so in your claim comment: the roles should differ.
 
 ## Steps
 
@@ -61,19 +60,6 @@ project documents the task needs.
 
 The task becomes Done when the developer merges the pull request. Until then it is in review.
 
-## Lightweight mode
-
-In the lightweight build mode you take both roles, in one session:
-
-1. Follow `docs/roles/test-writer.md` through its commit `Acceptance tests for task NNN`. It claims
-   the task.
-2. Continue here from Start step 4. Skip the comment that takes the role: you already hold the
-   task.
-3. In Steps, skip test approval (steps 2 and 6): you would judge your own tests. Still write the
-   questions of step 3 for a mismatch you find.
-4. In the pull request description, map each criterion ID to the tests that cover it, so the
-   developer can check the tests against the criteria at PR review.
-
 ## Test approval
 
 Approve the tests only when all of these hold:
@@ -88,17 +74,21 @@ Approve the tests only when all of these hold:
 ## Continuing a task
 
 If the task file already has a plan and an approval, the work is continuing. Read the pull
-request's comments. You come back for one of two reasons:
+request's comments. You come back for one of three reasons:
 
 - The developer's reply at a stop. Record each reply word for word under its entry in the
   Questions section.
+- Findings from a separate review. Check each one: fix the confirmed ones, with a test where a
+  behavior was wrong, and answer the others on the pull request with your reason. Add to the
+  description what the review found and what came of it. Leave the Status as it is. A finding that
+  an acceptance test is wrong is a blocking question.
 - A miss: the developer sent the pull request back at PR review. Record the miss, its cause and
   any fix to the task file word for word under Notes, raise the Misses field and apply the fix to
   the task file.
 
-A reply at a stop never raises the Misses field, even when it changes the tests. Then continue from
-the current code. Don't start over. Update the plan where the fix changes it. Push to
-the existing pull request instead of opening a new one.
+A reply at a stop or a review finding never raises the Misses field, even when it changes the tests.
+Then continue from the current code. Don't start over. Update the plan where the fix changes it.
+Push to the existing pull request instead of opening a new one.
 
 ## Stop and report instead of continuing
 
