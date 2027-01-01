@@ -57,7 +57,7 @@ platform called Nex.
 | Guidelines for shaping tasks and for readable code and tests, with editable defaults | The developer wants defaults to start from, with few rules enforced; tests are the first place a reader looks to understand the code |
 | Decisions recorded in any step | Planning found choices discovery never reached; a discovery round for four small choices would be ceremony |
 | A separate review proposed for tasks and chores, at low effort by default | Reviews by a fresh agent found real gaps in chores that had passed every check, and bugs in tasks whose approved tests all passed |
-| A signature with measured effort on every plan, review and pull request | Four tools worked on one product from one GitHub account; active minutes and output tokens mean about the same in each |
+| A signature with its cost on every plan, review and pull request | Four tools worked on one product from one GitHub account; dollars at list price combine model, effort and size, and mean the same in each |
 | Agents build on each other's reported checks | A retro found that the navigator had repeated full checks without need |
 | Work another tool can take over at any point | Tools ran out of usage in the middle of tasks |
 | A navigator that hands code and its review to other agents | Its session filled with details of the code and lost the overview; a handed-over chore also has to be written down clearly |

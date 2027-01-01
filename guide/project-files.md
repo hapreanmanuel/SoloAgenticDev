@@ -57,6 +57,8 @@ docs/
 .github/checks/
   acceptance-tests.sh     the acceptance test check's script, which also runs locally
   decisions-check.sh      the decisions check's script
+scripts/
+  effort.py               prints the cost of a session for its signature
 tasks/
   order.md                the current cycle and the build order of open tasks
   import-users.md         a Draft, not yet numbered

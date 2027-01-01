@@ -10,23 +10,34 @@ Every plan, review and pull request ends with one line that says who did the wor
 
 ```text
 Codex · GPT-6.3 Astra · high · implementation
-OpenCode · DeepSeek V4.1 Flash · high · review · 6 min active · 49k output tokens
+OpenCode · DeepSeek V4.1 Flash · high · review · ~$0.12 · 6 min active
 ```
 
 - **Tool:** the program that runs the model.
 - **Model:** the full name with its version, never only the family.
 - **Effort:** the level, as the tool reports it, left out where the tool has none.
 - **Part:** what the agent did, such as implementation, tests, review or plan.
-- **Measured effort:** the minutes the agent was active and the output tokens it produced, with
-  reasoning. They come from the tool's own records, never from an estimate. They are left out where
-  the agent can't read them.
+- **Cost:** what the work's tokens would cost at the API's list price, and the minutes the agent was
+  active. They come from [scripts/effort.py](../templates/scripts/effort.py), never from an
+  estimate, and are left out where the script can't read the tool's records.
 
 An agent never guesses a part of its signature. For a model or effort level it can't see, it uses
 what it was started with, or asks the developer. Where it can't ask, it writes `effort unknown`.
 
-Active minutes leave out the time spent waiting for a person or another agent. Input tokens are left
-out, because most of them are the same conversation read again at each step. The numbers vary widely
-between similar tasks, so compare tools and models over many tasks, next to what the reviews found.
+The dollars put the model, the effort level and the size of the work in one number that means the
+same in every tool. They are not what a subscription charges, and they say nothing about the quota
+left. Active minutes leave out the time spent waiting for a person.
+
+- The script counts a whole session with its subagents. For a session that did other work too, pass
+  `--since` with the time this work started.
+- A subagent can't measure itself. Whoever started it runs the script with its ID and adds the cost
+  to the pull request.
+- The cost of a change is the sum over its pull request: tests, code, reviews and fixes. Each
+  agent counts once: on its own, or within the session that started it. A cheap
+  build that needs three reviews isn't cheap.
+- Similar tasks vary widely, so compare tools and models over many of them, next to what the reviews
+  found. An unusually high cost is worth a look: the script's table shows whether it went to new
+  input, to output, or to a long conversation read again at each step (cached input).
 
 ## Checks
 

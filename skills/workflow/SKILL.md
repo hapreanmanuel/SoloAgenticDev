@@ -129,6 +129,7 @@ the developer the role text's path and the pull request. Then send the findings 
 made the change, and tell the developer in short what was found and what came of it.
 
 Keep the ID of each agent you start here, to send it findings or a fix to check. When it reports,
+add its cost to the pull request, from `python scripts/effort.py claude --session <ID>`, and
 remove its worktree as the Build section below says.
 
 ## Navigator sessions
@@ -186,8 +187,9 @@ whether a check could enforce it, as the Agent instructions section says. Show t
 move.
 
 When the project lacks `docs/roles/` or one of its role texts, copy it from
-`${CLAUDE_PLUGIN_ROOT}/templates/roles/`. When a copy differs from its template, show the developer
-the difference and ask whether to update it: the project may have adapted it on purpose.
+`${CLAUDE_PLUGIN_ROOT}/templates/roles/`. Copy a missing `scripts/effort.py` from
+`${CLAUDE_PLUGIN_ROOT}/templates/scripts/`. When a copy differs from its template, show the
+developer the difference and ask whether to update it: the project may have adapted it on purpose.
 
 When a Ready task is picked up, propose in one line who takes each role, each role's model and
 effort level, and whether a separate review follows, with your view for this task, as the guide's
