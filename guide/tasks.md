@@ -77,8 +77,12 @@ costly. Planning proposes it and the developer agrees.
 - A task takes the level of its riskiest part. When that part is small, splitting it off keeps the
   rest light.
 - The level sets the default. The developer can change who tests and who reviews at
-  [pickup](build.md#task-pickup).
-- An agent that finds the work riskier than its level stops and reports.
+  [pickup](build.md#task-pickup). The navigator then writes the change in the task: `none` in the
+  Test writer field, or the field emptied for a test writer.
+- When the developer takes the implementer role of a task without a test writer, both role fields
+  say `developer`, and the tests come with the code.
+- An agent that finds the work riskier than its level stops and reports, and the reviewer checks
+  that the level fits the change. The developer decides how the work continues.
 - A task file without a Risk field counts as high.
 
 Tests cost upkeep as well as time to write: a later feature may have to change them. At normal risk,
@@ -93,12 +97,15 @@ its own, and every tool can read the queue.
 - The issue holds the goal, the risk level, the acceptance criteria, the boundary and the expected
   stops. It gets the label `ready` once it meets the [Definition of Ready](#definition-of-ready) and
   the developer agrees.
-- An agent claims it with a draft pull request that says `Closes #N`. An open pull request that
-  closes the issue means another agent holds it.
-- The pull request takes the place of the task file: its description holds the plan, the questions
-  and the evidence, and its state says how far the work is.
-- At high risk, the description also names the commit that added the acceptance tests, and their
-  paths. `git diff --exit-code <commit> -- <paths>` then shows that the code didn't change them.
+- An agent claims it with a draft pull request that says `Closes #N`, opened from a branch with an
+  empty commit. An open pull request that closes the issue means another agent holds it.
+- The pull request takes the place of the task file: its description holds the plan, the questions,
+  the evidence, who took each role and any misses. A draft is being worked on or waits for an
+  answer, and its latest comment says which. Ready for review means the same as the status Review.
+- At high risk, the description also names the last commit of the test writer and the test paths.
+  The acceptance test check reads only task files, so the reviewer checks with `git diff --exit-code
+  <commit> -- <paths>` that the code didn't change them.
+- Issues stand outside `tasks/order.md` and the cycles. The developer picks when one is built.
 
 ## Statuses
 
@@ -187,8 +194,8 @@ The Definition of Done items about acceptance tests, test approval and stated de
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
 - Where the task has a test writer, the acceptance tests were committed before the code. After that,
   only test writer commits, named `Acceptance tests for task NNN`, changed them. The acceptance test
-  check enforces this naming. The implementer approved the tests before writing code, recorded in
-  Evidence.
+  check enforces this naming; for an issue, the reviewer checks it. The implementer approved the
+  tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.
@@ -217,9 +224,10 @@ the build roles:
 
 The navigator decides that a change is a chore. The developer can overrule that at PR review, and
 the change then becomes a task. A brief that has to settle what is right describes a task, not a
-chore. A change that touches a contract, the data model, or anything irreversible is never a chore.
-If a chore turns out to touch one, its agent stops and reports, and the navigator captures it as a
-Draft task.
+chore. A change that touches a contract, the data model, or anything irreversible is never a chore,
+and neither is one that changes how other [high-risk](#risk) code behaves, such as a bug fix in
+payments. If a chore turns out to touch one, its agent stops and reports, and the navigator captures
+it as a Draft task.
 
 ## Separate review
 

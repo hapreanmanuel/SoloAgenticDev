@@ -36,10 +36,10 @@ Then:
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery | `discovery.md`, `decision-records.md`, `project-files.md` |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the guide's Chores section | `tasks.md` |
 | Draft tasks, or decided work not yet split into tasks | Planning | `tasks.md`, `decision-records.md` |
-| The project uses cycles, and the `## Cycle N` section in `tasks/order.md` lists no task or the developer closes the cycle | Retro | `cycles.md` |
+| The project uses cycles, and the `## Cycle N` section in `tasks/order.md` lists no task or the developer closes the cycle; or the developer asks for a retro | Retro | `cycles.md` |
 | Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle if the project uses cycles; or open `ready` issues no pull request closes | Build, starting with the first such task in `tasks/order.md`, or the issue the developer picks | `build.md`, `tasks.md`; `decision-records.md` at a blocking question or judgment call |
 | The project uses cycles, and has Ready tasks and no current cycle | Cycle start | `cycles.md` |
-| Tasks in Waiting or Review | Tell the developer what waits on them | `build.md`; `decision-records.md` at a blocking question or judgment call |
+| Tasks in Waiting or Review, or an open pull request that closes a `ready` issue | Tell the developer what waits on them, or run the role the pull request needs next | `build.md`; `decision-records.md` at a blocking question or judgment call |
 
 A project uses cycles when its `AGENTS.md` says so.
 
@@ -184,7 +184,8 @@ field is `none`.
 
 Propose each task's risk level in Planning, as the guide's Risk section says. Propose an issue
 instead of a task file for a single piece that can start on its own. For an issue, pass the role its
-number, and read the pull request where this section names the task file.
+number, and read the pull request's description and comments where this section names the task file
+or its status.
 
 When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
 what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with

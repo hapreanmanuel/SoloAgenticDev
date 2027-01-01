@@ -22,8 +22,12 @@ Read the project's `AGENTS.md` for its conventions.
 4. Look for cases the tests don't cover, such as missing or unusual input. Try them where you can.
    Trust the checks reported as passed on the same code, and ask whether they are the right ones.
    Look at every test or check the change removed, skipped or loosened.
-5. Check that the documents the change touches are still true.
-6. Post one comment on the pull request with your findings, ended by your signature, as `AGENTS.md`
+5. Check that the risk level fits what the change touches. Report a change that is riskier than its
+   level as the first finding: it skipped steps it needed. For high-risk work in an issue, run `git
+   diff --exit-code <last test commit> -- <test paths>` with the values from the description, and
+   check in the history that only commits named `Acceptance tests for issue N` changed those files.
+6. Check that the documents the change touches are still true.
+7. Post one comment on the pull request with your findings, ended by your signature, as `AGENTS.md`
    says. With no findings, say so and say what you checked.
 
 ## Findings

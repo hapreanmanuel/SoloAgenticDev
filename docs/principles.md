@@ -61,7 +61,8 @@ test it disagrees with goes to the developer.
 
 The same holds for a finished change: a fresh agent reviews it, where the developer wants a
 [separate review](../guide/tasks.md#separate-review). For work without a test writer, that review is
-the independent look, and it covers the tests too.
+the only independent look, and it covers the tests too. Skipping it is the developer's choice, never
+the agent's.
 
 ## The navigator keeps the overview
 

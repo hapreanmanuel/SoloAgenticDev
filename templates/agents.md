@@ -55,7 +55,7 @@ part. Stop and report when it turns out riskier than its level.
 - **High** (money, security, personal data, contracts, the data model, anything hard to undo): a
   separate agent writes the acceptance tests before the code, and another model reviews the change.
 - **Normal** (other behavior): write the tests with the code, for what matters. A fresh agent
-  reviews the change.
+  reviews the change, unless the developer skips that.
 - **Feel** (look, animation, sound, wording, prototypes): one test shows that it starts. The
   developer tries it.
 
@@ -63,9 +63,9 @@ part. Stop and report when it turns out riskier than its level.
 
 <!-- Keep what the project uses: task files, issues or both; cycles or not. -->
 
-Single pieces of work are issues labeled `ready`. Claim one with a draft pull request that says
-`Closes #N`; an open one means another agent holds it. Its description holds the plan, the questions
-and the evidence.
+Single pieces of work are issues labeled `ready`. Claim one with an empty commit on a new branch and
+a draft pull request that says `Closes #N`; an open one means another agent holds it. Its
+description holds the plan, the questions and the evidence.
 
 Work planned ahead is split into task files in `tasks/`, with the build order in `tasks/order.md`.
 The project uses cycles: build roles start only on a task in the current cycle. A task is claimed

@@ -12,10 +12,12 @@ Read nothing about how the task will be implemented: no plan, no draft code.
 
 When the work is in an issue labeled `ready`, the issue takes the task file's place for what to
 build, and the pull request's description for what you record: questions and tests. Steps about the
-Status, `tasks/order.md` and `tasks/done/` then don't apply. To claim the issue, open the draft pull
-request with `Closes #N`, and stop if an open one already closes it. Stop by writing your question
-in the description, and say so in a comment. Name your commit `Acceptance tests for issue N`, and
-write the commit and the test paths in the description.
+Status, `tasks/order.md` and `tasks/done/` then don't apply. If the issue was given to you to
+continue, work on its open pull request. Otherwise claim it: stop if an open pull request already
+closes it, push a branch with an empty commit named `Claim issue N`, and open a draft pull request
+that says `Closes #N`. Stop by writing your question in the description, and say so in a comment.
+Name each of your commits `Acceptance tests for issue N`, and keep the last one's ID and the test
+paths in the description.
 
 ## Start
 

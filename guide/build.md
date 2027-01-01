@@ -106,7 +106,9 @@ A task pauses at a [stop](terms.md#stop) and resumes once it has what it needs:
   an agent can't or mustn't do in their place.
 
 A task also stops when the change grows past twice its [plan estimate](terms.md#plan-estimate). It
-goes to Waiting, so the developer can split it or accept the new size.
+goes to Waiting, so the developer can split it or accept the new size. The same holds when the work
+turns out riskier than its [risk level](tasks.md#risk): the developer raises the level, splits the
+risky part off or accepts it.
 
 Planning settles a judgment call that can be decided before the build as a criterion. It writes the
 judgment calls and actions it still expects in the task's Questions section. Blocking questions are

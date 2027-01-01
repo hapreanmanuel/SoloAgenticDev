@@ -16,10 +16,11 @@ project documents the task needs.
 
 When the work is in an issue labeled `ready`, the issue takes the task file's place for what to
 build, and the pull request's description for what you record: plan, questions, tests and evidence.
-Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. To claim the issue,
-open the draft pull request with `Closes #N`, and stop if an open one already closes it. At high
-risk, the test writer opened it, so continue there. Stop by writing your question in the
-description, and say so in a comment.
+Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. If the issue was given
+to you to continue, work on its open pull request. Otherwise claim it: stop if an open pull request
+already closes it, push a branch with an empty commit named `Claim issue N`, and open a draft pull
+request that says `Closes #N`. At high risk, the test writer opened the pull request, so continue
+there. Stop by writing your question in the description, and say so in a comment.
 
 ## Start
 
@@ -31,11 +32,11 @@ description, and say so in a comment.
    the main branch lists the task, in the current cycle's section if the project uses cycles. If it
    doesn't, stop and report. Read it on the main branch: the task's own branch removes the task from
    it once the pull request is ready for review. Work on the task's branch and pull request, where
-   the acceptance tests are committed. A task without a test writer has none yet, so claim it: if an
-   open pull request has the task number in its title, another agent holds it, so stop and report.
-   Otherwise create the branch from the main branch, commit the fields of step 4, push, and open a
-   draft pull request titled with the task number and title. A rejected push means another agent was
-   first.
+   the acceptance tests are committed. A task without a test writer has none yet, so claim it,
+   unless you are continuing it: if an open pull request has the task number in its title, another
+   agent holds it, so stop and report. Otherwise create the branch from the main branch, commit the
+   fields of step 4, push, and open a draft pull request titled with the task number and title. A
+   rejected push means another agent was first.
 3. Comment on the pull request that you take the implementer role, with the name you were started
    under, if any, your model, and your effort level if your tool has one. Then read its comments
    again. If a newer comment takes the same role, another session holds it: stop and report.
@@ -127,6 +128,8 @@ Push to the existing pull request instead of opening a new one.
   continue.
 - The work needs an action only the developer can take, such as creating an account.
 - The change grows past twice the plan estimate.
+- The work is riskier than the task's risk level says, such as a change to money or personal data in
+  a normal task.
 
 Write each stop in the task file's Questions section, in the format its comment shows, so the
 developer can reply without opening the code. Set the Status to Waiting, commit and push, and
