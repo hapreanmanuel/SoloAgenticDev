@@ -64,8 +64,9 @@ Read nothing about how the task will be implemented: no plan, no draft code.
     request that the task is Tested.
 
 If the task is In progress with an unfinished set of tests, and the developer gave it to you,
-another test writer stopped partway. Read its comment on what is done and what is next, and complete
-the steps above for the criteria that have no tests yet.
+another test writer stopped partway. Read its progress comment and compare the branch with every
+case from step 1. Complete missing cases even where a criterion already has a test. Run the full
+set as in step 6 before marking the task Tested.
 
 If the task was already Tested, a test or criterion was found wrong. Read the pull
 request's comments. You come back for one of two reasons:
