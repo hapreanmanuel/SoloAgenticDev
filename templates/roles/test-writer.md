@@ -29,11 +29,12 @@ Read nothing about how the task will be implemented: no plan, no draft code.
    pull request titled with the task number and title. A rejected push means another agent claimed
    it first: stop and report. Comment on the pull request that you take the test writer role, with
    the name you were started under, if any, your model, and your effort level if your tool has one.
-4. If the task already has a pull request, work on its branch. Comment on the pull request that
-   you take the test writer role, with the name you were started under, if any, your model, and your
+4. If the task already has a pull request, work on its branch. Comment on the pull request that you
+   take the test writer role, with the name you were started under, if any, your model, and your
    effort level if your tool has one. Update the model in the Test writer field if this run's
-   differs. Then read the pull request's comments again. If a newer comment takes the same role, another session holds it: stop and
-   report.
+   differs, and add your tool after the first one's name if you take over from it. Then read the
+   pull request's comments again. If a newer comment takes the same role, another session holds it:
+   stop and report.
 
 ## Steps
 
@@ -56,11 +57,17 @@ Read nothing about how the task will be implemented: no plan, no draft code.
    Don't test those cases.
 9. Set the task's Status to Tested.
 10. Commit the tests and the task file together, with the message `Acceptance tests for task NNN`,
-    where NNN is the task number. An agent ends the message with a `Co-Authored-By:` line naming
-    its tool and model. Push the branch, and comment on the pull request that the task is
-    Tested.
+    where NNN is the task number. If you commit in several steps, give every commit that message:
+    the acceptance test check refuses any other. After each step, keep one comment on the pull
+    request with what is done, what is next and what is not checked. An agent ends the message with
+    a `Co-Authored-By:` line naming its tool and model. Push the branch, and comment on the pull
+    request that the task is Tested.
 
-If the task already has acceptance tests, a test or criterion was found wrong. Read the pull
+If the task is In progress with an unfinished set of tests, and the developer gave it to you,
+another test writer stopped partway. Read its comment on what is done and what is next, and complete
+the steps above for the criteria that have no tests yet.
+
+If the task was already Tested, a test or criterion was found wrong. Read the pull
 request's comments. You come back for one of two reasons:
 
 - An answer to a question about the tests. Record it word for word under its question in the task

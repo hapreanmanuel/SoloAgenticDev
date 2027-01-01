@@ -7,10 +7,10 @@ separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
-The path to a task file whose Status is Tested, or one you are continuing: after the developer's
-reply at a stop, or after review findings or a miss, when the file is in `tasks/done/` on the task's
-branch. See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md`
-and the project documents the task needs.
+The path to a task file whose Status is Tested, or one you are continuing: after another agent left
+it unfinished, after the developer's reply at a stop, or after review findings or a miss, when the
+file is in `tasks/done/` on the task's branch. See [Continuing a task](#continuing-a-task). Read the
+task file, the project's `AGENTS.md` and the project documents the task needs.
 
 ## Start
 
@@ -29,7 +29,8 @@ and the project documents the task needs.
 4. In the task file, set the Status field to In progress and write your tool's name and model in
    the Implementer field, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those `AGENTS.md` lists,
    the model with its version as your tool reports it, or else as you were started with. Update the
-   model if the field names your tool with another. If the Test writer field names the same model,
+   model if the field names your tool with another. If you take over from another tool, add yours
+   after its name. If the Test writer field names the same model,
    say so in your claim comment: the roles should differ.
 
 ## Steps
@@ -53,9 +54,9 @@ and the project documents the task needs.
    work. Commit and push after each step that makes sense on its own, and keep one comment on the
    pull request with what is done, what is next and what is not checked.
 8. When the code is final, run all project checks once, with the commands in `AGENTS.md`. After a
-   failure, fix it and run the failed check again. Wait for a long command in one long wait: each
-   step sends the whole conversation again. Report the commands, their results and the commit in the
-   pull request.
+   failure, fix it, then run the failed check again with every check the fix could affect. Wait for
+   a long command in one long wait: each step sends the whole conversation again. Report the
+   commands, their results and the commit in the pull request.
 9. Fill in evidence for each criterion under Evidence.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
     `tasks/order.md`, where that isn't done yet. Update the links to it in other task files.
@@ -78,9 +79,12 @@ Approve the tests only when all of these hold:
 
 ## Continuing a task
 
-If the task file already has a plan and an approval, the work is continuing. Read the pull
-request's comments. You come back for one of three reasons:
+If the task's pull request already has an implementer's claim, the work is continuing. Read the pull
+request's comments. You come back for one of four reasons:
 
+- Another agent left the work unfinished, and the developer gave it to you. Read its comment on what
+  is done and what is next, compare it with the branch, and go on from the first step not done.
+  Without a recorded test approval, make your own.
 - The developer's reply at a stop. Record each reply word for word under its entry in the
   Questions section.
 - Findings from a separate review. Check each one: fix the confirmed ones, with a test where a

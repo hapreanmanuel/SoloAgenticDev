@@ -61,8 +61,8 @@
   against its plan and the criteria, before it writes code. See [Build roles](build.md#build-roles).
 - <a id="separate-review"></a>**Separate review:** A review of a finished change by a fresh agent,
   the reviewer, before the developer's PR review. See [Separate review](tasks.md#separate-review).
-- <a id="signature"></a>**Signature:** The line that ends a plan, a review or a pull request and says
-  who did the work. See [Signature](collaboration.md#signature).
+- <a id="signature"></a>**Signature:** The line that ends a plan, a review or a pull request and
+  says who did the work. See [Signature](collaboration.md#signature).
 - <a id="pr-review"></a>**PR review:** The developer's check of a pull request before merging it:
   what no check covers. See [Definition of Done](tasks.md#definition-of-done).
 - <a id="decision-status"></a>**Decision status:** One of five.
