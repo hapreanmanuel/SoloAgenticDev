@@ -30,17 +30,22 @@
 ## Working across tools
 
 - End every plan, review and pull request with a signature: tool · full model name and version ·
-  effort level · part played, such as `Codex · GPT-6.3 Astra · high · implementation`. Add your active
-  minutes and output tokens where your tool records them. Never guess; ask the developer for what you
-  can't see.
-- Run the affected tests while you work, and all the checks the change needs once, on the final code.
+  effort level · part played, such as `Codex · GPT-6.3 Astra · high · implementation`. Never guess
+  the model or effort level: use what you were started with, or ask the developer. Add your active
+  minutes and output tokens only where you can read them from your tool's records.
+- Run the affected tests while you work, and all project checks once, on the final code.
   Report each command, its result, the commit, and what you did not run. Name each test or check you
   removed, skipped or loosened, and why.
-- Trust the checks another agent reported as passed on the same code, and build on them. Run one again
-  when you have a reason, such as changed code, an incomplete report or something that looks wrong.
-- Commit and push after each step that makes sense on its own. Keep one comment on the pull request
-  with what is done, what is next and what is not checked, so another tool can take over.
-- To take over unfinished work, say so in a comment, then continue on the same branch.
+- Trust the checks another agent reported as passed on the same code, and build on them. Run one
+  again when you have a reason, such as changed code, an incomplete report or something that looks
+  wrong.
+- Start work on a branch with a draft pull request that says what was asked. Commit and push after
+  each step that makes sense on its own. Keep one comment on the pull request with what is done,
+  what is next and what is not checked, so another tool can take over.
+- Take over another agent's work only when the developer says so. Read the pull request's comments,
+  say in a new one that you continue, and stay on the same branch. From then on, only you write it.
+- When you resume after a pause, fetch and read the comments first. If another agent took over, stop
+  and report.
 
 ## Risk
 
@@ -49,10 +54,10 @@ part. Stop and report when it turns out riskier than its level.
 
 - **High** (money, security, personal data, contracts, the data model, anything hard to undo): a
   separate agent writes the acceptance tests before the code, and another model reviews the change.
-- **Normal** (other behavior): write the tests with the code, for what matters. A fresh agent reviews
-  the change.
-- **Feel** (look, animation, sound, wording, prototypes): one test shows that it starts. The developer
-  tries it.
+- **Normal** (other behavior): write the tests with the code, for what matters. A fresh agent
+  reviews the change.
+- **Feel** (look, animation, sound, wording, prototypes): one test shows that it starts. The
+  developer tries it.
 
 ## Tasks
 
@@ -62,12 +67,12 @@ Single pieces of work are issues labeled `ready`. Claim one with a draft pull re
 `Closes #N`; an open one means another agent holds it. Its description holds the plan, the questions
 and the evidence.
 
-Work planned ahead is split into task files in `tasks/`, with the build order in `tasks/order.md`. The
-project uses cycles: build roles start only on a task in the current cycle. A task is claimed with a
-draft pull request before any work, and only the role that holds a task writes its branch. A task
-file's Status, Test writer and Implementer fields say what it needs next and who takes it.
-Role fields name the agent tool and its model, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`,
-or `developer`. The tools are: <!-- one name per agent tool, such as claude, codex -->. To write a
+Work planned ahead is split into task files in `tasks/`, with the build order in `tasks/order.md`.
+The project uses cycles: build roles start only on a task in the current cycle. A task is claimed
+with a draft pull request before any work, and only the role that holds a task writes its branch. A
+task file's Status, Test writer and Implementer fields say what it needs next and who takes it. Role
+fields name the agent tool and its model, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or
+`developer`. The tools are: <!-- one name per agent tool, such as claude, codex -->. To write a
 task's acceptance tests, follow `docs/roles/test-writer.md`. To implement a task, follow
 `docs/roles/implementer.md`. To review a finished task or chore, follow `docs/roles/reviewer.md`.
 

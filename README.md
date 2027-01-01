@@ -91,10 +91,10 @@ the documents alone. Tasks that don't depend on each other can run in parallel. 
 files.
 
 **Verification: done is proven, not claimed.** Acceptance criteria become tests, written before the
-code where a mistake is costly, and project rules become build and CI checks. Complex tasks can still drift from the
-standards over many iterations. The plan estimate flags a change that outgrows its plan. After a
-miss, the task is fixed first and the work continues from it. The developer's PR review covers what
-no check can. Produces: tests, checks, evidence, a pull request.
+code where a mistake is costly, and project rules become build and CI checks. Complex tasks can
+still drift from the standards over many iterations. The plan estimate flags a change that outgrows
+its plan. After a miss, the task is fixed first and the work continues from it. The developer's PR
+review covers what no check can. Produces: tests, checks, evidence, a pull request.
 
 ## Loop
 
@@ -160,7 +160,8 @@ flowchart BT
 - **Build**
   - Pillar: Verification.
   - Who: per task, a test writer agent where the [risk](guide/tasks.md#risk) is high, then an
-    implementer agent, then a reviewer agent where the developer wants one; the developer does the PR review and merges.
+    implementer agent, then a reviewer agent where the developer wants one; the developer does the
+    PR review and merges.
   - Resolves: Definition of Done.
   - Ends when: the task is Done; in a cycle, when every task is Done or carried over to the next.
 - **Retro**

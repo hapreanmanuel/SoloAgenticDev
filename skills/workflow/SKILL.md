@@ -24,10 +24,10 @@ from them and keep their headings. The project chooses the headings of its other
 
 Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the guide's Writing
 rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
-document.
-Read the first lines of each task file in `tasks/`. In a project, also list its open issues
-labeled `handoff`, `question` or `ready`, with `gh issue list`, and the intake issues it opened on the hub's
-repository that changed since. In a hub, list its open issues labeled `intake`. Then:
+document. Read the first lines of each task file in `tasks/`. In a project, also list its open
+issues labeled `handoff`, `question` or `ready`, with `gh issue list`, and the intake issues it
+opened on the hub's repository that changed since. In a hub, list its open issues labeled `intake`.
+Then:
 
 | State | Step | Read in `guide/` |
 |---|---|---|
@@ -100,9 +100,10 @@ old ID and update every citation in the same change. When work contradicts a dec
 decision's current text and the conflicting point side by side, say which one you would change and
 why, and ask once. Then edit both sides in the same change.
 
-When the project's `.github/workflows/` lacks `acceptance-tests.yml` or `decisions-check.yml`,
-copy it from `${CLAUDE_PLUGIN_ROOT}/templates/`, with its script from
-`${CLAUDE_PLUGIN_ROOT}/templates/checks/` into `.github/checks/`.
+When `.github/checks/` lacks a check's script, copy it from
+`${CLAUDE_PLUGIN_ROOT}/templates/checks/`. Unless the project's `AGENTS.md` says that checks run
+only locally, also copy a missing `acceptance-tests.yml` or `decisions-check.yml` to
+`.github/workflows/` from `${CLAUDE_PLUGIN_ROOT}/templates/`.
 
 ## Agent instructions
 

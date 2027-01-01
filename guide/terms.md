@@ -34,7 +34,8 @@
 - <a id="feature"></a>**Feature:** A capability the project gains, described in the project
   documents and split into tasks.
 - <a id="task"></a>**Task:** One piece of a feature that can be built and checked on its own,
-  recorded in one task file or one [issue](tasks.md#work-in-an-issue). A code task ends in one pull request.
+  recorded in one task file or one [issue](tasks.md#work-in-an-issue). A code task ends in one pull
+  request.
 - <a id="chore"></a>**Chore:** A change that adds no behavior at a boundary, made without a task
   file. See [Chores](tasks.md#chores).
 - <a id="cycle"></a>**Cycle:** A group of Ready tasks built together toward one goal, ended by a
@@ -63,8 +64,8 @@
   against its plan and the criteria, before it writes code. See [Build roles](build.md#build-roles).
 - <a id="separate-review"></a>**Separate review:** A review of a finished change by a fresh agent,
   the reviewer, before the developer's PR review. See [Separate review](tasks.md#separate-review).
-- <a id="signature"></a>**Signature:** The line that ends a plan, a review or a pull request and says
-  who did the work. See [Signature](collaboration.md#signature).
+- <a id="signature"></a>**Signature:** The line that ends a plan, a review or a pull request and
+  says who did the work. See [Signature](collaboration.md#signature).
 - <a id="pr-review"></a>**PR review:** The developer's check of a pull request before merging it:
   what no check covers. See [Definition of Done](tasks.md#definition-of-done).
 - <a id="decision-status"></a>**Decision status:** One of five.

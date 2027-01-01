@@ -3,14 +3,14 @@
 ## Build roles
 
 A high-risk task goes through two roles, one after the other, on the task's feature branch, so that
-whoever writes the code never writes the tests that judge it. A task at another
-[risk level](tasks.md#risk) has no test writer: the implementer claims it from Ready, writes the tests
+whoever writes the code never writes the tests that judge it. A task at another [risk
+level](tasks.md#risk) has no test writer: the implementer claims it from Ready, writes the tests
 with the code, and makes no test approval. The steps about the test writer below then don't apply.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
-  - Produces: failing acceptance tests that cover each criterion and its edge cases, in one commit,
-    listed in the task file; questions on what the criteria don't settle.
+  - Produces: failing acceptance tests that cover each criterion and its edge cases, committed
+    before any code and listed in the task file; questions on what the criteria don't settle.
 - **Implementer**
   - Gets: the task file, the project documents and the failing tests.
   - Produces: a plan, the approval of the tests, code that passes them, its own unit tests, and the
@@ -83,7 +83,8 @@ view for the task. The developer accepts it or changes a part. These questions h
 
 - Does the task need a stronger model or a higher effort level, such as for complex state or
   concurrency, or will a cheaper one do, such as for mechanical work?
-- Is the task high risk? Two different tools then serve it better, at the cost of the developer starting the other one.
+- Is the task high risk? Two different tools then serve it better, at the cost of the developer
+  starting the other one.
 - Should other work run in parallel?
 - How much usage does the developer have left? The navigator asks once per session.
 

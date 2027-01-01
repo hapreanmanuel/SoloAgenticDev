@@ -2,23 +2,24 @@
 
 You implement one task. At high risk, a test writer wrote its acceptance tests and committed them
 before you start. Check them for test approval, then make them pass. Never change them. At another
-risk level, the Test writer field is `none` and you write the tests with the code. Any agent tool can
-take this role, and so can the developer. The tool that wrote the tests may take it only in a
+risk level, the Test writer field is `none` and you write the tests with the code. Any agent tool
+can take this role, and so can the developer. The tool that wrote the tests may take it only in a
 separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
 The path to a task file whose Status is Tested, or Ready with `none` as its Test writer, or one you
-are continuing: after the developer's
-reply at a stop, or after review findings or a miss, when the file is in `tasks/done/` on the task's
-branch. See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md`
-and the project documents the task needs.
+are continuing: after another agent left it unfinished, after the developer's reply at a stop, or
+after review findings or a miss, when the file is in `tasks/done/` on the task's branch. See
+[Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md` and the
+project documents the task needs.
 
 When the work is in an issue labeled `ready`, the issue takes the task file's place for what to
 build, and the pull request's description for what you record: plan, questions, tests and evidence.
-Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. To claim the issue, open
-the draft pull request with `Closes #N`, and stop if an open one already closes it. Stop by writing
-your question in the description, and say so in a comment.
+Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. To claim the issue,
+open the draft pull request with `Closes #N`, and stop if an open one already closes it. At high
+risk, the test writer opened it, so continue there. Stop by writing your question in the
+description, and say so in a comment.
 
 ## Start
 
@@ -28,28 +29,28 @@ your question in the description, and say so in a comment.
    it once you have pushed.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
    the main branch lists the task, in the current cycle's section if the project uses cycles. If it
-   doesn't, stop and report.
-   Read it on the main branch: the task's own branch removes the task from it once the pull
-   request is ready for review. Work on the task's branch and pull request, where the acceptance
-   tests are committed. A task without a test writer has none yet, so claim it: if an open pull
-   request has the task number in its title, another agent holds it, so stop and report. Otherwise
-   create the branch from the main branch, commit the fields of step 4, push, and open a draft pull
-   request titled with the task number and title. A rejected push means another agent was first.
+   doesn't, stop and report. Read it on the main branch: the task's own branch removes the task from
+   it once the pull request is ready for review. Work on the task's branch and pull request, where
+   the acceptance tests are committed. A task without a test writer has none yet, so claim it: if an
+   open pull request has the task number in its title, another agent holds it, so stop and report.
+   Otherwise create the branch from the main branch, commit the fields of step 4, push, and open a
+   draft pull request titled with the task number and title. A rejected push means another agent was
+   first.
 3. Comment on the pull request that you take the implementer role, with the name you were started
    under, if any, your model, and your effort level if your tool has one. Then read its comments
    again. If a newer comment takes the same role, another session holds it: stop and report.
-4. In the task file, set the Status field to In progress and write your tool's name and model in
-   the Implementer field, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those `AGENTS.md` lists,
-   the model with its version as your tool reports it, or else as you were started with. Update the
-   model if the field names your tool with another. If the Test writer field names the same model,
-   say so in your claim comment: the roles should differ.
+4. In the task file, set the Status field to In progress and write your tool's name and model in the
+   Implementer field, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`: the tool's name from those
+   `AGENTS.md` lists, the model with its version as your tool reports it, or else as you were
+   started with. Update the model if the field names your tool with another. If you take over from
+   another tool, add yours after its name. If the Test writer field names the same model, say so in
+   your claim comment: the roles should differ.
 
 ## Steps
 
 1. Write the plan in the task file: steps, files touched, plan estimate in lines.
 2. Without a test writer, skip this step and step 6. Read the acceptance tests listed in the task
-   file. Check them for test approval against the plan
-   and the criteria, with the list below.
+   file. Check them for test approval against the plan and the criteria, with the list below.
 3. Write your questions in the task file, labeled `(implementer)`:
    - a blocking question for a test that looks wrong, a mismatch between the plan and a test, a
      criterion left untested, a contradiction between the task and a decision in
@@ -64,14 +65,14 @@ your question in the description, and say so in a comment.
 7. Implement. Add unit tests for the design you choose. Without a test writer, write a test for each
    criterion and for each mistake that would matter, named with the task number and criterion ID,
    such as `012-C1 rejects an empty name`. Extend existing tests before you add similar ones. For a
-   task at risk level feel, one test that shows it starts is enough. Stop at each judgment call and action the
-   task's Questions section names, when the work reaches it. Run only the affected tests while you
-   work. Commit and push after each step that makes sense on its own, and keep one comment on the
-   pull request with what is done, what is next and what is not checked.
+   task at risk level feel, one test that shows it starts is enough. Stop at each judgment call and
+   action the task's Questions section names, when the work reaches it. Run only the affected tests
+   while you work. Commit and push after each step that makes sense on its own, and keep one comment
+   on the pull request with what is done, what is next and what is not checked.
 8. When the code is final, run all project checks once, with the commands in `AGENTS.md`. After a
-   failure, fix it and run the failed check again. Wait for a long command in one long wait: each
-   step sends the whole conversation again. Report the commands, their results and the commit in the
-   pull request.
+   failure, fix it, then run the failed check again with every check the fix could affect. Wait for
+   a long command in one long wait: each step sends the whole conversation again. Report the
+   commands, their results and the commit in the pull request.
 9. Fill in evidence for each criterion under Evidence. Without a test writer, name the test that
    covers it there, and leave the Acceptance tests section empty.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
@@ -95,9 +96,12 @@ Approve the tests only when all of these hold:
 
 ## Continuing a task
 
-If the task file already has a plan and an approval, the work is continuing. Read the pull
-request's comments. You come back for one of three reasons:
+If the task's pull request already has an implementer's claim, the work is continuing. Read the pull
+request's comments. You come back for one of four reasons:
 
+- Another agent left the work unfinished, and the developer gave it to you. Read its comment on what
+  is done and what is next, compare it with the branch, and go on from the first step not done.
+  Where a test writer wrote the tests and no test approval is recorded, make your own.
 - The developer's reply at a stop. Record each reply word for word under its entry in the
   Questions section.
 - Findings from a separate review. Check each one: fix the confirmed ones, with a test where a
