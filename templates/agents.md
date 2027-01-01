@@ -34,9 +34,10 @@
   minutes and output tokens where your tool records them. Never guess; ask the developer for what you
   can't see.
 - Run the affected tests while you work, and all the checks the change needs once, on the final code.
-  Report each command, its result, the commit, and what you did not run.
-- Don't repeat a check another agent reported as passed on the same code. Run it again only when the
-  code changed since, the report is incomplete, or one test settles a specific doubt.
+  Report each command, its result, the commit, and what you did not run. Name each test or check you
+  removed, skipped or loosened, and why.
+- Trust the checks another agent reported as passed on the same code, and build on them. Run one again
+  when you have a reason, such as changed code, an incomplete report or something that looks wrong.
 - Commit and push after each step that makes sense on its own. Keep one comment on the pull request
   with what is done, what is next and what is not checked, so another tool can take over.
 - To take over unfinished work, say so in a comment, then continue on the same branch.

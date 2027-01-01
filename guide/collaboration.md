@@ -31,17 +31,18 @@ between similar tasks, so compare tools and models over many tasks, next to what
 
 Checks run on the agent's own machine. The agent that makes a change runs the affected tests while it
 works, and all the checks the change needs once, on the final code. It reports each command, its
-result, the commit it ran on, and what it did not run.
+result, the commit it ran on, and what it did not run. It also names each test or check it removed,
+skipped or loosened, and why.
 
-A reported run counts. No agent repeats a check that passed on the same code. It runs one again only
-when:
+Agents trust each other's reports. When the checks passed on the same code, the next agent builds on
+that result and spends its effort on what nobody has looked at yet. Running a check again is a choice
+with a reason, not a routine step. Good reasons are:
 
 - the code changed since, also through a merge or a rebase that brought in other changes;
-- the report doesn't say what ran, on which commit or with what result;
-- it has a specific doubt. Then it runs the one test that settles it.
+- the report leaves open what ran, on which commit or with what result;
+- something looks wrong. Often one test settles it.
 
-This trust covers that the checks ran, not that they are the right ones. The reviewer still asks
-whether the tests prove what they should.
+A report says that the checks ran. Whether they are the right ones is the reviewer's question.
 
 GitHub repeats only what the project chooses. Where its free minutes are short, that can be the secret
 scan alone.

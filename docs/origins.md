@@ -58,7 +58,7 @@ platform called Nex.
 | Decisions recorded in any step | Planning found choices discovery never reached; a discovery round for four small choices would be ceremony |
 | A separate review proposed for tasks and chores, at low effort by default | Reviews by a fresh agent found real gaps in chores that had passed every check, and bugs in tasks whose approved tests all passed |
 | A signature with measured effort on every plan, review and pull request | Four tools worked on one product from one GitHub account; active minutes and output tokens mean about the same in each |
-| A check that passed on the same code is not repeated | A retro found that the navigator had repeated full checks without need |
+| Agents build on each other's reported checks | A retro found that the navigator had repeated full checks without need |
 | Work another tool can take over at any point | Tools ran out of usage in the middle of tasks |
 | A navigator that hands code and its review to other agents | Its session filled with details of the code and lost the overview; a handed-over chore also has to be written down clearly |
 | One goal per navigator session, and a pause before exploring turns into a large change | Reading the code led to a refactor that cost more than expected, and what the session had learned lived only in the chat |
