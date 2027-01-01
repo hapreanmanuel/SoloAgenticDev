@@ -27,6 +27,12 @@ rule for long documents: the index of `docs/decisions.md`, and the headings of a
 document. Read the first lines of each task file in `tasks/`. In a project, also list its open
 issues labeled `handoff`, `question` or `ready`, with `gh issue list`, and the intake issues it
 opened on the hub's repository that changed since. In a hub, list its open issues labeled `intake`.
+
+Check open draft pull requests for unfinished work before choosing the next step. Read the task
+on its branch and the latest progress comment. Show the developer any In progress task and ask
+whether the current agent should continue or another should take over. Follow Working across tools
+for a takeover.
+
 Then:
 
 | State | Step | Read in `guide/` |
