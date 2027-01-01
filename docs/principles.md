@@ -45,21 +45,23 @@ are defined in [Terms](../guide/terms.md).
 ## Checks decide Done
 
 A rule that matters is checked at the end of the work by a test, the build or CI, not left to
-instructions an agent may skip. Acceptance criteria become tests written before the code. A failing
+instructions an agent may skip. Acceptance criteria become tests. A failing
 check says what to do instead. Each CI check also runs locally, so an agent finds a failure before
 it pushes. A rule no script can check is one each agent checks before it commits. The developer's
 PR review covers what no check can.
 
 ## The writer doesn't grade its own work
 
-An agent that writes both the code and its tests tests what it built, not what was asked. The
-tests come from a separate agent that sees only the task, before any code exists. That agent may
+An agent that writes both the code and its tests tests what it built, not what was asked. Where a
+mistake is [costly](../guide/tasks.md#risk), the tests come from a separate agent that sees only the
+task, before any code exists. That agent may
 be another tool, or the same tool in a separate session on a different model, so the independence
 costs little. The implementer approves the tests before it writes code and never changes them; a
 test it disagrees with goes to the developer.
 
 The same holds for a finished change: a fresh agent reviews it, where the developer wants a
-[separate review](../guide/tasks.md#separate-review).
+[separate review](../guide/tasks.md#separate-review). For work without a test writer, that review is
+the independent look, and it covers the tests too.
 
 ## The navigator keeps the overview
 

@@ -7,8 +7,8 @@ that worked on the change.
 
 ## Input
 
-A pull request. For a task, read its task file on the pull request's branch and the documents it
-links to. For a chore, read the pull request's description. Read the project's `AGENTS.md` for its
+A pull request. For a task, read its task file on the pull request's branch, or the issue the pull
+request closes, and the documents it links to. For a chore, read the pull request's description. Read the project's `AGENTS.md` for its
 conventions.
 
 ## Steps
@@ -16,7 +16,7 @@ conventions.
 1. Work in a checkout of your own, at the pull request's latest commit. Name its path in your
    report: whoever started you removes it.
 2. Read the whole diff, and the code around it where the diff depends on it.
-3. For a task, check that each acceptance test proves its criterion, and that the code does what the
+3. For a task, check that each criterion has a test or evidence that proves it, and that the code does what the
    criteria and the linked decisions say. For a chore, check that the change does what its
    description says and adds no new behavior.
 4. Look for cases the tests don't cover, such as missing or unusual input. Try them where you can.

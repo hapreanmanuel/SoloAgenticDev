@@ -1,16 +1,24 @@
 # Implementer
 
-You implement one task. Its acceptance tests were written by a test writer and committed before
-you start. Check them for test approval, then make them pass. Never change them. Any agent tool can
+You implement one task. At high risk, a test writer wrote its acceptance tests and committed them
+before you start. Check them for test approval, then make them pass. Never change them. At another
+risk level, the Test writer field is `none` and you write the tests with the code. Any agent tool can
 take this role, and so can the developer. The tool that wrote the tests may take it only in a
 separate session, which has not seen the test writer's work in progress.
 
 ## Input
 
-The path to a task file whose Status is Tested, or one you are continuing: after the developer's
+The path to a task file whose Status is Tested, or Ready with `none` as its Test writer, or one you
+are continuing: after the developer's
 reply at a stop, or after review findings or a miss, when the file is in `tasks/done/` on the task's
 branch. See [Continuing a task](#continuing-a-task). Read the task file, the project's `AGENTS.md`
 and the project documents the task needs.
+
+When the work is in an issue labeled `ready`, the issue takes the task file's place for what to
+build, and the pull request's description for what you record: plan, questions, tests and evidence.
+Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. To claim the issue, open
+the draft pull request with `Closes #N`, and stop if an open one already closes it. Stop by writing
+your question in the description, and say so in a comment.
 
 ## Start
 
@@ -19,10 +27,14 @@ and the project documents the task needs.
    from the task's branch. Name the checkout's path in every report: whoever started you removes
    it once you have pushed.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
-   the main branch lists the task in the current cycle's section. If it doesn't, stop and report.
+   the main branch lists the task, in the current cycle's section if the project uses cycles. If it
+   doesn't, stop and report.
    Read it on the main branch: the task's own branch removes the task from it once the pull
    request is ready for review. Work on the task's branch and pull request, where the acceptance
-   tests are committed.
+   tests are committed. A task without a test writer has none yet, so claim it: if an open pull
+   request has the task number in its title, another agent holds it, so stop and report. Otherwise
+   create the branch from the main branch, commit the fields of step 4, push, and open a draft pull
+   request titled with the task number and title. A rejected push means another agent was first.
 3. Comment on the pull request that you take the implementer role, with the name you were started
    under, if any, your model, and your effort level if your tool has one. Then read its comments
    again. If a newer comment takes the same role, another session holds it: stop and report.
@@ -35,7 +47,8 @@ and the project documents the task needs.
 ## Steps
 
 1. Write the plan in the task file: steps, files touched, plan estimate in lines.
-2. Read the acceptance tests listed in the task file. Check them for test approval against the plan
+2. Without a test writer, skip this step and step 6. Read the acceptance tests listed in the task
+   file. Check them for test approval against the plan
    and the criteria, with the list below.
 3. Write your questions in the task file, labeled `(implementer)`:
    - a blocking question for a test that looks wrong, a mismatch between the plan and a test, a
@@ -48,7 +61,10 @@ and the project documents the task needs.
 5. Stop and report if a blocking question is open.
 6. Otherwise record the test approval under Evidence: `Test approval: acceptance tests checked
    against C1–Cn, approved`.
-7. Implement. Add unit tests for the design you choose. Stop at each judgment call and action the
+7. Implement. Add unit tests for the design you choose. Without a test writer, write a test for each
+   criterion and for each mistake that would matter, named with the task number and criterion ID,
+   such as `012-C1 rejects an empty name`. Extend existing tests before you add similar ones. For a
+   task at risk level feel, one test that shows it starts is enough. Stop at each judgment call and action the
    task's Questions section names, when the work reaches it. Run only the affected tests while you
    work. Commit and push after each step that makes sense on its own, and keep one comment on the
    pull request with what is done, what is next and what is not checked.
@@ -56,7 +72,8 @@ and the project documents the task needs.
    failure, fix it and run the failed check again. Wait for a long command in one long wait: each
    step sends the whole conversation again. Report the commands, their results and the commit in the
    pull request.
-9. Fill in evidence for each criterion under Evidence.
+9. Fill in evidence for each criterion under Evidence. Without a test writer, name the test that
+   covers it there, and leave the Acceptance tests section empty.
 10. Set the Status to Done, move the task file to `tasks/done/` and remove it from
     `tasks/order.md`, where that isn't done yet. Update the links to it in other task files.
     Commit, push and mark the task's draft pull request ready for review. List the stated defaults

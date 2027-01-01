@@ -2,8 +2,10 @@
 
 ## Build roles
 
-In build, two roles work on each task, one after the other, on the task's feature branch. Whoever
-writes the code never writes the tests that judge it.
+A high-risk task goes through two roles, one after the other, on the task's feature branch, so that
+whoever writes the code never writes the tests that judge it. A task at another
+[risk level](tasks.md#risk) has no test writer: the implementer claims it from Ready, writes the tests
+with the code, and makes no test approval. The steps about the test writer below then don't apply.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
@@ -81,8 +83,7 @@ view for the task. The developer accepts it or changes a part. These questions h
 
 - Does the task need a stronger model or a higher effort level, such as for complex state or
   concurrency, or will a cheaper one do, such as for mechanical work?
-- Would a wrong test be costly, such as for money, security or privacy? Two different tools then
-  serve the task better, at the cost of the developer starting the other one.
+- Is the task high risk? Two different tools then serve it better, at the cost of the developer starting the other one.
 - Should other work run in parallel?
 - How much usage does the developer have left? The navigator asks once per session.
 
