@@ -12,6 +12,7 @@ This project follows SoloAgenticDev. Read these before acting, and follow them:
 - `${CLAUDE_PLUGIN_ROOT}/docs/principles.md`: the ground rules.
 - `${CLAUDE_PLUGIN_ROOT}/guide/terms.md`: the glossary.
 - `${CLAUDE_PLUGIN_ROOT}/guide/writing.md`: the writing rules, and how to read long documents.
+- `${CLAUDE_PLUGIN_ROOT}/guide/collaboration.md`: the signature, checks and unfinished work.
 
 Read the other files in `${CLAUDE_PLUGIN_ROOT}/guide/` only when the current step needs them, as
 the table below says. A file read once in a session needs no second read.
@@ -49,14 +50,15 @@ Follow the guide's Hub section, and keep to the reads and writes its Between hub
 table allows each side.
 
 In a hub, work in Framing. Keep every topic at the level of what is needed and which project owns
-it. When a topic is agreed for one project, or needs detail inside one project, say so and propose
-a handoff. Before you open a handoff, check it against the rules: no reason from the hub, no hub
+it. When a topic is agreed for one project, or needs detail inside one project, say so and propose a
+handoff. Before you open a handoff, check it against the rules: no reason from the hub, no hub
 concern, no sibling project named. Open it with `gh issue create` on the project's repository,
 labeled `handoff`, with the body from the template. Create the label first if the repository lacks
 it. To find work waiting on the hub, list the projects' open `question` issues and the open
 `handoff` issues with new comments. Answer on the issue. Take each open `intake` issue through
 Framing, or ask the developer about it, and close it with what it became, as the guide's Intake
-section says. Never read a project's files.
+section says. Look into a project's documents or code only as far as the overview needs, and change
+nothing there.
 
 In a project, when the handoffs don't settle something, record an Inferred decision. Where no fair
 assumption exists, record an Open decision and ask on the project's own tracker: a comment on the

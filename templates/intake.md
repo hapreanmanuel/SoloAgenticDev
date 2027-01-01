@@ -1,5 +1,5 @@
 <!-- The body of an issue labeled `intake` on the hub's repository. The issue title says what
-     the project sends, in one line. It stands alone: the hub never reads the project's files.
+     the project sends, in one line. It stands alone: the hub doesn't need to open the project's files.
      Questions and answers are comments on the issue. Framing closes it with what it became. -->
 
 ## What

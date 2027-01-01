@@ -194,6 +194,7 @@ The project documents hold what is true; archived tasks hold what was done.
 - [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores, separate
   review.
 - [Build](guide/build.md): build roles, claiming, task pickup, stops, questions and misses.
+- [Working across tools](guide/collaboration.md): the signature, checks and unfinished work.
 - [Cycles](guide/cycles.md): cycle start, cycle end and the retro.
 - [Hub](guide/hub.md): the hub, Framing, handoffs and intake.
 - [Project files](guide/project-files.md): the documents every project has, and the file rules.

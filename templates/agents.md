@@ -27,6 +27,20 @@
 
 - Review size: about 400 changed lines of production code per task, plus its tests.
 
+## Working across tools
+
+- End every plan, review and pull request with a signature: tool · full model name and version ·
+  effort level · part played, such as `Codex · GPT-6.3 Astra · high · implementation`. Add your active
+  minutes and output tokens where your tool records them. Never guess; ask the developer for what you
+  can't see.
+- Run the affected tests while you work, and all the checks the change needs once, on the final code.
+  Report each command, its result, the commit, and what you did not run.
+- Don't repeat a check another agent reported as passed on the same code. Run it again only when the
+  code changed since, the report is incomplete, or one test settles a specific doubt.
+- Commit and push after each step that makes sense on its own. Keep one comment on the pull request
+  with what is done, what is next and what is not checked, so another tool can take over.
+- To take over unfinished work, say so in a comment, then continue on the same branch.
+
 ## Tasks
 
 Work is split into task files in `tasks/`, with the current cycle and the build order in
