@@ -1,8 +1,8 @@
 # Implementer
 
-You implement one task. At high risk, a test writer wrote its acceptance tests and committed them
-before you start. Check them for test approval, then make them pass. Never change them. At another
-risk level, the Test writer field is `none` and you write the tests with the code. Any agent tool
+You implement one task. Follow the assignment agreed at pickup. When a test writer commits the
+acceptance tests, check them for test approval, then make them pass. Never change them.
+When the Test writer field says `none`, write tests with the code. Any agent tool
 can take this role, and so can the developer. The tool that wrote the tests may take it only in a
 separate session, which has not seen the test writer's work in progress.
 
@@ -19,8 +19,7 @@ build, and the pull request's description for what you record: plan, questions, 
 Steps about the Status, `tasks/order.md` and `tasks/done/` then don't apply. If the issue was given
 to you to continue, work on its open pull request. Otherwise claim it: stop if an open pull request
 already closes it, push a branch with an empty commit named `Claim issue N`, and open a draft pull
-request that says `Closes #N`. At high risk, the test writer opened the pull request, so continue
-there. Stop by writing your question in the description, and say so in a comment.
+request that says `Closes #N`. When a test writer took the issue, continue on that writer's pull request. Stop by writing your question in the description, and say so in a comment.
 
 ## Start
 

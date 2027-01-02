@@ -33,6 +33,10 @@ on its branch and the latest progress comment. Show the developer any In progres
 whether the current agent should continue or another should take over. Follow Working across tools
 for a takeover.
 
+For each claimed issue, read its pull request and the latest role reports. A test writer's Tested
+comment hands the draft to the implementer. An unanswered stop waits for the developer. Otherwise
+respect the current claim until the developer assigns a takeover.
+
 Then:
 
 | State | Step | Read in `guide/` |
@@ -208,6 +212,9 @@ effort level, and whether a separate review follows, with your view for this tas
 Task pickup section says. Take the models and effort levels from the options your tool offers now
 for starting a subagent, and ask the developer which models another tool has. Ask how much usage the
 developer has left once per session, before the first proposal.
+
+Record the agreed roles in the issue or task at pickup. Use `none` for no test writer.
+Follow that choice even when it differs from the risk default.
 
 For each role, read the task's Test writer or Implementer field:
 

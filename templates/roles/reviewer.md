@@ -23,7 +23,7 @@ Read the project's `AGENTS.md` for its conventions.
    Trust the checks reported as passed on the same code, and ask whether they are the right ones.
    Look at every test or check the change removed, skipped or loosened.
 5. Check that the risk level fits what the change touches. Report a change that is riskier than its
-   level as the first finding: it skipped steps it needed. For high-risk work in an issue, run `git
+   level as the first finding: it skipped steps it needed. For an issue with a test writer, run `git
    diff --exit-code <last test commit> -- <test paths>` with the values from the description, and
    check in the history that only commits named `Acceptance tests for issue N` changed those files.
 6. Check that the documents the change touches are still true.

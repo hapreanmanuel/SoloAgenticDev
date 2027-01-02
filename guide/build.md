@@ -2,8 +2,8 @@
 
 ## Build roles
 
-A high-risk task goes through two roles, one after the other, on the task's feature branch, so that
-whoever writes the code never writes the tests that judge it. A task at another [risk
+By default, a high-risk task goes through two roles, one after the other, on the task's feature branch, so that
+whoever writes the code never writes the tests that judge it. Unless pickup overrides the default, a task at another [risk
 level](tasks.md#risk) has no test writer: the implementer claims it from Ready, writes the tests
 with the code, and makes no test approval. The steps about the test writer below then don't apply.
 
@@ -28,8 +28,8 @@ The task file records who took each role, in its Test writer and Implementer fie
 tool's own name and the model it ran on, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or `developer`. Each tool has
 one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
 carries its version, as the tool reports it, because a short name such as `opus` points to a newer
-model after each release. A Ready task leaves both fields empty, except a Developer task: who builds
-is chosen when the work starts, not in planning. Whoever starts a role writes their name. Each run of
+model after each release. A Ready task leaves unassigned roles empty. Use `none` when the implementer writes the tests.
+Record any change agreed at pickup. Whoever starts a role writes their name. Each run of
 a role states its tool, model and effort level in its claim comment, where the tool has effort
 levels. With the misses count, these records show which pairings come back wrong.
 

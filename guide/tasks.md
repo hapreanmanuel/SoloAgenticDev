@@ -102,9 +102,10 @@ its own, and every tool can read the queue.
 - The pull request takes the place of the task file: its description holds the plan, the questions,
   the evidence, who took each role and any misses. A draft is being worked on or waits for an
   answer, and its latest comment says which. Ready for review means the same as the status Review.
-- At high risk, the description also names the last commit of the test writer and the test paths.
+- When a test writer takes the issue, the description also names the last commit of the test writer and the test paths.
   The acceptance test check reads only task files, so the reviewer checks with `git diff --exit-code
-  <commit> -- <paths>` that the code didn't change them.
+  <commit> -- <paths>` that the final files match. Check each commit too, including changes later reverted.
+  Only `Acceptance tests for issue N` commits may change those paths.
 - Issues stand outside `tasks/order.md` and the cycles. The developer picks when one is built.
 
 ## Statuses
@@ -194,7 +195,7 @@ The Definition of Done items about acceptance tests, test approval and stated de
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
 - Where the task has a test writer, the acceptance tests were committed before the code. After that,
   only test writer commits, named `Acceptance tests for task NNN`, changed them. The acceptance test
-  check enforces this naming; for an issue, the reviewer checks it. The implementer approved the
+  check enforces this naming for task files. For issues, follow Work in an issue above. The implementer approved the
   tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
