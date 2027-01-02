@@ -30,8 +30,10 @@ left. Active minutes leave out the time spent waiting for a person.
 
 - The script counts a whole session with its subagents. For a session that did other work too, pass
   `--since` with the time this work started.
-- A subagent can't measure itself. Whoever started it runs the script with its ID and adds the cost
-  to the pull request.
+- Whoever started a subagent measures it with `--session <ID> --alone`. Use `--alone` for its parent too.
+- Keep one subtotal per session on the pull request. Replace it after each stop or fix.
+  Keep the same start time for that work. A resumed session includes its earlier calls.
+- Mark the total partial whenever a price is missing. Name each unpriced model.
 - The cost of a change is the sum over its pull request: tests, code, reviews and fixes. Each
   agent counts once: on its own, or within the session that started it. A cheap
   build that needs three reviews isn't cheap.

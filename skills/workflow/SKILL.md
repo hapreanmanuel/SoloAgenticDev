@@ -129,8 +129,9 @@ the developer the role text's path and the pull request. Then send the findings 
 made the change, and tell the developer in short what was found and what came of it.
 
 Keep the ID of each agent you start here, to send it findings or a fix to check. When it reports,
-add its cost to the pull request, from `python scripts/effort.py claude --session <ID>`, and
-remove its worktree as the Build section below says.
+run `python scripts/effort.py claude --session <ID> --alone`. Keep one subtotal per agent ID
+on the pull request. Replace it each time the agent reports, including after a fix.
+Remove its worktree as the Build section below says.
 
 ## Navigator sessions
 

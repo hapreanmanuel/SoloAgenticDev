@@ -34,7 +34,8 @@
   the model or effort level: use what you were started with, or ask the developer. Add the cost
   and active minutes that `python scripts/effort.py <tool>` prints, where it knows your tool
   (`claude`, `codex`, `opencode`). If this session did other work too, pass `--since` with the time
-  this work started.
+  this work started. For agents measured separately, use `--alone` on each session, including the parent.
+  Replace each session's subtotal after a resume. Mark the total partial and name any unpriced models.
 - Run the affected tests while you work, and all project checks once, on the final code.
   Report each command, its result, the commit, and what you did not run. Name each test or check you
   removed, skipped or loosened, and why.

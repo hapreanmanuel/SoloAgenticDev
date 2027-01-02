@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Prints what an agent session cost, for its signature: `~$0.85 · 25 min active`.
 
-    python scripts/effort.py claude|codex|opencode [--session ID] [--since WHEN] [--until WHEN]
+    python scripts/effort.py claude|codex|opencode [--session ID] [--since WHEN] [--until WHEN] [--alone]
 
 Without --session it takes the running session where the tool names it, or else the newest session
-of this folder. ID may be the start of an ID, also of a subagent. WHEN is a time such as
-2027-01-02T14:30 (local) or an age such as 90m or 3h. Subagents count with the session that started
-them.
+of this folder, if that was active in the last half hour. ID may be the start of an ID, also of a
+subagent. WHEN is a time such as 2027-01-02T14:30 (local) or an age such as 90m or 3h. Subagents
+count with the session that started them, unless --alone leaves them out.
+
+Run it from the main session. In a subagent, the tool names the session that started it, so the
+result would be that whole session.
 
 The dollars are what the tokens would cost at the API's list price, not what a subscription charges.
 Prices come from https://models.dev/api.json, kept for a day in the temp folder. The script sends
@@ -52,18 +55,23 @@ def read_lines(path):
 
 
 def same_folder(a, b):
-    return os.path.normcase(os.path.abspath(a)) == os.path.normcase(os.path.abspath(b))
+    return os.path.normcase(os.path.realpath(a)) == os.path.normcase(os.path.realpath(b))
+
+
+def data_folder(variable, default):
+    return Path(os.environ.get(variable) or Path.home() / default)
 
 
 def newest(paths):
     return sorted(paths, key=lambda path: path.stat().st_mtime, reverse=True)
 
 
-# Each reader returns (session ID, calls, spans). A span is a (start, end) the agent was working.
+# Each reader returns (session ID, calls, spans, guessed). A span is a (start, end) the agent was
+# working. `guessed` says that the folder, not an ID, led to the session.
 
 
-def read_claude(session):
-    root = Path.home() / ".claude" / "projects"
+def read_claude(session, alone):
+    root = data_folder("CLAUDE_CONFIG_DIR", ".claude") / "projects"
     session = session or os.environ.get("CLAUDE_CODE_SESSION_ID")
     if session:
         files = newest(list(root.glob(f"*/{session}*.jsonl"))
@@ -75,37 +83,42 @@ def read_claude(session):
         return None
     main = files[0]
     calls, spans = {}, []
-    for path in [main, *(main.parent / main.stem / "subagents").rglob("*.jsonl")]:
+    helpers = [] if alone else (main.parent / main.stem / "subagents").rglob("*.jsonl")
+    for path in [main, *helpers]:
         last, asked = None, set()
         for entry in read_lines(path):
             if "timestamp" not in entry or entry.get("type") not in ("user", "assistant"):
+                continue
+            # A forked or resumed session starts with a copy of the one before, under its old ID.
+            if path == main and "subagents" not in main.parts and entry.get("sessionId", main.stem) != main.stem:
                 continue
             at = seconds(entry["timestamp"])
             message = entry.get("message") or {}
             content = message.get("content")
             blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
             results = [b for b in blocks if b.get("type") == "tool_result"]
-            # Time before a prompt, or before the answer to a question, is spent waiting.
+            # Time before a prompt, or before the reply to a question or a plan, is spent waiting.
             waited = entry["type"] == "user" and (
                 not results or any(b.get("tool_use_id") in asked for b in results))
             if last is not None and at > last and not waited:
                 spans.append((last, at))
             last = at
-            asked |= {b.get("id") for b in blocks if b.get("name") == "AskUserQuestion"}
+            asked |= {b.get("id") for b in blocks if b.get("name") in ("AskUserQuestion", "ExitPlanMode")}
             usage = message.get("usage")
             if entry["type"] == "assistant" and usage and message.get("model") != "<synthetic>":
                 write = usage.get("cache_creation_input_tokens") or 0
                 long = (usage.get("cache_creation") or {}).get("ephemeral_1h_input_tokens") or 0
                 # One message spans several lines; the last one holds its final count.
+                fast = " (fast)" if usage.get("speed") == "fast" else ""  # has a price of its own
                 calls[message["id"]] = Call(
-                    at, message["model"], usage.get("input_tokens") or 0,
+                    at, message["model"] + fast, usage.get("input_tokens") or 0,
                     usage.get("cache_read_input_tokens") or 0, write - long, long,
                     usage.get("output_tokens") or 0)
-    return main.stem, list(calls.values()), spans
+    return main.stem, list(calls.values()), spans, not session
 
 
-def read_codex(session):
-    files = newest((Path.home() / ".codex" / "sessions").rglob("*.jsonl"))
+def read_codex(session, alone):
+    files = newest((data_folder("CODEX_HOME", ".codex") / "sessions").rglob("*.jsonl"))
     session = session or os.environ.get("CODEX_THREAD_ID")
     metas = {}
     for path in files:
@@ -118,7 +131,7 @@ def read_codex(session):
     if not main:
         return None
     family = {metas[main]["id"]}
-    while True:
+    while not alone:
         children = {m["id"] for m in metas.values() if m.get("parent_thread_id") in family} - family
         if not children:
             break
@@ -150,11 +163,11 @@ def read_codex(session):
                                   write, 0, use["output_tokens"]))
         if started is not None:
             spans.append((started, at))
-    return metas[main]["id"], calls, spans
+    return metas[main]["id"], calls, spans, not session
 
 
-def read_opencode(session):
-    path = Path.home() / ".local" / "share" / "opencode" / "opencode.db"
+def read_opencode(session, alone):
+    path = data_folder("XDG_DATA_HOME", ".local/share") / "opencode" / "opencode.db"
     if not path.exists():
         return None
     db = sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True)
@@ -165,7 +178,7 @@ def read_opencode(session):
     if not main:
         return None
     family = {main}
-    while True:
+    while not alone:
         children = {row[0] for row in rows if row[1] in family} - family
         if not children:
             break
@@ -183,28 +196,47 @@ def read_opencode(session):
                 calls.append(Call(when["created"] / 1000, entry["model"]["id"], tokens.get("input", 0),
                                   cache.get("read", 0), cache.get("write", 0), 0,
                                   tokens.get("output", 0) + tokens.get("reasoning", 0)))
-    return main, calls, spans
+    return main, calls, spans, not session
 
 
 READERS = {"claude": read_claude, "codex": read_codex, "opencode": read_opencode}
 
 
+def parse_prices(text):
+    prices = json.loads(text)
+    if not isinstance(prices, dict) or not isinstance(prices.get("anthropic"), dict):
+        raise ValueError("not a price list")
+    return prices
+
+
 def load_prices(path):
     if path:
-        return json.loads(Path(path).read_text(encoding="utf-8"))
+        return parse_prices(Path(path).read_text(encoding="utf-8"))
     kept = Path(tempfile.gettempdir()) / "soloagenticdev-prices.json"
-    if kept.exists() and time.time() - kept.stat().st_mtime < 86400:
-        return json.loads(kept.read_text(encoding="utf-8"))
+    try:
+        old, age = parse_prices(kept.read_text(encoding="utf-8")), time.time() - kept.stat().st_mtime
+    except (OSError, ValueError):
+        old, age = None, None
+    if old and age < 86400:
+        return old
     try:
         request = urllib.request.Request(PRICES_URL, headers={"User-Agent": "effort-script"})
         with urllib.request.urlopen(request, timeout=20) as response:
             text = response.read().decode("utf-8")
-        prices = json.loads(text)
-        kept.write_text(text, encoding="utf-8")
-        return prices
+        prices = parse_prices(text)
     except (OSError, ValueError) as error:
+        if old:
+            print(f"Prices are {age / 86400:.0f} days old: {error}", file=sys.stderr)
+            return old
         print(f"No prices: {error}", file=sys.stderr)
         return {}
+    try:
+        part = kept.with_suffix(f".{os.getpid()}")
+        part.write_text(text, encoding="utf-8")
+        part.replace(kept)
+    except OSError:
+        pass  # the prices still serve this run
+    return prices
 
 
 def price_of(model, prices):
@@ -255,13 +287,18 @@ def main():
     parser.add_argument("--session", help="a session or subagent ID, or its start")
     parser.add_argument("--since", type=moment, default=float("-inf"))
     parser.add_argument("--until", type=moment, default=float("inf"))
+    parser.add_argument("--alone", action="store_true", help="leave out the subagents")
     parser.add_argument("--prices", help="a local copy of the price file")
     args = parser.parse_args()
 
-    found = READERS[args.tool](args.session)
+    found = READERS[args.tool](args.session, args.alone)
     if not found:
         sys.exit(f"No {args.tool} session found. Pass --session, or run this in the session's folder.")
-    session, calls, spans = found
+    session, calls, spans, guessed = found
+    latest = max([c.at for c in calls] + [end for _, end in spans], default=0)
+    if guessed and time.time() - latest > 1800:
+        sys.exit(f"The newest {args.tool} session of this folder, {session}, is not running now. "
+                 "Pass --session with that ID if it is the right one.")
     calls = [c for c in calls if args.since <= c.at <= args.until]
     spans = [(max(a, args.since), min(b, args.until)) for a, b in spans
              if b > args.since and a < args.until]
@@ -286,7 +323,10 @@ def main():
     minutes = f"{max(1, round(active_minutes(spans)))} min active"
     # A total without some of its models must not look like the whole cost.
     note = f" without {', '.join(missing)}" if missing else ""
-    print(minutes if len(missing) == len(rows) else f"~${total:.2f}{note} · {minutes}")
+    if len(missing) == len(rows):
+        print(f"No price for {', '.join(missing)} · {minutes}")
+    else:
+        print(f"~${total:.2f}{note} · {minutes}")
     print(f"\n{args.tool} session {session}")
     print(f"{'model':<24}{'calls':>7}{'new in':>12}{'cached in':>14}{'out':>11}{'dollars':>10}")
     for model, count, new, cached, out, spent in rows:

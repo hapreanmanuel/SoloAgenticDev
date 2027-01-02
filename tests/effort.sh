@@ -3,14 +3,20 @@
 cd "$(dirname "$0")/.." || exit 1
 py=python3; "$py" -c '' 2>/dev/null || py=python
 "$py" -X utf8 - <<'PY'
-import json, os, sqlite3, subprocess, sys, tempfile
+import json, os, re, sqlite3, subprocess, sys, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 
 home = Path(tempfile.mkdtemp())
 script = Path("templates/scripts/effort.py").resolve()
-env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID")}
-env.update(HOME=str(home), USERPROFILE=str(home))
+env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_CODE_SESSION_ID", "CODEX_THREAD_ID", "CLAUDE_CONFIG_DIR",
+                                                       "CODEX_HOME", "XDG_DATA_HOME")}
+cache = home / "tmp"
+cache.mkdir()
+# A closed port as proxy: no test reaches the network.
+env.update(HOME=str(home), USERPROFILE=str(home), TMPDIR=str(cache), TEMP=str(cache), TMP=str(cache),
+           HTTPS_PROXY="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9", NO_PROXY="", no_proxy="")
+base = time.time() - 60 * 60  # minute 0 of every made-up session
 tier = {"input": 2, "output": 20, "cache_read": 0.2, "tier": {"type": "context", "size": 1000000}}
 prices = home / "prices.json"
 prices.write_text(json.dumps({
@@ -21,9 +27,9 @@ prices.write_text(json.dumps({
 passed = failed = 0
 
 
-def check(name, args, want, code=0, cwd=home):
+def check(name, args, want, code=0, cwd=home, own_prices=True):
     global passed, failed
-    run = subprocess.run([sys.executable, str(script), *args, "--prices", str(prices)], cwd=cwd, env=env,
+    run = subprocess.run([sys.executable, str(script), *args, *(["--prices", str(prices)] if own_prices else [])], cwd=cwd, env=env,
                          capture_output=True, text=True, encoding="utf-8")
     got = (run.stdout if code == 0 else run.stderr).strip()
     if run.returncode == code and (got.split("\n")[0] == want if code == 0 else want in got):
@@ -34,7 +40,7 @@ def check(name, args, want, code=0, cwd=home):
 
 
 def at(minute):
-    return datetime.fromtimestamp(1800000000 + minute * 60, timezone.utc).isoformat().replace("+00:00", "Z")
+    return datetime.fromtimestamp(base + minute * 60, timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def write(path, entries):
@@ -83,9 +89,44 @@ del env["CLAUDE_CODE_SESSION_ID"]
 check("claude: an unknown session", ["claude", "--session", "nope"], "No claude session found", code=1)
 
 write(claude / "three.jsonl", [prompt(0), answer(3, "a", "m-new", output_tokens=5)])
-check("a model without a price leaves the dollars out", ["claude", "--session", "three"], "3 min active")
+check("a model without a price leaves the dollars out", ["claude", "--session", "three"], "No price for m-new · 3 min active")
 write(claude / "four.jsonl", [prompt(0), answer(3, "a", "m-new", output_tokens=5), answer(4, "b", output_tokens=M)])
 check("a partly priced session names what is missing", ["claude", "--session", "four"], "~$20.00 without m-new · 4 min active")
+
+
+check("claude: --alone leaves the subagent out", ["claude", "--session", "two", "--alone"], "~$20.00 · 10 min active")
+
+resumed = claude / "two/subagents/agent-sub1.jsonl"
+write(resumed, [prompt(5), answer(12, "s", "m-small", output_tokens=M),
+                prompt(30), answer(32, "fix", "m-small", output_tokens=M)])
+check("a resumed agent reports its replacement subtotal", ["claude", "--session", "sub1"],
+      "~$20.00 · 9 min active")
+
+copied = [dict(entry, sessionId="two") for entry in (prompt(0), answer(10, "a", output_tokens=M))]
+write(claude / "five.jsonl", copied + [dict(entry, sessionId="five") for entry in (
+    prompt(40), answer(42, "n", output_tokens=M))])
+check("claude: a forked session leaves out the history it copied", ["claude", "--session", "five"], "~$20.00 · 2 min active")
+write(claude / "six.jsonl", [prompt(0), answer(3, "a", output_tokens=M, speed="fast")])
+check("claude: fast mode has no known price", ["claude", "--session", "six"], "No price for m-big (fast) · 3 min active")
+
+work = home / "work"
+work.mkdir()
+folder = home / ".claude/projects" / re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(work))
+write(folder / "old.jsonl", [prompt(0), answer(5, "a", output_tokens=M)])
+check("claude: an older session of this folder isn't taken for the running one", ["claude"], "is not running now", code=1, cwd=work)
+write(folder / "now.jsonl", [prompt(50), answer(55, "a", output_tokens=M)])
+check("claude: the running session of this folder", ["claude"], "~$20.00 · 5 min active", cwd=work)
+
+kept = cache / "soloagenticdev-prices.json"
+one = ["claude", "--session", "two", "--alone"]
+check("prices: none without a network", one, "No price for m-big · 10 min active", own_prices=False)
+for text in ('{"anthropic": {"mod', "[]"):
+    kept.write_text(text)
+    check(f"prices: a broken kept file {text!r}", one, "No price for m-big · 10 min active", own_prices=False)
+kept.write_text(prices.read_text())
+check("prices: a fresh kept file", one, "~$20.00 · 10 min active", own_prices=False)
+os.utime(kept, (base - 3 * 86400,) * 2)
+check("prices: an old kept file without a network", one, "~$20.00 · 10 min active", own_prices=False)
 
 
 def event(minute, type, **payload):
@@ -120,7 +161,7 @@ con.executemany("insert into session_v2 values (?,?,?,?)",
 for session, start, tokens in (("ses_a", 0, {"input": M, "output": M // 2, "reasoning": M // 2, "cache": {"read": M}}),
                                ("ses_b", 1, {"input": M}), ("ses_c", 0, {"input": 9 * M})):
     con.execute("insert into session_message values (?, 'assistant', ?)", (session, json.dumps(
-        {"time": {"created": (100 + start) * 60000, "completed": (105 + start) * 60000}, "model": {"id": "m-big"}, "tokens": tokens})))
+        {"time": {"created": (base + (50 + start) * 60) * 1000, "completed": (base + (55 + start) * 60) * 1000}, "model": {"id": "m-big"}, "tokens": tokens})))
 con.commit(); con.close()
 check("opencode: this folder's session, reasoning, maker's price", ["opencode"], "~$28.40 · 6 min active")
 check("opencode: a session by ID", ["opencode", "--session", "ses_c"], "~$36.00 · 5 min active")
