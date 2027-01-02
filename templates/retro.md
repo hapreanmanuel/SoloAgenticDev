@@ -1,4 +1,4 @@
-<!-- The description of a cycle-closing pull request, labeled `retro`. The title is
+<!-- The description of a cycle-closing pull request, or of a retro without a cycle, labeled `retro`. The title is
      `Cycle N retro`. The Project Navigator and the developer write it together in one session.
      Keep every heading and every row of Numbers; a project may add rows. -->
 

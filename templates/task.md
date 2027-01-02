@@ -2,10 +2,12 @@
 
 <!-- Fields, one per line, as a list so GitHub renders them as text:
      Status: Draft | Ready | In progress | Tested | Waiting | Review | Done
+     Risk: high | normal | feel
      Feature: a link to the feature's part of the project documents
      Depends on: links to the task files, or none
      Test writer: the tool that wrote the tests, by its own name, and its model with the version,
-       such as claude/opus-5.5 or codex/gpt-6.2-astra; or developer; none for a Developer task; empty until picked up
+       such as claude/opus-5.5 or codex/gpt-6.2-astra; or developer; none for a Developer task and where the
+       implementer writes the tests; otherwise empty until picked up
      Implementer: who wrote the code, written the same way; a different model from the test writer;
        empty until picked up
      Misses: raised each time PR review sends the task back
@@ -13,6 +15,7 @@
      tasks/done/. -->
 
 - **Status:** Draft
+- **Risk:**
 - **Feature:**
 - **Depends on:** none
 - **Test writer:**
@@ -66,7 +69,8 @@
 ## Acceptance tests
 
 <!-- Filled by the test writer: one linked path per line, such as
-     - [src/test/signup_test.py](/src/test/signup_test.py) -->
+     - [src/test/signup_test.py](/src/test/signup_test.py)
+     Left empty where the implementer writes the tests: Evidence names them. -->
 
 ## Evidence
 

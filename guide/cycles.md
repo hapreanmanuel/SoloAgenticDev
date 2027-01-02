@@ -1,5 +1,11 @@
 # Cycles
 
+Cycles and their retros are optional. They suit a project with many planned tasks, where a shared
+goal and a regular look back pay off. A project that uses them says so in its `AGENTS.md`. Without
+cycles, tasks are built in the order of `tasks/order.md`, and the developer can ask for a retro
+whenever there is something to learn from. It covers the tasks and pull requests since the last one,
+and its pull request holds only the description and the actions.
+
 A [cycle](terms.md#cycle) groups the Ready tasks that should go in together. The retro brings
 hindsight while the work is fresh, and lessons reach the next cycle instead of piling up. Planning
 can therefore think far ahead: it writes the tasks, and each cycle takes the ones that go in next. A

@@ -60,7 +60,7 @@ docs/
 scripts/
   effort.py               prints the cost of a session for its signature
 tasks/
-  order.md                the current cycle and the build order of open tasks
+  order.md                the build order of open tasks, and the current cycle if there is one
   import-users.md         a Draft, not yet numbered
   014-export-to-csv.md    open tasks
   done/
