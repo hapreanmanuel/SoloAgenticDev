@@ -7,7 +7,7 @@
   review, but separate agents write the code, make the [chores](tasks.md#chores) and do the
   [reviews](tasks.md#separate-review).
 - <a id="hub-navigator"></a>**Hub Navigator:** One per hub. Runs framing, proposes handoffs, answers
-  the projects' `question` issues, triages intake, and never reads a project's files.
+  the projects' `question` issues, triages intake, and keeps the overview across the projects.
 - <a id="project-navigator"></a>**Project Navigator:** One per project repository, so a product can
   have several. Runs discovery and planning, and asks the hub through `question` issues or intake
   issues. It starts the agents for build roles, chores and separate reviews, and reads what they
@@ -61,6 +61,8 @@
   against its plan and the criteria, before it writes code. See [Build roles](build.md#build-roles).
 - <a id="separate-review"></a>**Separate review:** A review of a finished change by a fresh agent,
   the reviewer, before the developer's PR review. See [Separate review](tasks.md#separate-review).
+- <a id="signature"></a>**Signature:** The line that ends a plan, a review or a pull request and
+  says who did the work. See [Signature](collaboration.md#signature).
 - <a id="pr-review"></a>**PR review:** The developer's check of a pull request before merging it:
   what no check covers. See [Definition of Done](tasks.md#definition-of-done).
 - <a id="decision-status"></a>**Decision status:** One of five.

@@ -145,7 +145,7 @@ The Definition of Done items about acceptance tests, test approval and stated de
 
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
 - The acceptance tests were committed before the code. After that, only test writer commits,
-  named `Acceptance tests for task NNN`, changed them. The acceptance test check in CI enforces
+  named `Acceptance tests for task NNN`, changed them. The acceptance test check enforces
   this naming.
 - The implementer approved the acceptance tests before writing code, recorded in Evidence.
 - All project checks pass.
@@ -165,10 +165,10 @@ the build roles:
 
 1. The navigator writes a short brief: what changes, what already says it is right, what must stay
    as it is, and how to see that it is finished.
-2. A separate agent makes the change from the brief, on its own branch. It runs at low effort unless
-   the navigator gives a reason for more. A chore that changes only documents needs no separate
-   agent: the navigator makes it, as it maintains the documents. Tests, scripts, and build and CI
-   files count as code.
+2. A separate agent makes the change from the brief, on its own branch, and opens a draft pull
+   request with the brief after an empty claim commit, before changing files. It runs at low effort unless the navigator gives a
+   reason for more. A chore that changes only documents needs no separate agent: the navigator makes
+   it, as it maintains the documents. Tests, scripts, and build and CI files count as code.
 3. A bug fix adds a regression test that fails before the fix.
 4. All project checks pass.
 5. The navigator proposes a [separate review](#separate-review), unless the change is trivial.

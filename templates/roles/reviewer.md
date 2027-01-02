@@ -20,9 +20,11 @@ conventions.
    criteria and the linked decisions say. For a chore, check that the change does what its
    description says and adds no new behavior.
 4. Look for cases the tests don't cover, such as missing or unusual input. Try them where you can.
+   Trust the checks reported as passed on the same code, and ask whether they are the right ones.
+   Look at every test or check the change removed, skipped or loosened.
 5. Check that the documents the change touches are still true.
-6. Post one comment on the pull request with your findings, your tool, your model, and your effort
-   level if your tool has one. With no findings, say so and say what you checked.
+6. Post one comment on the pull request with your findings, ended by your signature, as `AGENTS.md`
+   says. With no findings, say so and say what you checked.
 
 ## Findings
 

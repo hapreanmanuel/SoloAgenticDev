@@ -57,20 +57,25 @@ that updates the documents closes it. The issues stay as the record of what the 
 
 ## Between hub and projects
 
-Hub and project meet only on issue trackers. Handoffs and questions live on the project's
-repository, and intake issues on the hub's. The hub has a repository of its own, which may be
-private, and each project's `AGENTS.md` names it.
+Work and questions pass between hub and project only on issue trackers. Handoffs and questions live
+on the project's repository, and intake issues on the hub's. The hub has a repository of its own,
+which may be private, and each project's `AGENTS.md` names it.
 
 | Side | Reads | Writes |
 |---|---|---|
 | Project | Its own folder and its own issues; the intake issues it opened | Its own folder; questions on its own issues; intake issues on the hub's repository |
-| Hub | Its own folder and its own issues; its projects' `handoff` and `question` issues | Its own folder; handoffs and answers on its projects' issues; answers on intake issues |
+| Hub | Its own folder and its own issues; its projects' issues and pull requests, and their files where the overview needs it | Its own folder; handoffs and answers on its projects' issues; answers on intake issues |
 
-Neither side reads or commits to the other's files. Each folder's git-ignored
-`.claude/settings.local.json` denies `Read` and `Edit` on the others' folders, by absolute path.
-These rules guard against mistakes; they don't enforce the separation. They block the file tools
-and the file commands Claude Code recognizes in Bash, such as `cat`. A script or a recursive search
-can still read the other folders.
+The Hub Navigator maintains the hub's documents, and a hub may let it commit straight to the main
+branch. It stays as high-level as it can, also when it looks into a project's documents or code: it
+wants to know what exists and how the projects fit together, not how the code works. It changes
+nothing in a project.
+
+A project doesn't read the hub's files or a sibling's, and neither side commits to the other's. Each
+project's git-ignored `.claude/settings.local.json` denies `Read` and `Edit` on the other folders,
+by absolute path, and the hub's denies `Edit` on the projects'. These rules guard against mistakes;
+they don't enforce the separation. They block the file tools and the file commands Claude Code
+recognizes in Bash, such as `cat`. A script or a recursive search can still read the other folders.
 
 When a project needs something its handoffs don't settle, it assumes what a team in the industry
 would. It records the assumption as a decision with the status Inferred. Where no fair assumption
@@ -97,8 +102,8 @@ the session. Like a question, it stands alone.
 The hub's navigator lists the open intake issues at the start of each hub session, and takes each
 to Framing or asks the developer about it. Framing closes the issue with what it became:
 
-- **Hub material:** the hub writes it into its own documents, in its own words. The pull request
-  closes the issue.
+- **Hub material:** the hub writes it into its own documents, in its own words. The pull
+  request or commit that adds it closes the issue.
 - **A need for a project:** a handoff, to an existing project or a new one.
 - **Declined:** a comment with the reason.
 

@@ -7,8 +7,8 @@ writes the code never writes the tests that judge it.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
-  - Produces: failing acceptance tests that cover each criterion and its edge cases, in one commit,
-    listed in the task file; questions on what the criteria don't settle.
+  - Produces: failing acceptance tests that cover each criterion and its edge cases, committed
+    before any code and listed in the task file; questions on what the criteria don't settle.
 - **Implementer**
   - Gets: the task file, the project documents and the failing tests.
   - Produces: a plan, the approval of the tests, code that passes them, its own unit tests, and the
