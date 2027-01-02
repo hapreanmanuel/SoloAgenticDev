@@ -10,6 +10,15 @@ The path to a task file: in `tasks/` for a new task or after the developer answe
 the tests, or in `tasks/done/` on the task's branch when a miss sent the task back. Read the task file, the project's `AGENTS.md` and the documents the task links to.
 Read nothing about how the task will be implemented: no plan, no draft code.
 
+When the work is in an issue labeled `ready`, the issue takes the task file's place for what to
+build, and the pull request's description for what you record: questions and tests. Steps about the
+Status, `tasks/order.md` and `tasks/done/` then don't apply. If the issue was given to you to
+continue, work on its open pull request. Otherwise claim it: stop if an open pull request already
+closes it, push a branch with an empty commit named `Claim issue N`, and open a draft pull request
+that says `Closes #N`. Stop by writing your question in the description, and say so in a comment.
+Name each of your commits `Acceptance tests for issue N`, and keep the last one's ID and the test
+paths in the description.
+
 ## Start
 
 1. Work in a checkout that no other agent or the developer uses at the same time, such as a
@@ -17,7 +26,8 @@ Read nothing about how the task will be implemented: no plan, no draft code.
    from the task's branch. Name the checkout's path in every report: whoever started you removes
    it once you have pushed.
 2. Fetch first: another tool may have pushed since you last looked. Check that `tasks/order.md` on
-   the main branch lists the task in the current cycle's section. If it doesn't, stop and report.
+   the main branch lists the task, in the current cycle's section if the project uses cycles. If it
+   doesn't, stop and report.
    Read it on the main branch: the task's own branch removes the task from it once the pull
    request is ready for review.
 3. If the task has no pull request yet, claim it before any other work. Look for an open pull

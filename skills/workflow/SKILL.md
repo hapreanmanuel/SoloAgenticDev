@@ -24,15 +24,18 @@ from them and keep their headings. The project chooses the headings of its other
 
 Read the folder's `README.md`, `AGENTS.md` and `CLAUDE.md`. Read `docs/` with the guide's Writing
 rule for long documents: the index of `docs/decisions.md`, and the headings of any other long
-document.
-Read the first lines of each task file in `tasks/`. In a project, also list its open issues
-labeled `handoff` or `question`, with `gh issue list`, and the intake issues it opened on the hub's
-repository that changed since. In a hub, list its open issues labeled `intake`.
+document. Read the first lines of each task file in `tasks/`. In a project, also list its open
+issues labeled `handoff`, `question` or `ready`, with `gh issue list`, and the intake issues it
+opened on the hub's repository that changed since. In a hub, list its open issues labeled `intake`.
 
 Check open draft pull requests for unfinished work before choosing the next step. Read the task
 on its branch and the latest progress comment. Show the developer any In progress task and ask
 whether the current agent should continue or another should take over. Follow Working across tools
 for a takeover.
+
+For each claimed issue, read its pull request and the latest role reports. A test writer's Tested
+comment hands the draft to the implementer. An unanswered stop waits for the developer. Otherwise
+respect the current claim until the developer assigns a takeover.
 
 Then:
 
@@ -43,10 +46,12 @@ Then:
 | No Objectives and Out of scope in the README, no `docs/decisions.md`, or the developer brings new work | Discovery | `discovery.md`, `decision-records.md`, `project-files.md` |
 | The developer asks for a change that adds no behavior at a boundary | Chore, per the guide's Chores section | `tasks.md` |
 | Draft tasks, or decided work not yet split into tasks | Planning | `tasks.md`, `decision-records.md` |
-| The `## Cycle N` section in `tasks/order.md` lists no task, or the developer closes the cycle | Retro | `cycles.md` |
-| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle | Build, starting with the first such task in the cycle's section of `tasks/order.md` | `build.md`, `tasks.md`; `decision-records.md` at a blocking question or judgment call |
-| Ready tasks and no current cycle | Cycle start | `cycles.md` |
-| Tasks in Waiting or Review | Tell the developer what waits on them | `build.md`; `decision-records.md` at a blocking question or judgment call |
+| The project uses cycles, and the `## Cycle N` section in `tasks/order.md` lists no task or the developer closes the cycle; or the developer asks for a retro | Retro | `cycles.md` |
+| Tested tasks, or Ready tasks whose dependencies are Done, in the current cycle if the project uses cycles; or open `ready` issues no pull request closes | Build, starting with the first such task in `tasks/order.md`, or the issue the developer picks | `build.md`, `tasks.md`; `decision-records.md` at a blocking question or judgment call |
+| The project uses cycles, and has Ready tasks and no current cycle | Cycle start | `cycles.md` |
+| Tasks in Waiting or Review, or an open pull request that closes a `ready` issue | Tell the developer what waits on them, or run the role the pull request needs next | `build.md`; `decision-records.md` at a blocking question or judgment call |
+
+A project uses cycles when its `AGENTS.md` says so.
 
 Say which step applies and why, then work in it. When the developer asks for something that skips a
 step, name the gap and propose the missing step instead of skipping it silently.
@@ -168,7 +173,7 @@ Feedback on the workflow itself becomes a finding, and nothing else changes in t
 
 ## Cycles
 
-Follow the guide's Cycles section.
+Cycles are optional. In a project that uses them, follow the guide's Cycles section.
 
 At Cycle start, propose the tasks and a goal from the order and the dependencies, and let the
 developer pick. Write the `## Cycle N` section in its own pull request.
@@ -184,7 +189,13 @@ says.
 
 For a Developer task, whose Test writer field is `none` and Implementer field is `developer`, follow
 the guide's Developer tasks section. For each other task, run the role its status calls for: the
-test writer for a Ready task, the implementer for a Tested one.
+test writer for a Ready task, the implementer for a Tested one, or for a Ready one whose Test writer
+field is `none`.
+
+Propose each task's risk level in Planning, as the guide's Risk section says. Propose an issue
+instead of a task file for a single piece that can start on its own. For an issue, pass the role its
+number, and read the pull request's description and comments where this section names the task file
+or its status.
 
 When the project lacks `AGENTS.md`, create it from `${CLAUDE_PLUGIN_ROOT}/templates/agents.md`. Move
 what every agent tool needs out of `CLAUDE.md` into it, and make `CLAUDE.md` start with
@@ -201,6 +212,9 @@ effort level, and whether a separate review follows, with your view for this tas
 Task pickup section says. Take the models and effort levels from the options your tool offers now
 for starting a subagent, and ask the developer which models another tool has. Ask how much usage the
 developer has left once per session, before the first proposal.
+
+Record the agreed roles in the issue or task at pickup. Use `none` for no test writer.
+Follow that choice even when it differs from the risk default.
 
 For each role, read the task's Test writer or Implementer field:
 

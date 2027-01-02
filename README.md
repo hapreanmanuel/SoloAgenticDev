@@ -90,16 +90,17 @@ criteria and the stops it expects. It is clear enough that an agent can do it fr
 the documents alone. Tasks that don't depend on each other can run in parallel. Produces: task
 files.
 
-**Verification: done is proven, not claimed.** Acceptance criteria become tests written before the
-code, and project rules become build and CI checks. Complex tasks can still drift from the
-standards over many iterations. The plan estimate flags a change that outgrows its plan. After a
-miss, the task is fixed first and the work continues from it. The developer's PR review covers what
-no check can. Produces: tests, checks, evidence, a pull request.
+**Verification: done is proven, not claimed.** Acceptance criteria become tests, written before the
+code where a mistake is costly, and project rules become build and CI checks. Complex tasks can
+still drift from the standards over many iterations. The plan estimate flags a change that outgrows
+its plan. After a miss, the task is fixed first and the work continues from it. The developer's PR
+review covers what no check can. Produces: tests, checks, evidence, a pull request.
 
 ## Loop
 
-Work in a project runs through Discovery and Planning, then through cycles. Each cycle builds a
-group of Ready tasks and ends in a retro, then the next cycle starts. Discovery and Planning run
+Work in a project runs through Discovery and Planning, then through Build. A project can group its
+Ready tasks in cycles, each ended by a retro; without them, it builds task after task. Discovery and
+Planning run
 again when new work arrives or too few Ready tasks are left. In a hub, Framing comes first and
 hands each project its work.
 
@@ -115,7 +116,7 @@ flowchart BT
         planning["<b>Planning</b><br/>breakdown"]
         docs[("Project<br/>documents")]
 
-        subgraph cycle["Cycle: repeats"]
+        subgraph cycle["Cycle: optional, repeats"]
             direction LR
             start["<b>Cycle start</b><br/>tasks and a goal"]
             build["<b>Build</b><br/>verification"]
@@ -158,10 +159,11 @@ flowchart BT
   - Ends when: the developer merges the pull request that adds the cycle to `tasks/order.md`.
 - **Build**
   - Pillar: Verification.
-  - Who: per task, a test writer agent, then an implementer agent, then a reviewer agent where the
-    developer wants one; the developer does the PR review and merges.
+  - Who: per task, a test writer agent where the [risk](guide/tasks.md#risk) is high, then an
+    implementer agent, then a reviewer agent where the developer wants one; the developer does the
+    PR review and merges.
   - Resolves: Definition of Done.
-  - Ends when: every task in the cycle is Done, or carried over to the next cycle.
+  - Ends when: the task is Done; in a cycle, when every task is Done or carried over to the next.
 - **Retro**
   - Pillar: Verification, for the way of working.
   - Who: the developer and the Project Navigator together.
@@ -191,8 +193,8 @@ The project documents hold what is true; archived tasks hold what was done.
 
 - [Discovery](guide/discovery.md): how discovery questions the developer, topic by topic.
 - [Decision records](guide/decision-records.md): the decision flow and the rules for decisions.
-- [Tasks](guide/tasks.md): task files, order, shaping, statuses, Ready and Done, chores, separate
-  review.
+- [Tasks](guide/tasks.md): task files, order, shaping, risk, work in an issue, statuses, Ready and
+  Done, chores, separate review.
 - [Build](guide/build.md): build roles, claiming, task pickup, stops, questions and misses.
 - [Working across tools](guide/collaboration.md): the signature, checks and unfinished work.
 - [Cycles](guide/cycles.md): cycle start, cycle end and the retro.

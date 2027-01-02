@@ -34,11 +34,14 @@
 - <a id="feature"></a>**Feature:** A capability the project gains, described in the project
   documents and split into tasks.
 - <a id="task"></a>**Task:** One piece of a feature that can be built and checked on its own,
-  recorded in one task file. A code task ends in one pull request.
+  recorded in one task file or one [issue](tasks.md#work-in-an-issue). A code task ends in one pull
+  request.
 - <a id="chore"></a>**Chore:** A change that adds no behavior at a boundary, made without a task
   file. See [Chores](tasks.md#chores).
 - <a id="cycle"></a>**Cycle:** A group of Ready tasks built together toward one goal, ended by a
-  retro. See [Cycles](cycles.md).
+  retro. Optional. See [Cycles](cycles.md).
+- <a id="risk-level"></a>**Risk level:** How costly a mistake in a task would be: high, normal or
+  feel. It decides how the task is tested and reviewed. See [Risk](tasks.md#risk).
 - <a id="boundary"></a>**Boundary:** Where a task's behavior is seen from outside: a signature, an
   endpoint, a command, a screen or a file. The task names it before any test is written.
 - <a id="acceptance-criteria"></a>**Acceptance criteria:** Checkable statements that prove a task

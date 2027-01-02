@@ -2,8 +2,10 @@
 
 ## Build roles
 
-In build, two roles work on each task, one after the other, on the task's feature branch. Whoever
-writes the code never writes the tests that judge it.
+By default, a high-risk task goes through two roles, one after the other, on the task's feature branch, so that
+whoever writes the code never writes the tests that judge it. Unless pickup overrides the default, a task at another [risk
+level](tasks.md#risk) has no test writer: the implementer claims it from Ready, writes the tests
+with the code, and makes no test approval. The steps about the test writer below then don't apply.
 
 - **Test writer**
   - Gets: the task file and the documents it links to.
@@ -26,8 +28,8 @@ The task file records who took each role, in its Test writer and Implementer fie
 tool's own name and the model it ran on, such as `claude/opus-5.5` or `codex/gpt-6.2-astra`, or `developer`. Each tool has
 one name, the same in every session, and `AGENTS.md` lists the names the project uses. The model
 carries its version, as the tool reports it, because a short name such as `opus` points to a newer
-model after each release. A Ready task leaves both fields empty, except a Developer task: who builds
-is chosen when the work starts, not in planning. Whoever starts a role writes their name. Each run of
+model after each release. A Ready task leaves unassigned roles empty. Use `none` when the implementer writes the tests.
+Record any change agreed at pickup. Whoever starts a role writes their name. Each run of
 a role states its tool, model and effort level in its claim comment, where the tool has effort
 levels. With the misses count, these records show which pairings come back wrong.
 
@@ -81,8 +83,8 @@ view for the task. The developer accepts it or changes a part. These questions h
 
 - Does the task need a stronger model or a higher effort level, such as for complex state or
   concurrency, or will a cheaper one do, such as for mechanical work?
-- Would a wrong test be costly, such as for money, security or privacy? Two different tools then
-  serve the task better, at the cost of the developer starting the other one.
+- Is the task high risk? Two different tools then serve it better, at the cost of the developer
+  starting the other one.
 - Should other work run in parallel?
 - How much usage does the developer have left? The navigator asks once per session.
 
@@ -104,7 +106,9 @@ A task pauses at a [stop](terms.md#stop) and resumes once it has what it needs:
   an agent can't or mustn't do in their place.
 
 A task also stops when the change grows past twice its [plan estimate](terms.md#plan-estimate). It
-goes to Waiting, so the developer can split it or accept the new size.
+goes to Waiting, so the developer can split it or accept the new size. The same holds when the work
+turns out riskier than its [risk level](tasks.md#risk): the developer raises the level, splits the
+risky part off or accepts it.
 
 Planning settles a judgment call that can be decided before the build as a criterion. It writes the
 judgment calls and actions it still expects in the task's Questions section. Blocking questions are

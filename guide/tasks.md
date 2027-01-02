@@ -5,8 +5,8 @@ Each task is one file in `tasks/`, archived to `tasks/done/` once Done (see
 order. Template: [templates/task.md](../templates/task.md).
 
 `tasks/order.md` holds the order: every numbered task not yet Done, one file name per line, in the
-order the developer wants them built. The current cycle's section comes first, with its goal, then
-the tasks not in a cycle:
+order the developer wants them built. In a project with [cycles](cycles.md), the current cycle's
+section comes first, with its goal, then the tasks not in a cycle:
 
 ```text
 ## Cycle 3
@@ -24,7 +24,9 @@ the tasks not in a cycle:
 
 Planning changes the order of the tasks not in a cycle; a cycle start or a task added during the
 cycle changes the cycle's section. The next task is the first one in the cycle's section whose
-dependencies are Done. The pull request that makes a task Done removes it from the list.
+dependencies are Done. Without cycles, the file is one plain list, and the next task is the first
+Ready one in it whose dependencies are Done. The pull request that makes a task Done removes it from
+the list.
 
 A task file follows the [Writing](writing.md) rules for a document people read. It starts with its
 title, then its fields as a list, such as `- **Status:** Ready`, then its goal. Links start with
@@ -61,6 +63,51 @@ These are guidelines for planning. The project adapts them, and none is checked.
   Planning may keep a task that crosses boundaries as one when it still fits one review, and says
   why in the task's Notes. The retro asks whether each split was right.
 
+## Risk
+
+The risk level of a task says how it is tested and reviewed, so the effort goes where a mistake is
+costly. Planning proposes it and the developer agrees.
+
+| Risk | Covers | Tests | Review |
+|---|---|---|---|
+| High | Money, security, personal data, contracts, the data model, anything hard to undo | A test writer writes the acceptance tests before the code | A separate review, on another model than the implementer |
+| Normal | Other behavior | The implementer writes them with the code | A separate review |
+| Feel | Look, animation, sound, wording, prototypes | One that shows it starts | The developer tries it |
+
+- A task takes the level of its riskiest part. When that part is small, splitting it off keeps the
+  rest light.
+- The level sets the default. The developer can change who tests and who reviews at
+  [pickup](build.md#task-pickup). The navigator then writes the change in the task: `none` in the
+  Test writer field, or the field emptied for a test writer.
+- When the developer takes the implementer role of a task without a test writer, both role fields
+  say `developer`, and the tests come with the code.
+- An agent that finds the work riskier than its level stops and reports, and the reviewer checks
+  that the level fits the change. The developer decides how the work continues.
+- A task file without a Risk field counts as high.
+
+Tests cost upkeep as well as time to write: a later feature may have to change them. At normal risk,
+a test earns its place by covering a criterion or a mistake that would matter.
+
+## Work in an issue
+
+A single piece of work can live in a GitHub issue instead of a task file. Task files pay off when
+several pieces are planned ahead or depend on each other. An issue suits one piece that can start on
+its own, and every tool can read the queue.
+
+- The issue holds the goal, the risk level, the acceptance criteria, the boundary and the expected
+  stops. It gets the label `ready` once it meets the [Definition of Ready](#definition-of-ready) and
+  the developer agrees.
+- An agent claims it with a draft pull request that says `Closes #N`, opened from a branch with an
+  empty commit. An open pull request that closes the issue means another agent holds it.
+- The pull request takes the place of the task file: its description holds the plan, the questions,
+  the evidence, who took each role and any misses. A draft is being worked on or waits for an
+  answer, and its latest comment says which. Ready for review means the same as the status Review.
+- When a test writer takes the issue, the description also names the last commit of the test writer and the test paths.
+  The acceptance test check reads only task files, so the reviewer checks with `git diff --exit-code
+  <commit> -- <paths>` that the final files match. Check each commit too, including changes later reverted.
+  Only `Acceptance tests for issue N` commits may change those paths.
+- Issues stand outside `tasks/order.md` and the cycles. The developer picks when one is built.
+
 ## Statuses
 
 ```mermaid
@@ -90,14 +137,15 @@ stateDiagram-v2
     it its number.
 - **Ready:** Clear enough to start.
   - Enters when: agreed in planning.
-  - Leaves when: a test writer starts it, or the developer for a Developer task, once every task it
-    depends on is Done and it is in the current cycle.
-- **In progress:** Being worked on: tests first, then code.
-  - Enters when: a test writer starts it from Ready, an implementer starts it from Tested, or a miss
-    sends it back from Review.
+  - Leaves when: its first role starts it, or the developer for a Developer task, once every task it
+    depends on is Done and, in a project with cycles, it is in the current cycle.
+- **In progress:** Being worked on. At high risk, tests come first, then code.
+  - Enters when: a test writer starts it from Ready, an implementer starts it from Tested, or from
+    Ready where it has no test writer, or a miss sends it back from Review.
   - Leaves when: the tests are committed (Tested), the pull request is opened (Review), or it needs
     the developer (Waiting).
-- **Tested:** Acceptance tests committed, waiting for an implementer.
+- **Tested:** Acceptance tests committed, waiting for an implementer. A task without a test writer
+  skips it.
   - Enters when: the test writer commits the tests with no blocking question open.
   - Leaves when: an implementer starts it.
 - **Waiting:** Stopped on the developer.
@@ -137,6 +185,7 @@ The Definition of Done items about acceptance tests, test approval and stated de
   that defines it, such as a contract.
 - The judgment calls and actions it expects, if any, are in its Questions section.
 - The tasks it depends on are named.
+- Its risk level is set. Where it has no test writer, its Test writer field is `none`.
 - A Developer task's role fields are set.
 - No blocking question is open.
 - It fits one pull request a person can review in one sitting; see [Shaping tasks](#shaping-tasks).
@@ -144,10 +193,10 @@ The Definition of Done items about acceptance tests, test approval and stated de
 ## Definition of Done
 
 - Each acceptance criterion has a passing check, or evidence where no check can exist.
-- The acceptance tests were committed before the code. After that, only test writer commits,
-  named `Acceptance tests for task NNN`, changed them. The acceptance test check enforces
-  this naming.
-- The implementer approved the acceptance tests before writing code, recorded in Evidence.
+- Where the task has a test writer, the acceptance tests were committed before the code. After that,
+  only test writer commits, named `Acceptance tests for task NNN`, changed them. The acceptance test
+  check enforces this naming for task files. For issues, follow Work in an issue above. The implementer approved the
+  tests before writing code, recorded in Evidence.
 - All project checks pass.
 - Stated defaults are listed in the pull request.
 - Project documents are updated where the task changed what they say.
@@ -176,9 +225,10 @@ the build roles:
 
 The navigator decides that a change is a chore. The developer can overrule that at PR review, and
 the change then becomes a task. A brief that has to settle what is right describes a task, not a
-chore. A change that touches a contract, the data model, or anything irreversible is never a chore.
-If a chore turns out to touch one, its agent stops and reports, and the navigator captures it as a
-Draft task.
+chore. A change that touches a contract, the data model, or anything irreversible is never a chore,
+and neither is one that changes how other [high-risk](#risk) code behaves, such as a bug fix in
+payments. If a chore turns out to touch one, its agent stops and reports, and the navigator captures
+it as a Draft task.
 
 ## Separate review
 
